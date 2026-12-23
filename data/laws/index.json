@@ -7,10 +7,10 @@
     "year": 1991,
     "lang": "bn",
     "status": "in_force",
-    "section_count": 32,
+    "section_count": 36,
     "verified_count": 0,
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
     "topics": [
       "rent"
     ]
@@ -23,10 +23,10 @@
     "year": 2009,
     "lang": "bn",
     "status": "in_force",
-    "section_count": 35,
+    "section_count": 82,
     "verified_count": 0,
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1014.html",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
     "topics": [
       "consumer"
     ]
@@ -39,12 +39,77 @@
     "year": 2006,
     "lang": "bn",
     "status": "in_force",
-    "section_count": 39,
+    "section_count": 368,
     "verified_count": 0,
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-952.html",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
     "topics": [
-      "wages"
+      "wages",
+      "job_loss",
+      "maternity",
+      "work_injury"
+    ]
+  },
+  {
+    "id": "292",
+    "code": "rro-1959",
+    "act_name": "Rent Receipt Ordinance",
+    "act_name_bn": "রেন্ট রিসিট অর্ডিন্যান্স",
+    "year": 1959,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 2,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-292.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": []
+  },
+  {
+    "id": "1127",
+    "code": "fsa-2013",
+    "act_name": "Food Safety Act",
+    "act_name_bn": "নিরাপদ খাদ্য আইন",
+    "year": 2013,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 90,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1127.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "consumer"
+    ]
+  },
+  {
+    "id": "834",
+    "code": "lapa-2000",
+    "act_name": "Legal Aid Services Act",
+    "act_name_bn": "আইনগত সহায়তা প্রদান আইন",
+    "year": 2000,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 40,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-834.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "legal_aid"
+    ]
+  },
+  {
+    "id": "1674",
+    "code": "lapaa-2026",
+    "act_name": "Legal Aid Services (Amendment) Act",
+    "act_name_bn": "আইনগত সহায়তা প্রদান (সংশোধন) আইন",
+    "year": 2026,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 2,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1674.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "legal_aid"
     ]
   }
 ]

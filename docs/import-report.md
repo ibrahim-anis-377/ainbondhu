@@ -8,7 +8,7 @@ Written by `scripts/fetch-bdlaws.js`. Do not edit it by hand. Downloading a law 
 | Marked repealed on the list | 337 |
 | Not marked repealed | 1353 |
 | Of those, only amend another law | 125 |
-| Downloaded | 14 |
+| Downloaded | 20 |
 | Failed | 0 |
 | Incomplete (page cut off, not saved) | 0 |
 
@@ -24,11 +24,17 @@ A missing number is not always an error: the site leaves out some repealed secti
 | [27](https://bdlaws.minlaw.gov.bd/act-details-27.html) | The Christian Marriage Act, 1872 | English | 88 | Rows without a number: 17 |
 | [64](https://bdlaws.minlaw.gov.bd/act-details-64.html) | The Guardians and Wards Act, 1890 | English | 55 |  |
 | [180](https://bdlaws.minlaw.gov.bd/act-details-180.html) | The Dissolution of Muslim Marriages Act, 1939 | English | 5 |  |
+| [292](https://bdlaws.minlaw.gov.bd/act-details-292.html) | The Rent Receipt Ordinance, 1959 (East Pakistan Ordinance) | English | 2 |  |
 | [305](https://bdlaws.minlaw.gov.bd/act-details-305.html) | The Muslim Family Laws Ordinance, 1961 | English | 14 |  |
 | [367](https://bdlaws.minlaw.gov.bd/act-details-367.html) | The Constitution of the People‌‌‍’s Republic of Bangladesh | English | 167 | Rows without a number: 3 |
 | [476](https://bdlaws.minlaw.gov.bd/act-details-476.html) | The Muslim Marriages and Divorces (Registration) Act, 1974 | English | 18 |  |
+| [748](https://bdlaws.minlaw.gov.bd/act-details-748.html) | বাড়ী ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১ | Bangla | 36 |  |
+| [834](https://bdlaws.minlaw.gov.bd/act-details-834.html) | আইনগত সহায়তা প্রদান আইন, ২০০০ | Bangla | 40 | Missing numbers: 23. Rows without a number: 1 |
 | [952](https://bdlaws.minlaw.gov.bd/act-details-952.html) | বাংলাদেশ শ্রম আইন, ২০০৬ | Bangla | 368 | Missing numbers: 184, 253-262. Rows without a number: 1 |
 | [1014](https://bdlaws.minlaw.gov.bd/act-details-1014.html) | ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯ | Bangla | 82 |  |
 | [1105](https://bdlaws.minlaw.gov.bd/act-details-1105.html) | হিন্দু বিবাহ নিবন্ধন আইন, ২০১২ | Bangla | 15 |  |
+| [1127](https://bdlaws.minlaw.gov.bd/act-details-1127.html) | নিরাপদ খাদ্য আইন, ২০১৩ | Bangla | 90 |  |
 | [1132](https://bdlaws.minlaw.gov.bd/act-details-1132.html) | পিতা-মাতার ভরণ-পোষণ আইন, ২০১৩ | Bangla | 9 |  |
 | [1444](https://bdlaws.minlaw.gov.bd/act-details-1444.html) | পারিবারিক আদালত আইন, ২০২৩ | Bangla | 31 |  |
+| [1672](https://bdlaws.minlaw.gov.bd/act-details-1672.html) | বাংলাদেশ শ্রম (সংশোধন) আইন, ২০২৬ | Bangla | 93 |  |
+| [1674](https://bdlaws.minlaw.gov.bd/act-details-1674.html) | আইনগত সহায়তা প্রদান (সংশোধন) আইন, ২০২৬ | Bangla | 35 |  |

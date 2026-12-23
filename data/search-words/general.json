@@ -1,4 +1,12 @@
 {
-  "ignore_bangla": ["আমার","আমি","আমাকে","আমাদের","তিনি","তারা","তাদের","তার","উনি","এখন","কিন্তু","এবং","অথবা","থেকে","জন্য","দিয়ে","নিয়ে","নিয়েছে","নিয়েছেন","দেয়","দেন","দিচ্ছে","দিচ্ছেন","দিয়েছে","বলছে","বলছেন","করছে","করছেন","করে","করেছে","হয়েছে","হবে","আছে","নেই","কোন","কোনো","কী","কি","কেন","এই","সেই","মাস","দিন","টাকা"],
-  "ignore_english": ["the","and","for","that","this","with","from","have","has","had","not","was","were","are","will","would","can","could","should","they","them","their","there","then","than","you","your","his","her","she","him","who","what","when","where","why","how","but","also","about","into","over","under","after","before","been","being","because","does","did","done","its","our","out","any","all","some","such","very","just","only","more","most","other","same","said","says","tell","told","want","wants","wanted","need","needs","now","today","please","help","problem","law","act","section","case"]
+  "ignore_bangla": ["আমার","আমি","আমাকে","আমাদের","তিনি","তারা","তাদের","তার","উনি","এখন","কিন্তু","এবং","অথবা","থেকে","জন্য","দিয়ে","নিয়ে","নিয়েছে","নিয়েছেন","দেয়","দেন","দিচ্ছে","দিচ্ছেন","দিয়েছে","বলছে","বলছেন","করছে","করছেন","করে","করেছে","হয়েছে","হবে","আছে","নেই","কোন","কোনো","কী","কি","কেন","এই","সেই","মাস","দিন","টাকা","কেটে"],
+  "ignore_english": ["the","and","for","that","this","with","from","have","has","had","not","was","were","are","will","would","can","could","should","they","them","their","there","then","than","you","your","his","her","she","him","who","what","when","where","why","how","but","also","about","into","over","under","after","before","been","being","because","does","did","done","its","our","out","any","all","some","such","very","just","only","more","most","other","same","said","says","tell","told","want","wants","wanted","need","needs","now","today","please","help","problem","law","act","section","case"],
+  "to_bangla": {
+    "much": ["পরিমাণ"],
+    "amount": ["পরিমাণ"],
+    "koto": ["পরিমাণ"]
+  },
+  "everyday_bangla": {
+    "কত": ["পরিমাণ"]
+  }
 }

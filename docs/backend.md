@@ -80,7 +80,7 @@ Every agent also accepts `lang` (`en` or `bn`) and `sample_id`.
 | 413 | File over about 3 MB | "The file is too large. Upload a file under 3 MB." |
 | 429 | AI service limit reached | "The AI service limit has been reached for now. Please wait a minute and try again." |
 | 502 | AI service busy, slow or returned something unusable | "The AI service is busy or slow right now. Please wait a minute and try again." |
-| 503 | No AI key and the case is not a sample | "Live AI is not configured on this server yet. Open one of the three sample cases..." |
+| 503 | No AI key and the case is not a sample | "Live AI is not configured on this server yet. Open one of the sample cases..." |
 | 500 | Unexpected server error | "Something went wrong on the server." (details only in the server log) |
 
 ## Agents (`lib/agents.js`)

@@ -1,5 +1,27 @@
 [
   {
+    "id": "prca-1991-s1",
+    "act_id": "748",
+    "lang": "bn",
+    "act_name": "Premises Rent Control Act",
+    "act_name_bn": "বাড়ী ভাড়া নিয়ন্ত্রণ আইন",
+    "year": 1991,
+    "section": "1",
+    "heading": "সংক্ষিপ্ত শিরোনামা ও প্রবর্তন",
+    "chapter": "",
+    "text_bn": "১। (১) এই আইন বাড়ী ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১ নামে অভিহিত হইবে।\n(২) ধারা ২৩, ২৪, ২৫, ২৬ এবং ২৭ দোসরা জানুয়ারী, ১৯৯১ ইং তারিখে কার্যকর হইয়াছে বলিয়া গণ্য হইবে এবং অবশিষ্ট ধারাগুলি যে সকল এলাকায় Premises Rent Control Ordinance, 1986 (XXII of 1986) ২৬শে মার্চ, ১৯৮৯ তারিখে বলবত্ ছিল সে সকল এলাকায় ২৭শে মার্চ, ১৯৮৯ তারিখে বলবত্ হইয়াছে বলিয়া গণ্য হইবে :\nতবে শর্ত থাকে যে, সরকার, সরকারী গেজেটে প্রজ্ঞাপন দ্বারা, অন্য কোন এলাকায় এই আইন বা উহার অংশবিশেষ প্রজ্ঞাপনে নির্ধারিত তারিখ হইতে বলবত্ করার নির্দেশ দিতে পারিবে, এবং অনুরূপ প্রজ্ঞাপন দ্বারা এই আইন বা উহার কোন অংশবিশেষ প্রজ্ঞাপনে উল্লেখিত তারিখ হইতে কোন এলাকায় প্রযোজ্য হইবে না বলিয়াও নির্দেশ দিতে পারিবে।",
+    "text_en": "",
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
+    "source_type": "official",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
+    "verified_by": "",
+    "verified_on": "",
+    "issue_types": [
+      "rent"
+    ],
+    "core": []
+  },
+  {
     "id": "prca-1991-s2",
     "act_id": "748",
     "lang": "bn",
@@ -13,13 +35,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s3",
@@ -35,13 +57,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 5 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 5 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s4",
@@ -57,13 +79,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 6 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 6 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s5",
@@ -79,13 +101,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 3 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s6",
@@ -101,13 +123,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 3 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s7",
@@ -123,13 +145,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s8",
@@ -145,13 +167,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s9",
@@ -167,13 +189,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s10",
@@ -189,13 +211,15 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": true
+    "core": [
+      "rent"
+    ]
   },
   {
     "id": "prca-1991-s11",
@@ -211,13 +235,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s12",
@@ -233,13 +257,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s13",
@@ -255,13 +279,15 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 3 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": true
+    "core": [
+      "rent"
+    ]
   },
   {
     "id": "prca-1991-s14",
@@ -277,13 +303,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 3 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s15",
@@ -299,13 +325,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s16",
@@ -321,13 +347,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 3 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s17",
@@ -343,13 +369,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s18",
@@ -365,13 +391,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 5 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 5 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s19",
@@ -387,13 +413,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 13 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 13 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s20",
@@ -409,13 +435,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s21",
@@ -431,13 +457,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 9 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 9 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s22",
@@ -449,17 +475,17 @@
     "section": "22",
     "heading": "ডেপুটি কমিশনার কর্তৃক বাড়ী মেরামত ইত্যাদি",
     "chapter": "",
-    "text_bn": "২২। ধারা ২১এ যাহা কিছুই থাকুক না কেন, যদি ডেপুটি কমিশনার এই মর্মে সন্ত্মুষ্ট হন যে, কোন বাড়ীর ক্রমাবনতি রোধ করার জন্য উহার মেরামত প্রয়োজন, তাহা হইলে তিনি স্বীয় উদ্যোগে উক্ত মেরামত করাইতে পারিবেন এবং উক্ত মেরামতের সম্পূর্ণ খরচ বাড়ী-মালিককে প্রদেয় ভাড়া হইতে এর অধীনে ক্রোক করিয়া আদায় করিতে পারিবেন।",
+    "text_bn": "২২। ধারা ২১এ যাহা কিছুই থাকুক না কেন, যদি ডেপুটি কমিশনার এই মর্মে সন্তুষ্ট হন যে, কোন বাড়ীর ক্রমাবনতি রোধ করার জন্য উহার মেরামত প্রয়োজন, তাহা হইলে তিনি স্বীয় উদ্যোগে উক্ত মেরামত করাইতে পারিবেন এবং উক্ত মেরামতের সম্পূর্ণ খরচ বাড়ী-মালিককে প্রদেয় ভাড়া হইতে এর অধীনে ক্রোক করিয়া আদায় করিতে পারিবেন।",
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s23",
@@ -471,17 +497,17 @@
     "section": "23",
     "heading": "মানসম্মত ভাড়ার অতিরিক্ত ভাড়া আদায়ের দণ্ড",
     "chapter": "",
-    "text_bn": "২৩। যদি কোন ব্যক্তি জ্ঞাতসারে-\n(ক) ধারা ৮ বা ধারা ৯ এ বিবৃত কারণ ব্যতিরেকে অন্য কোন কারণে মানসম্মত ভাড়া অপেক্ষা অধিক ভাড়া প্রত্যক্ষ বা পরোক্ষভাবে গ্রহণ করেন; বা\n(খ) ধারা ১১ এ বিবৃত কারণ ব্যতিরেকে অন্য কোন কারণে মানসম্মত ভাড়ার অতিরিক্ত হিসাব প্রত্যক্ষ বা পরোক্ষভাবে প্রিমিয়াম, সালামী, জামানত বা অনুরূপ কোন টাকা গ্রহণ করেন বা দাবী করেন বা দেওয়ার জন্য প্রস্তাব করেন; বা\n(গ) নিয়ন্ত্রকের লিখিত সম্মতি ব্যতিরেকে অগ্রিম ভাড়া বাবদ এক মাসের ভাড়ার অধিক ভাড়া গ্রহণ করেন;তাহা হইলে তিনি সংক্ষুব্ধ ব্যক্তি বা সরকারের অভিযোগের ভিত্তিতে-\n(অ) দফা (ক) এ উল্লেখিতক্ষেত্রে, প্রথমবারের অপরাধের জন্য মানসম্মত ভাড়ার অতিরিক্ত আদায়কৃত টাকার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন এবং পরবর্তী প্রত্যেকবারের অপরাধের জন্য উক্ত অতিরিক্ত টাকার তিনগুণ পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন;\n(আ) দফা (খ) এ উল্লেখিতক্ষেত্রে, প্রথমবারের অপরাধের জন্য দুই হাজার টাকা পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন এবং পরবর্তী প্রত্যেক বারের অপরাধের জন্য পাঁচ হাজার টাকা পর্যন্ত্ম অর্থদণ্ডে দণ্ডনীয় হইবে;\n(ই) দফা (গ) এ উল্লেখিতক্ষেত্রে, প্রথমবারের অপরাধের জন্য এক মাসের ভাড়ার অতিরিক্ত যে টাকা আদায় করা হইয়াছে উহার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন, এবং পরবর্তী প্রত্যেক বারের অপরাধের জন্য এক মাসের ভাড়ার অতিরিক্ত যে টাকা আদায় করা হইয়াছে উহার তিনগুণ পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন।",
+    "text_bn": "২৩। যদি কোন ব্যক্তি জ্ঞাতসারে-\n(ক) ধারা ৮ বা ধারা ৯ এ বিবৃত কারণ ব্যতিরেকে অন্য কোন কারণে মানসম্মত ভাড়া অপেক্ষা অধিক ভাড়া প্রত্যক্ষ বা পরোক্ষভাবে গ্রহণ করেন; বা\n(খ) ধারা ১১ এ বিবৃত কারণ ব্যতিরেকে অন্য কোন কারণে মানসম্মত ভাড়ার অতিরিক্ত হিসাব প্রত্যক্ষ বা পরোক্ষভাবে প্রিমিয়াম, সালামী, জামানত বা অনুরূপ কোন টাকা গ্রহণ করেন বা দাবী করেন বা দেওয়ার জন্য প্রস্তাব করেন; বা\n(গ) নিয়ন্ত্রকের লিখিত সম্মতি ব্যতিরেকে অগ্রিম ভাড়া বাবদ এক মাসের ভাড়ার অধিক ভাড়া গ্রহণ করেন;তাহা হইলে তিনি সংক্ষুব্ধ ব্যক্তি বা সরকারের অভিযোগের ভিত্তিতে-\n(অ) দফা (ক) এ উল্লেখিতক্ষেত্রে, প্রথমবারের অপরাধের জন্য মানসম্মত ভাড়ার অতিরিক্ত আদায়কৃত টাকার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন এবং পরবর্তী প্রত্যেকবারের অপরাধের জন্য উক্ত অতিরিক্ত টাকার তিনগুণ পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন;\n(আ) দফা (খ) এ উল্লেখিতক্ষেত্রে, প্রথমবারের অপরাধের জন্য দুই হাজার টাকা পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন এবং পরবর্তী প্রত্যেক বারের অপরাধের জন্য পাঁচ হাজার টাকা পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবে;\n(ই) দফা (গ) এ উল্লেখিতক্ষেত্রে, প্রথমবারের অপরাধের জন্য এক মাসের ভাড়ার অতিরিক্ত যে টাকা আদায় করা হইয়াছে উহার দ্বিগুণ পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন, এবং পরবর্তী প্রত্যেক বারের অপরাধের জন্য এক মাসের ভাড়ার অতিরিক্ত যে টাকা আদায় করা হইয়াছে উহার তিনগুণ পর্যন্ত অর্থদণ্ডে দণ্ডনীয় হইবেন।",
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s24",
@@ -497,13 +523,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s25",
@@ -515,17 +541,17 @@
     "section": "25",
     "heading": "বাড়ী-মালিকের ভুল নাম বা ঠিকানা দেওয়ার দণ্ড",
     "chapter": "",
-    "text_bn": "২৫। যদি কোন ভাড়াটিয়া ধারা ১৯ এর অধীন ভাড়া জমা করার সময় ইচ্ছাকৃতভাবে বাড়ী-মালিকের নাম বা ঠিকানা ভুল দিয়া থাকেন, তাহা হইলে তিনি, বাড়ী-মালিকের অভিযোগের ভিত্তিতে, পাঁচশত টাকা পর্যন্ত্ম অর্থ দণ্ডে দণ্ডনীয় হইবেন।",
+    "text_bn": "২৫। যদি কোন ভাড়াটিয়া ধারা ১৯ এর অধীন ভাড়া জমা করার সময় ইচ্ছাকৃতভাবে বাড়ী-মালিকের নাম বা ঠিকানা ভুল দিয়া থাকেন, তাহা হইলে তিনি, বাড়ী-মালিকের অভিযোগের ভিত্তিতে, পাঁচশত টাকা পর্যন্ত অর্থ দণ্ডে দণ্ডনীয় হইবেন।",
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s26",
@@ -541,13 +567,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 3 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s27",
@@ -563,13 +589,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s28",
@@ -585,13 +611,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 4 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 4 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s29",
@@ -607,16 +633,19 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 3 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": true,
+    "core": [
+      "rent"
+    ],
     "time_limit_en": "Complaints about offences under sections 23, 25, 26 or 27 cannot be brought more than six months after the offence (section 29).",
     "time_limit_bn": "ধারা ২৩, ২৫, ২৬ বা ২৭ এর অধীন অপরাধের অভিযোগ অপরাধ সংঘটনের ছয় মাস পর আনা যাবে না (ধারা ২৯)।",
-    "time_limit_is_summary": true
+    "time_limit_is_summary": true,
+    "time_limit_checked": false
   },
   {
     "id": "prca-1991-s30",
@@ -632,13 +661,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 6 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 6 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s31",
@@ -654,13 +683,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s32",
@@ -676,13 +705,13 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 4 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 4 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
   },
   {
     "id": "prca-1991-s33",
@@ -698,12 +727,78 @@
     "text_en": "",
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
     "source_type": "official",
-    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17. 2 known font-conversion errors corrected for display.",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
     "verified_by": "",
     "verified_on": "",
     "issue_types": [
       "rent"
     ],
-    "core": false
+    "core": []
+  },
+  {
+    "id": "prca-1991-s34",
+    "act_id": "748",
+    "lang": "bn",
+    "act_name": "Premises Rent Control Act",
+    "act_name_bn": "বাড়ী ভাড়া নিয়ন্ত্রণ আইন",
+    "year": 1991,
+    "section": "34",
+    "heading": "বিধি প্রণয়নের ক্ষমতা",
+    "chapter": "",
+    "text_bn": "৩৪। (১) এই আইনের উদ্দেশ্য পূরণকল্পে সরকার, সরকারী গেজেটে প্রজ্ঞাপন দ্বারা, বিধি প্রণয়ন করিতে পারিবেন।\n(২) বিশেষ করিয়া এবং উপরি-উক্ত ক্ষমতার সামগ্রিকভাবে ক্ষুন্ন না করিয়া অনুরূপ বিধিতে নিম্নবর্ণিত সকল বা যে কোন বিষয়ে বিধান থাকিতে পারিবে, যথা :-\n(ক) বাড়ী-মালিক কর্তৃক ধারা ১৯ এর অধীন জমাকৃত ভাড়া উঠানোর পদ্ধতি;\n(খ) ধারা ২৯ এ উল্লেখিত অর্থ দণ্ড আদায়ের পদ্ধতি;\n(গ) এই আইনের অধীন কোন তদন্তে নিয়ন্ত্রক, জেলা জজ, অতিরিক্ত জেলা জজ এবং সাব-জজ কর্তৃক অনুসরণীয় পদ্ধতি;\n(ঘ) ধারা ৩০(৫) এ উল্লেখিত আদেশ পুনর্বিবেচনার পদ্ধতি;\n(ঙ) এই আইনের অধীন ইস্যুকৃত নোটিশ জারী করার পদ্ধতি;\n(চ) খরচ ও ফিস ধার্যকরণ, প্রেরণকরণ এবং খরচ ও ফিসের ক্রম নির্ধারণ;\n(ছ) এই অধ্যাদেশের অধীন বিধি দ্বারা নির্ধারিত হওয়া প্রয়োজন এইরূপ অন্যান্য বিষয়।",
+    "text_en": "",
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
+    "source_type": "official",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 4 known font-conversion errors corrected for display.",
+    "verified_by": "",
+    "verified_on": "",
+    "issue_types": [
+      "rent"
+    ],
+    "core": []
+  },
+  {
+    "id": "prca-1991-s35",
+    "act_id": "748",
+    "lang": "bn",
+    "act_name": "Premises Rent Control Act",
+    "act_name_bn": "বাড়ী ভাড়া নিয়ন্ত্রণ আইন",
+    "year": 1991,
+    "section": "35",
+    "heading": "হেফাজত",
+    "chapter": "",
+    "text_bn": "৩৫। Premises Rent Control Ordinance, 1986 (XXII of 1986) অতঃপর উক্ত Ordinance বলিয়া উল্লেখিত, এর মেয়াদ শেষ হওয়া সত্ত্বেও-\n(ক) উক্ত Ordinance এর অধীন প্রণীত বা প্রণীত বলিয়া গণ্য সকল বিধি, এই অধ্যাদেশের বিধানাবলীর সহিত সামঞ্জস্যপূর্ণ হওয়া সাপেক্ষে এবং রহিত বা সংশোধিত না হওয়া পর্যন্ত, বলবত্ থাকিবে এবং এই আইনের অধীন প্রণীত হইয়াছে বলিয়া গণ্য হইবে;\n(খ) উক্ত Ordinance এর কোন বিধানের অধীন প্রদত্ত বা প্রদত্ত বলিয়া গণ্য কোন আদেশ বা নিয়োগ বা কৃত বা কৃত বলিয়া গণ্য কোন কিছু বা গৃহীত বা গৃহীত বলিয়া গণ্য কোন ব্যবস্থা বা শুরু হওয়া বা শুরু হওয়া বলিয়া গণ্য কোন কার্যধারা, এই আইনের বিধানাবলীর সহিত সামঞ্জস্যপূর্ণ হওয়া সাপেক্ষে, বলবত্ থাকিবে এবং এই আইনে অনুরূপ বিধানের অধীন প্রদত্ত, কৃত, গৃহীত বা শুরু বলিয়া গণ্য হইবে;\n(গ) উক্ত Ordinance এর section 15 এর অধীন মানসম্মত ভাড়া নির্ধারণ section 19 এর অধীন ভাড়া জমা প্রদান এবং section 21 এর অধীন মেরামত সংক্রান্ত যে সকল দরখাস্ত এই আইন প্রবর্তনের অব্যবহিত পূর্বে উক্ত Ordinance এর অধীন নিযুক্ত কোন নিয়ন্ত্রকের নিকট নিষ্পন্নাধীন ছিল সে সকল দরখাস্ত, এই আইন প্রবর্তনের তারিখ হইতে এই আইনের অধীন নিযুক্ত নিয়ন্ত্রকের নিকট বদলী হইয়াছে বলিয়া গণ্য হইবে, এবং দরখাস্তগুলি বদলী হওয়ার পূর্বে যে পর্যায়ে ছিল সে পর্যায় হইতে উক্ত নিয়ন্ত্রক তত্সংক্রান্ত কার্যক্রম চালাইয়া যাইবেন;\n(ঘ) উক্ত Ordinance এর section 15, 19, 21 এর অধীন প্রদত্ত নিয়ন্ত্রকের সিদ্ধান্তের বিরুদ্ধে দায়েরকৃত যে সকল আপীল এই আইন প্রবর্তনের অব্যবহিত পূর্বে কোন জেলা জজ, অতিরিক্ত জেলা জজ বা সাব-জজের নিকট নিষ্পন্নাধীন ছিল সেই সকল আপীল এই আইনের অধীন দায়েরকৃত এবং উক্ত জজের নিকট নিষ্পন্নাধীন রহিয়াছে বলিয়া গণ্য হইবে।",
+    "text_en": "",
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
+    "source_type": "official",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 2 known font-conversion errors corrected for display.",
+    "verified_by": "",
+    "verified_on": "",
+    "issue_types": [
+      "rent"
+    ],
+    "core": []
+  },
+  {
+    "id": "prca-1991-s36",
+    "act_id": "748",
+    "lang": "bn",
+    "act_name": "Premises Rent Control Act",
+    "act_name_bn": "বাড়ী ভাড়া নিয়ন্ত্রণ আইন",
+    "year": 1991,
+    "section": "36",
+    "heading": "রহিতকরণ ও হেফাজত",
+    "chapter": "",
+    "text_bn": "৩৬। (১) বাড়ীভাড়া নিয়ন্ত্রণ অধ্যাদেশ, ১৯৯১ (অধ্যাদেশ নং ২, ১৯৯১) এতদ্বারা রহিত করা হইল।\n(২) অনুরূপ রহিতকরণ সত্ত্বেও, রহিত অধ্যাদেশের অধীন কৃত কাজকর্ম বা গৃহীত ব্যবস্থা এই আইনের অধীন কৃত বা গৃহীত হইয়াছে বলিয়া গণ্য হইবে।",
+    "text_en": "",
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
+    "source_type": "official",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23. 3 known font-conversion errors corrected for display.",
+    "verified_by": "",
+    "verified_on": "",
+    "issue_types": [
+      "rent"
+    ],
+    "core": []
   }
 ]

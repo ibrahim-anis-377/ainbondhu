@@ -22,7 +22,7 @@ A free-text case in demo mode is refused with a clear message instead of being g
 
 ## 2. Sample cases with prepared output
 
-`data/samples.json` holds three made-up cases, one per issue type, each with prepared outputs for every AI agent in both languages:
+`data/samples.json` holds seven made-up cases, one per topic, each with prepared outputs for every AI agent in both languages:
 
 | Sample | Document | Cited sections | What it demonstrates |
 |---|---|---|---|
@@ -72,7 +72,7 @@ This is how the app was first shared as a private preview.
 | AI down during a sample case | Prepared output, marked as fallback; free text still fails clearly |
 | Unsupported file type | Rejected before any AI call |
 
-The other tests run all three sample cases end to end in both languages and check that at least 3 risks survive verification, at least one cites the law, the deliberately false citation is removed, and the memo is not altered.
+The other tests run all sample cases end to end in both languages and check that at least 3 risks survive verification, at least one cites the law, the deliberately false citation is removed, and the memo is not altered.
 
 ## Limits of the simulation
 

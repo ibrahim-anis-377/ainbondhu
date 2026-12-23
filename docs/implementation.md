@@ -62,10 +62,10 @@ Deploying to Vercel: push to GitHub, import the repository in Vercel (framework 
 
 23 automated tests, all passing on 18 November 2026:
 
-- **Statute library:** all three Acts present, every section official with a source link, ids unique, conversion errors and footnote markers cleaned.
+- **Statute library:** all seven laws present, every section official with a source link, ids unique, conversion errors and footnote markers cleaned.
 - **Retrieval:** finds the right sections from English, Bangla and Banglish questions; excludes other issue types; always includes core sections; returns nothing for unrelated text.
 - **Verifier:** drops citations that do not exist or were not retrieved; removes invented section numbers and deadlines; keeps references that match, in English and Bangla; removes quotes not in the section; cleans memo text without changing its formatting.
-- **End to end:** all three sample cases in both languages.
+- **End to end:** all sample cases in both languages.
 - **Live AI path with a simulated provider:** output clean-up, retries, fallback models, time limits, the thinking setting and sample fallback. See [simulation_engine.md](simulation_engine.md).
 
 Manual checks: the app was opened in a headless browser at phone and desktop widths, all pages were loaded in both languages, and the sample cases were run with no console errors. Live AI was run on the team's computer against the Gemini API.
@@ -100,7 +100,7 @@ Manual checks: the app was opened in a headless browser at phone and desktop wid
 - **Impact numbers** are demo data.
 - **Voice input** depends on the browser (Chrome and Edge).
 - **Uploads** are limited to about 3 MB; a blurry photo or handwriting can be misread.
-- **Only three issue types and three Acts.**
+- **Only seven topics and seven laws.**
 
 ## Tools used to build it
 

@@ -653,5 +653,901 @@
         }
       }
     }
+  },
+  {
+    "id": "sample-job-loss",
+    "issue_type": "job_loss",
+    "title_en": "Told to leave the same day, without notice",
+    "title_bn": "নোটিশ ছাড়াই একদিনে চাকরি শেষ",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "I worked in a knitwear factory for four years as a permanent worker. Yesterday they gave me this letter and told me not to come back. I got no notice and no compensation. They also want me to sign a paper.",
+    "text_bn": "আমি একটি নিটওয়্যার কারখানায় চার বছর স্থায়ী শ্রমিক হিসেবে কাজ করেছি। গতকাল এই চিঠি দিয়ে আর আসতে মানা করেছে। কোনো নোটিশ বা ক্ষতিপূরণ দেয়নি। একটি কাগজে সইও করতে বলছে।",
+    "document_name": "sample-termination-letter.txt",
+    "document_text": "TERMINATION LETTER (SAMPLE - MADE-UP DETAILS)\nExample Knitwear Ltd., Plot 00, Example Road, Narayanganj.\nDate: 14 December 2026\nTo: Mr. Rahim Example, Machine Operator. Joined: 1 November 2022. Monthly wage: BDT 14,000.\n1. Your service ends today.\n2. No notice or payment in place of notice will be given.\n3. The reasons are business need and unsatisfactory conduct.\n4. Your wage up to today will be paid after you sign the clearance paper.\n5. By signing the clearance paper you confirm that nothing else is owed to you.\nSigned: HR Manager, Example Knitwear Ltd.",
+    "demo_answers": {
+      "en": [
+        "Yes, permanent since 2023.",
+        "No. Nobody gave me a written charge or called me to a hearing.",
+        "No, I have not signed it.",
+        "I received the letter on 14 December 2026."
+      ],
+      "bn": [
+        "হ্যাঁ, ২০২৩ সাল থেকে স্থায়ী।",
+        "না। কেউ লিখিত অভিযোগ দেয়নি বা শুনানিতে ডাকেনি।",
+        "না, এখনো সই করিনি।",
+        "১৪ ডিসেম্বর ২০২৬ তারিখে চিঠি পেয়েছি।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Termination letter",
+          "text_excerpt": "Service ends today. No notice or payment in place of notice. Reasons: business need and unsatisfactory conduct. Wage paid only after signing a clearance paper.",
+          "key_terms": {
+            "parties": [
+              "Example Knitwear Ltd. (Employer)",
+              "Rahim Example (Worker, Machine Operator)"
+            ],
+            "amounts": [
+              "Monthly wage BDT 14,000"
+            ],
+            "dates": [
+              "Joined 1 November 2022",
+              "Letter dated 14 December 2026"
+            ],
+            "obligations": [
+              "Worker must sign a clearance paper before the last wage is paid"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A machine operator lost his job after four years, on the same day, without notice or compensation.",
+          "questions": [
+            "Were you a permanent worker?",
+            "Did you receive a written charge or a hearing about your conduct?",
+            "Have you signed the clearance paper?",
+            "On what date did you receive the letter?"
+          ]
+        },
+        "triage": {
+          "issue_type": "job_loss",
+          "urgency": "high",
+          "urgency_reason": "The income has stopped, a paper is waiting for a signature, and a complaint may have a short time limit.",
+          "unknowns": [
+            "Whether the job ended because of business need or because of alleged misconduct",
+            "Whether unused leave or overtime is also owed",
+            "Whether the factory pays gratuity"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "No notice and no payment in place of it",
+              "what_it_says": "Clauses 1 and 2: service ends today, with no notice or payment in place of notice.",
+              "why_it_matters": "Section 26 of the Bangladesh Labour Act says an employer who ends the job of a permanent worker paid by the month gives 120 days of written notice, or pays wages for that period instead. The letter offers neither.",
+              "citation_id": "bla-2006-s26",
+              "quote": "একশত বিশ দিনের",
+              "confidence": "high"
+            },
+            {
+              "title": "Compensation for years of service is not mentioned",
+              "what_it_says": "Clause 4 speaks only of the wage up to today.",
+              "why_it_matters": "When a permanent job is ended under section 26, the worker is owed thirty days of wages for each completed year of service, or gratuity if that is payable and higher. Ask a legal aid provider to work out the amount.",
+              "citation_id": "bla-2006-s26",
+              "quote": "ত্রিশ দিনের মজুরী",
+              "confidence": "high"
+            },
+            {
+              "title": "Conduct is blamed, but there was no written charge or hearing",
+              "what_it_says": "Clause 3: one reason is unsatisfactory conduct.",
+              "why_it_matters": "Section 24 says a worker cannot be punished for misconduct without a written charge, at least seven days to reply, and a hearing. The letter mixes two reasons, so ask the employer in writing which one applies.",
+              "citation_id": "bla-2006-s24",
+              "quote": "শুনানীর সুযোগ দেওয়া হয়",
+              "confidence": "medium"
+            },
+            {
+              "title": "The time to complain is short",
+              "what_it_says": "The letter is dated 14 December 2026 and does not say how to complain.",
+              "why_it_matters": "Section 33 says a worker sends a written complaint to the employer within thirty days of learning of the cause, by registered post or with a written receipt. The same section does not allow every complaint about a job ended with notice, so show the letter to a legal aid provider soon.",
+              "citation_id": "bla-2006-s33",
+              "quote": "ত্রিশ দিনের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "The clearance paper could be used against you",
+              "what_it_says": "Clause 5: by signing you confirm that nothing else is owed.",
+              "why_it_matters": "I could not find a verified provision for this paper in the library, so treat it as a practical risk. Do not sign it before a legal aid provider has read it.",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A permanent machine operator with four years of service lost his job on 14 December 2026 without notice, compensation or a hearing.",
+          "facts": [
+            "Joined on 1 November 2022 as a machine operator at BDT 14,000 per month.",
+            "The termination letter is dated 14 December 2026 and takes effect the same day.",
+            "No notice, payment in place of notice or compensation was offered.",
+            "No written charge or hearing was given about his conduct.",
+            "He has not signed the clearance paper."
+          ],
+          "next_steps": [
+            "Do not sign the clearance paper before someone you trust has explained it.",
+            "Send the employer a written complaint by registered post and keep the postal receipt.",
+            "Collect proof of your start date, wage and last working day.",
+            "Take the letter and this memo to a legal aid provider or a workers' organisation this week.",
+            "Check any time limit with a legal aid provider."
+          ],
+          "draft_complaint": "To the HR Manager,\nExample Knitwear Ltd.\n\nI, Rahim Example, Machine Operator, received your letter of 14 December 2026 ending my service the same day.\n\nI was a permanent worker. I received no notice, no payment in place of notice, no compensation for my years of service, and no written charge or hearing.\n\nPlease tell me in writing the reason for ending my service, and pay all that is due to me.\n\nRahim Example\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "চাকরি অবসানের চিঠি",
+          "text_excerpt": "আজ থেকে চাকরি শেষ। নোটিশ বা নোটিশের বদলে টাকা দেওয়া হবে না। কারণ ব্যবসার প্রয়োজন ও অসন্তোষজনক আচরণ। ছাড়পত্রে সই করলে তবেই মজুরি।",
+          "key_terms": {
+            "parties": [
+              "উদাহরণ নিটওয়্যার লি. (মালিক)",
+              "রহিম উদাহরণ (শ্রমিক, মেশিন অপারেটর)"
+            ],
+            "amounts": [
+              "মাসিক মজুরি ১৪,০০০ টাকা"
+            ],
+            "dates": [
+              "যোগদান ১ নভেম্বর ২০২২",
+              "চিঠির তারিখ ১৪ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": [
+              "শেষ মজুরি পেতে ছাড়পত্রে সই করতে হবে"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "চার বছর কাজের পর একজন মেশিন অপারেটরের চাকরি একদিনেই শেষ হয়েছে, নোটিশ বা ক্ষতিপূরণ ছাড়া।",
+          "questions": [
+            "আপনি কি স্থায়ী শ্রমিক ছিলেন?",
+            "আচরণ নিয়ে কি লিখিত অভিযোগ বা শুনানি হয়েছিল?",
+            "ছাড়পত্রে কি সই করেছেন?",
+            "কোন তারিখে চিঠি পেয়েছেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "job_loss",
+          "urgency": "high",
+          "urgency_reason": "আয় বন্ধ, একটি কাগজে সই চাওয়া হচ্ছে, এবং অভিযোগের সময়সীমা কম হতে পারে।",
+          "unknowns": [
+            "চাকরি শেষের আসল কারণ ব্যবসার প্রয়োজন নাকি আচরণের অভিযোগ",
+            "ছুটি বা ওভারটাইমের টাকাও বকেয়া কি না",
+            "কারখানা গ্রাচ্যুইটি দেয় কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "নোটিশ বা তার বদলে টাকা নেই",
+              "what_it_says": "দফা ১ ও ২: আজ থেকে চাকরি শেষ, নোটিশ বা তার বদলে টাকা দেওয়া হবে না।",
+              "why_it_matters": "বাংলাদেশ শ্রম আইনের ধারা ২৬ অনুযায়ী মাসিক মজুরির স্থায়ী শ্রমিকের চাকরি শেষ করতে মালিককে ১২০ দিনের লিখিত নোটিশ দিতে হয়, অথবা ঐ সময়ের মজুরি দিতে হয়। চিঠিতে কোনোটিই নেই।",
+              "citation_id": "bla-2006-s26",
+              "quote": "একশত বিশ দিনের",
+              "confidence": "high"
+            },
+            {
+              "title": "চাকরির বছরের ক্ষতিপূরণের কথা নেই",
+              "what_it_says": "দফা ৪-এ শুধু আজ পর্যন্ত মজুরির কথা আছে।",
+              "why_it_matters": "ধারা ২৬ অনুযায়ী স্থায়ী চাকরি শেষ করা হলে প্রতিটি পূর্ণ বছরের জন্য ত্রিশ দিনের মজুরি, অথবা প্রাপ্য গ্রাচ্যুইটি বেশি হলে সেটি পাওনা হয়। পরিমাণটি আইনি সহায়তা প্রদানকারীর কাছে হিসাব করিয়ে নিন।",
+              "citation_id": "bla-2006-s26",
+              "quote": "ত্রিশ দিনের মজুরী",
+              "confidence": "high"
+            },
+            {
+              "title": "আচরণের দোষ দেওয়া হয়েছে, কিন্তু লিখিত অভিযোগ বা শুনানি হয়নি",
+              "what_it_says": "দফা ৩: একটি কারণ অসন্তোষজনক আচরণ।",
+              "why_it_matters": "ধারা ২৪ অনুযায়ী লিখিত অভিযোগ, জবাবের জন্য অন্তত সাত দিন সময় ও শুনানি ছাড়া অসদাচরণের শাস্তি দেওয়া যায় না। চিঠিতে দুটি কারণ মেশানো, তাই আসল কারণটি লিখিতভাবে জানতে চান।",
+              "citation_id": "bla-2006-s24",
+              "quote": "শুনানীর সুযোগ দেওয়া হয়",
+              "confidence": "medium"
+            },
+            {
+              "title": "অভিযোগের সময় কম",
+              "what_it_says": "চিঠির তারিখ ১৪ ডিসেম্বর ২০২৬; কীভাবে অভিযোগ করতে হবে তা লেখা নেই।",
+              "why_it_matters": "ধারা ৩৩ অনুযায়ী কারণ জানার ত্রিশ দিনের মধ্যে মালিকের কাছে রেজিস্ট্রি ডাকে বা লিখিত প্রাপ্তি স্বীকার নিয়ে অভিযোগ পাঠাতে হয়। নোটিশ দিয়ে শেষ করা চাকরি নিয়ে সব অভিযোগ এই ধারায় করা যায় না, তাই দ্রুত চিঠিটি আইনি সহায়তা প্রদানকারীকে দেখান।",
+              "citation_id": "bla-2006-s33",
+              "quote": "ত্রিশ দিনের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "ছাড়পত্র আপনার বিরুদ্ধে ব্যবহার হতে পারে",
+              "what_it_says": "দফা ৫: সই করলে মেনে নেওয়া হবে যে আর কিছু পাওনা নেই।",
+              "why_it_matters": "এই কাগজ সম্পর্কে লাইব্রেরিতে যাচাই করা কোনো বিধান পাইনি, তাই এটিকে ব্যবহারিক ঝুঁকি হিসেবে দেখুন। আইনি সহায়তা প্রদানকারী পড়ার আগে সই করবেন না।",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "চার বছরের স্থায়ী একজন মেশিন অপারেটরের চাকরি ১৪ ডিসেম্বর ২০২৬ তারিখে নোটিশ, ক্ষতিপূরণ বা শুনানি ছাড়া শেষ করা হয়েছে।",
+          "facts": [
+            "১ নভেম্বর ২০২২ থেকে মেশিন অপারেটর, মাসিক মজুরি ১৪,০০০ টাকা।",
+            "চিঠির তারিখ ১৪ ডিসেম্বর ২০২৬, একই দিনে কার্যকর।",
+            "নোটিশ, তার বদলে টাকা বা ক্ষতিপূরণ দেওয়া হয়নি।",
+            "আচরণ নিয়ে লিখিত অভিযোগ বা শুনানি হয়নি।",
+            "ছাড়পত্রে সই করেননি।"
+          ],
+          "next_steps": [
+            "বিশ্বস্ত কেউ বুঝিয়ে দেওয়ার আগে ছাড়পত্রে সই করবেন না।",
+            "রেজিস্ট্রি ডাকে মালিকের কাছে লিখিত অভিযোগ পাঠান এবং ডাক রসিদ রাখুন।",
+            "যোগদানের তারিখ, মজুরি ও শেষ কর্মদিবসের প্রমাণ জোগাড় করুন।",
+            "চিঠি ও এই মেমো নিয়ে এই সপ্তাহেই আইনি সহায়তা প্রদানকারী বা শ্রমিক সংগঠনের কাছে যান।",
+            "সময়সীমা আইনি সহায়তা প্রদানকারীর কাছে জেনে নিন।"
+          ],
+          "draft_complaint": "বরাবর,\nএইচআর ম্যানেজার,\nউদাহরণ নিটওয়্যার লি.\n\nআমি রহিম উদাহরণ, মেশিন অপারেটর। ১৪ ডিসেম্বর ২০২৬ তারিখের চিঠিতে একই দিনে আমার চাকরি শেষ করা হয়েছে।\n\nআমি স্থায়ী শ্রমিক ছিলাম। আমি কোনো নোটিশ, নোটিশের বদলে টাকা, চাকরির বছরের ক্ষতিপূরণ, লিখিত অভিযোগ বা শুনানি পাইনি।\n\nচাকরি শেষ করার কারণ লিখিতভাবে জানানোর এবং আমার সকল পাওনা পরিশোধের অনুরোধ করছি।\n\nরহিম উদাহরণ\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-maternity",
+    "issue_type": "maternity",
+    "title_en": "Unpaid maternity leave, then told to resign",
+    "title_bn": "বেতন ছাড়া মাতৃত্বকালীন ছুটি, পরে চাকরি ছাড়তে বলা",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "I am seven months pregnant with my first child. I have worked in a garment factory for two years. They say I can take 60 days of leave without pay, and that I must resign if I need more. This is the note they gave me.",
+    "text_bn": "আমি সাত মাসের গর্ভবতী, এটি আমার প্রথম সন্তান। দুই বছর ধরে একটি গার্মেন্টসে কাজ করি। তারা বলছে বেতন ছাড়া ৬০ দিন ছুটি পাব, বেশি লাগলে চাকরি ছাড়তে হবে। তারা এই নোটটি দিয়েছে।",
+    "document_name": "sample-leave-note.txt",
+    "document_text": "OFFICE NOTE (SAMPLE - MADE-UP DETAILS)\nExample Apparels Ltd., Plot 00, Example Area, Savar.\nDate: 10 December 2026\nTo: Ms. Nasrin Example, Quality Checker. Joined: 5 January 2025. Monthly wage: BDT 14,500.\n1. You may take 60 days of leave for childbirth.\n2. The leave is without pay.\n3. If you need more than 60 days, please resign. You may apply again later.\n4. Bring the birth certificate when you return.\nSigned: Admin Officer, Example Apparels Ltd.",
+    "demo_answers": {
+      "en": [
+        "Around 20 February 2027.",
+        "I told my supervisor in November, but not in writing.",
+        "No, this is my first child.",
+        "Yes, the hospital gave me a certificate with the date."
+      ],
+      "bn": [
+        "প্রায় ২০ ফেব্রুয়ারি ২০২৭।",
+        "নভেম্বরে সুপারভাইজারকে মুখে বলেছি, লিখিত দিইনি।",
+        "না, এটি প্রথম সন্তান।",
+        "হ্যাঁ, হাসপাতাল তারিখসহ সনদ দিয়েছে।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Office note about leave",
+          "text_excerpt": "60 days of leave for childbirth, without pay. Resign if more is needed. Birth certificate required on return.",
+          "key_terms": {
+            "parties": [
+              "Example Apparels Ltd. (Employer)",
+              "Nasrin Example (Worker, Quality Checker)"
+            ],
+            "amounts": [
+              "Monthly wage BDT 14,500"
+            ],
+            "dates": [
+              "Joined 5 January 2025",
+              "Note dated 10 December 2026"
+            ],
+            "obligations": [
+              "Leave of 60 days without pay",
+              "Resign if more leave is needed",
+              "Bring the birth certificate"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A pregnant garment worker is offered only 60 days of unpaid leave and is told to resign if she needs more.",
+          "questions": [
+            "What is the expected date of birth?",
+            "Have you told the employer about the pregnancy, and how?",
+            "Do you have other living children?",
+            "Do you have a certificate from a doctor?"
+          ]
+        },
+        "triage": {
+          "issue_type": "maternity",
+          "urgency": "high",
+          "urgency_reason": "The birth is about two months away, and the employer needs a notice before the leave starts.",
+          "unknowns": [
+            "Whether the employer has replied to any written notice",
+            "Whether other workers were treated the same way"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "Leave is offered without pay",
+              "what_it_says": "Clause 2: the leave is without pay.",
+              "why_it_matters": "Section 46 of the Bangladesh Labour Act gives a woman worker maternity benefit for the 60 days before and the 60 days after the birth, if she worked for the employer for at least six months before it and did not already have two or more living children. The employer must pay it.",
+              "citation_id": "bla-2006-s46",
+              "quote": "সন্তান প্রসবের অব্যবহিত পরবর্তী",
+              "confidence": "high"
+            },
+            {
+              "title": "The leave is too short",
+              "what_it_says": "Clause 1: 60 days of leave.",
+              "why_it_matters": "Section 47 says that after her notice the employer allows her to be absent for up to 120 days with maternity benefit. The note gives half of that.",
+              "citation_id": "bla-2006-s47",
+              "quote": "১২০ (একশত বিশ) দিন পর্যন্ত",
+              "confidence": "high"
+            },
+            {
+              "title": "Pressure to resign",
+              "what_it_says": "Clause 3: resign if more than 60 days are needed.",
+              "why_it_matters": "Section 50 protects the maternity benefit when an employer ends the job without a sufficient reason in the six months before the birth or the 60 days after it. A resignation could be treated differently, so do not sign one before a legal aid provider has advised you.",
+              "citation_id": "bla-2006-s50",
+              "quote": "প্রসূতি কল্যাণ সুবিধা পাইবার অধিকারী",
+              "confidence": "medium"
+            },
+            {
+              "title": "No written notice yet",
+              "what_it_says": "You told the supervisor, but not in writing.",
+              "why_it_matters": "Section 47 allows the notice to be written or spoken, but a written one is easier to prove. It also asks for the name of the person who would receive the benefit if you die. Proof of the birth is needed within three months of it for payments that depend on that proof.",
+              "citation_id": "bla-2006-s47",
+              "quote": "লিখিত বা মৌখিকভাবে",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A quality checker who is seven months pregnant was offered 60 days of unpaid leave and told to resign if she needs more.",
+          "facts": [
+            "Employed since 5 January 2025 at BDT 14,500 per month.",
+            "The birth is expected around 20 February 2027. This is her first child.",
+            "The note of 10 December 2026 offers 60 days of leave without pay.",
+            "The employer was told by word of mouth in November 2026.",
+            "She has a hospital certificate with the expected date."
+          ],
+          "next_steps": [
+            "Give the employer a written notice with the expected date and keep a signed copy.",
+            "Attach a copy of the hospital certificate, not the original.",
+            "Do not sign a resignation letter before you have had advice.",
+            "Take the note and this memo to a legal aid provider or a workers' organisation.",
+            "Check the time limits for notice and proof of birth with a legal aid provider."
+          ],
+          "draft_complaint": "To the Admin Officer,\nExample Apparels Ltd.\n\nI, Nasrin Example, Quality Checker, am expecting a child around 20 February 2027. A copy of the hospital certificate is attached.\n\nPlease accept this as my notice for maternity leave and maternity benefit. If I die, the benefit should be paid to [name].\n\nYour note of 10 December 2026 offers leave without pay. Please review it and tell me in writing the dates of my leave and when the benefit will be paid. I do not wish to resign.\n\nNasrin Example\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "ছুটি বিষয়ে অফিস নোট",
+          "text_excerpt": "প্রসবের জন্য ৬০ দিন ছুটি, বেতন ছাড়া। বেশি লাগলে চাকরি ছাড়তে হবে। ফেরার সময় জন্ম সনদ আনতে হবে।",
+          "key_terms": {
+            "parties": [
+              "উদাহরণ অ্যাপারেলস লি. (মালিক)",
+              "নাসরিন উদাহরণ (শ্রমিক, কোয়ালিটি চেকার)"
+            ],
+            "amounts": [
+              "মাসিক মজুরি ১৪,৫০০ টাকা"
+            ],
+            "dates": [
+              "যোগদান ৫ জানুয়ারি ২০২৫",
+              "নোটের তারিখ ১০ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": [
+              "বেতন ছাড়া ৬০ দিন ছুটি",
+              "বেশি ছুটি লাগলে চাকরি ছাড়া",
+              "জন্ম সনদ আনা"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "একজন গর্ভবতী গার্মেন্টস শ্রমিককে বেতন ছাড়া মাত্র ৬০ দিন ছুটি দেওয়া হচ্ছে, বেশি লাগলে চাকরি ছাড়তে বলা হয়েছে।",
+          "questions": [
+            "প্রসবের সম্ভাব্য তারিখ কবে?",
+            "মালিককে গর্ভাবস্থার কথা কীভাবে জানিয়েছেন?",
+            "আপনার কি আর জীবিত সন্তান আছে?",
+            "ডাক্তারের সনদ আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "maternity",
+          "urgency": "high",
+          "urgency_reason": "প্রসবের আর প্রায় দুই মাস বাকি, এবং ছুটির আগে মালিককে নোটিশ দেওয়া দরকার।",
+          "unknowns": [
+            "লিখিত নোটিশের কোনো জবাব মালিক দিয়েছেন কি না",
+            "অন্য শ্রমিকদের সাথেও একই আচরণ করা হয়েছে কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "ছুটি বেতন ছাড়া",
+              "what_it_says": "দফা ২: ছুটি বেতন ছাড়া।",
+              "why_it_matters": "বাংলাদেশ শ্রম আইনের ধারা ৪৬ অনুযায়ী নারী শ্রমিক প্রসবের আগের ৬০ দিন ও পরের ৬০ দিনের জন্য প্রসূতি কল্যাণ সুবিধা পান, যদি প্রসবের আগে ঐ মালিকের অধীনে অন্তত ছয় মাস কাজ করে থাকেন এবং আগে থেকে দুই বা তার বেশি সন্তান জীবিত না থাকে। মালিক এটি দিতে বাধ্য।",
+              "citation_id": "bla-2006-s46",
+              "quote": "সন্তান প্রসবের অব্যবহিত পরবর্তী",
+              "confidence": "high"
+            },
+            {
+              "title": "ছুটি কম দেওয়া হচ্ছে",
+              "what_it_says": "দফা ১: ৬০ দিন ছুটি।",
+              "why_it_matters": "ধারা ৪৭ অনুযায়ী নোটিশ পাওয়ার পর মালিক প্রসূতি কল্যাণ সুবিধাসহ ১২০ দিন পর্যন্ত অনুপস্থিত থাকার অনুমতি দেবেন। নোটে তার অর্ধেক দেওয়া হয়েছে।",
+              "citation_id": "bla-2006-s47",
+              "quote": "১২০ (একশত বিশ) দিন পর্যন্ত",
+              "confidence": "high"
+            },
+            {
+              "title": "চাকরি ছাড়ার চাপ",
+              "what_it_says": "দফা ৩: ৬০ দিনের বেশি লাগলে চাকরি ছাড়তে হবে।",
+              "why_it_matters": "প্রসবের আগের ছয় মাস বা পরের ৬০ দিনের মধ্যে যথেষ্ট কারণ ছাড়া মালিক চাকরি শেষ করলেও ধারা ৫০ প্রসূতি কল্যাণ সুবিধা রক্ষা করে। নিজে পদত্যাগ করলে বিষয়টি ভিন্ন হতে পারে, তাই পরামর্শের আগে পদত্যাগপত্রে সই করবেন না।",
+              "citation_id": "bla-2006-s50",
+              "quote": "প্রসূতি কল্যাণ সুবিধা পাইবার অধিকারী",
+              "confidence": "medium"
+            },
+            {
+              "title": "এখনো লিখিত নোটিশ দেওয়া হয়নি",
+              "what_it_says": "সুপারভাইজারকে মুখে জানিয়েছেন, লিখিত দেননি।",
+              "why_it_matters": "ধারা ৪৭ অনুযায়ী নোটিশ লিখিত বা মৌখিক হতে পারে, তবে লিখিত নোটিশ প্রমাণ করা সহজ। আপনার মৃত্যু হলে কে সুবিধা পাবেন, তার নামও দিতে হয়। যে টাকা প্রসবের প্রমাণের উপর নির্ভর করে, তার জন্য তিন মাসের মধ্যে প্রমাণ দিতে হয়।",
+              "citation_id": "bla-2006-s47",
+              "quote": "লিখিত বা মৌখিকভাবে",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "সাত মাসের গর্ভবতী একজন কোয়ালিটি চেকারকে বেতন ছাড়া ৬০ দিন ছুটি দেওয়া হয়েছে এবং বেশি লাগলে চাকরি ছাড়তে বলা হয়েছে।",
+          "facts": [
+            "৫ জানুয়ারি ২০২৫ থেকে কর্মরত, মাসিক মজুরি ১৪,৫০০ টাকা।",
+            "প্রসবের সম্ভাব্য তারিখ প্রায় ২০ ফেব্রুয়ারি ২০২৭। এটি প্রথম সন্তান।",
+            "১০ ডিসেম্বর ২০২৬-এর নোটে বেতন ছাড়া ৬০ দিন ছুটি দেওয়া হয়েছে।",
+            "নভেম্বর ২০২৬-এ মালিকপক্ষকে মুখে জানানো হয়েছে।",
+            "সম্ভাব্য তারিখসহ হাসপাতালের সনদ আছে।"
+          ],
+          "next_steps": [
+            "সম্ভাব্য তারিখসহ মালিককে লিখিত নোটিশ দিন এবং সই করা কপি রাখুন।",
+            "হাসপাতালের সনদের কপি দিন, মূল কাগজ নয়।",
+            "পরামর্শের আগে পদত্যাগপত্রে সই করবেন না।",
+            "নোট ও এই মেমো নিয়ে আইনি সহায়তা প্রদানকারী বা শ্রমিক সংগঠনের কাছে যান।",
+            "নোটিশ ও প্রসবের প্রমাণ দেওয়ার সময়সীমা আইনি সহায়তা প্রদানকারীর কাছে জেনে নিন।"
+          ],
+          "draft_complaint": "বরাবর,\nঅ্যাডমিন অফিসার,\nউদাহরণ অ্যাপারেলস লি.\n\nআমি নাসরিন উদাহরণ, কোয়ালিটি চেকার। আমার সন্তান প্রসবের সম্ভাব্য তারিখ প্রায় ২০ ফেব্রুয়ারি ২০২৭। হাসপাতালের সনদের কপি সংযুক্ত।\n\nএটিকে আমার মাতৃত্বকালীন ছুটি ও প্রসূতি কল্যাণ সুবিধার নোটিশ হিসেবে গ্রহণ করুন। আমার মৃত্যু হলে সুবিধাটি [নাম] পাবেন।\n\n১০ ডিসেম্বর ২০২৬-এর নোটে বেতন ছাড়া ছুটির কথা আছে। বিষয়টি আবার দেখে ছুটির তারিখ ও সুবিধা কবে দেওয়া হবে তা লিখিতভাবে জানানোর অনুরোধ করছি। আমি চাকরি ছাড়তে চাই না।\n\nনাসরিন উদাহরণ\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-injury",
+    "issue_type": "work_injury",
+    "title_en": "Hand injured by a machine, asked to give up claims",
+    "title_bn": "মেশিনে হাতে আঘাত, দাবি ছেড়ে দিতে চাপ",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My hand was badly injured by a press machine at work three weeks ago. The factory offers me 3,000 taka if I sign this paper. I cannot work now.",
+    "text_bn": "তিন সপ্তাহ আগে কাজের সময় প্রেস মেশিনে আমার হাতে গুরুতর আঘাত লাগে। এই কাগজে সই করলে কারখানা ৩,০০০ টাকা দেবে বলছে। আমি এখন কাজ করতে পারছি না।",
+    "document_name": "sample-settlement-paper.txt",
+    "document_text": "SETTLEMENT PAPER (SAMPLE - MADE-UP DETAILS)\nExample Plastics Ltd., Plot 00, Example Industrial Area, Tongi.\nDate: 18 December 2026\nWorker: Mr. Jamal Example, Press Operator. Monthly wage: BDT 13,000.\n1. The worker was injured on 1 December 2026 while using the press machine.\n2. The company will pay BDT 3,000 once, as help.\n3. The worker gives up every claim for this injury, now and in the future.\n4. The worker will pay for any further treatment.\nWorker signature: ____________",
+    "demo_answers": {
+      "en": [
+        "Two fingers were crushed. The doctor says I cannot work for at least two months.",
+        "About BDT 11,000 so far, paid by my family.",
+        "The supervisor saw it, but nobody wrote anything down.",
+        "No, I have not signed."
+      ],
+      "bn": [
+        "দুটি আঙুল থেঁতলে গেছে। ডাক্তার বলেছেন অন্তত দুই মাস কাজ করতে পারব না।",
+        "এ পর্যন্ত প্রায় ১১,০০০ টাকা, পরিবার দিয়েছে।",
+        "সুপারভাইজার দেখেছেন, কিন্তু কেউ কিছু লিখে রাখেনি।",
+        "না, সই করিনি।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Settlement paper, not signed",
+          "text_excerpt": "One payment of BDT 3,000 as help. The worker gives up every claim for the injury and pays for further treatment.",
+          "key_terms": {
+            "parties": [
+              "Example Plastics Ltd. (Employer)",
+              "Jamal Example (Worker, Press Operator)"
+            ],
+            "amounts": [
+              "Monthly wage BDT 13,000",
+              "Offer of BDT 3,000"
+            ],
+            "dates": [
+              "Injury on 1 December 2026",
+              "Paper dated 18 December 2026"
+            ],
+            "obligations": [
+              "Worker gives up every claim",
+              "Worker pays for further treatment"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A press operator injured at work is offered BDT 3,000 if he gives up every claim.",
+          "questions": [
+            "What is the injury, and how long can you not work?",
+            "How much has the treatment cost, and who paid?",
+            "Was the accident reported or written down?",
+            "Have you signed the paper?"
+          ]
+        },
+        "triage": {
+          "issue_type": "work_injury",
+          "urgency": "high",
+          "urgency_reason": "You cannot work, treatment continues, and you are being asked to give up your claims.",
+          "unknowns": [
+            "Whether the injury is permanent",
+            "Whether the factory gave any safety instructions or guards for the machine",
+            "Whether the accident was reported to an inspector"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "Signing away every claim",
+              "what_it_says": "Clause 3: the worker gives up every claim for this injury.",
+              "why_it_matters": "Section 165 of the Bangladesh Labour Act says an agreement in which a worker gives up the right to compensation for a work injury is void as far as it removes or reduces what is payable. Still, do not sign: a signed paper can cause delay and dispute.",
+              "citation_id": "bla-2006-s165",
+              "quote": "পাওয়ার অধিকার পরিত্যাগ করেন",
+              "confidence": "high"
+            },
+            {
+              "title": "Compensation is presented as help",
+              "what_it_says": "Clause 2: the company will pay BDT 3,000 once, as help.",
+              "why_it_matters": "Section 150 makes the employer liable to pay compensation when a worker is injured in an accident that arises out of and in the course of the job. There are exceptions, for example an injury that does not stop the worker from working for more than three days.",
+              "citation_id": "bla-2006-s150",
+              "quote": "ক্ষতিপূরণ দিতে বাধ্য থাকিবেন",
+              "confidence": "high"
+            },
+            {
+              "title": "No written notice of the accident",
+              "what_it_says": "The supervisor saw the accident, but nothing was written down.",
+              "why_it_matters": "Section 157 says notice of the accident is given as soon as possible, and the claim is made within two years of it. The notice gives the name and address of the injured person, the cause and the date, in simple words.",
+              "citation_id": "bla-2006-s157",
+              "quote": "দুই বৎসরের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "The right amount is not known yet",
+              "what_it_says": "The offer is BDT 3,000, less than the treatment has already cost.",
+              "why_it_matters": "The amount depends on tables that are not in the library, so I could not find a verified provision for it. Ask a legal aid provider to work it out after a doctor has described the injury in writing.",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A press operator injured on 1 December 2026 cannot work and is asked to give up every claim for BDT 3,000.",
+          "facts": [
+            "Two fingers were crushed by a press machine on 1 December 2026.",
+            "The doctor says he cannot work for at least two months.",
+            "Treatment has cost about BDT 11,000, paid by his family.",
+            "The supervisor saw the accident. Nothing was written down.",
+            "The settlement paper of 18 December 2026 is not signed."
+          ],
+          "next_steps": [
+            "Do not sign the paper before a legal aid provider has read it.",
+            "Give the employer a written notice of the accident and keep a signed copy or postal receipt.",
+            "Ask the doctor for a written description of the injury and how long you cannot work.",
+            "Keep every bill and prescription, and write down the names of witnesses.",
+            "Take this memo to a legal aid provider and check the time limit with them."
+          ],
+          "draft_complaint": "To the Manager,\nExample Plastics Ltd.\n\nI, Jamal Example, Press Operator, of [address], was injured on 1 December 2026 while using the press machine at work. Two fingers of my hand were crushed. The supervisor was present.\n\nPlease accept this as my notice of the accident. I ask you to pay the compensation that is due and the cost of my treatment. I do not agree to give up my claims.\n\nJamal Example\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "মীমাংসার কাগজ, সই করা হয়নি",
+          "text_excerpt": "সহায়তা হিসেবে এককালীন ৩,০০০ টাকা। শ্রমিক আঘাতের সব দাবি ছেড়ে দেবেন এবং পরের চিকিৎসার খরচ নিজে দেবেন।",
+          "key_terms": {
+            "parties": [
+              "উদাহরণ প্লাস্টিকস লি. (মালিক)",
+              "জামাল উদাহরণ (শ্রমিক, প্রেস অপারেটর)"
+            ],
+            "amounts": [
+              "মাসিক মজুরি ১৩,০০০ টাকা",
+              "প্রস্তাব ৩,০০০ টাকা"
+            ],
+            "dates": [
+              "আঘাত ১ ডিসেম্বর ২০২৬",
+              "কাগজের তারিখ ১৮ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": [
+              "শ্রমিক সব দাবি ছেড়ে দেবেন",
+              "পরের চিকিৎসার খরচ শ্রমিকের"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "কাজে আহত একজন প্রেস অপারেটরকে সব দাবি ছাড়ার শর্তে ৩,০০০ টাকা দেওয়ার প্রস্তাব করা হয়েছে।",
+          "questions": [
+            "আঘাত কেমন, কতদিন কাজ করতে পারবেন না?",
+            "চিকিৎসায় কত খরচ হয়েছে, কে দিয়েছে?",
+            "দুর্ঘটনার কথা কি কোথাও লেখা হয়েছে?",
+            "কাগজে কি সই করেছেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "work_injury",
+          "urgency": "high",
+          "urgency_reason": "আপনি কাজ করতে পারছেন না, চিকিৎসা চলছে, এবং দাবি ছেড়ে দিতে বলা হচ্ছে।",
+          "unknowns": [
+            "আঘাতটি স্থায়ী কি না",
+            "মেশিনে নিরাপত্তার ব্যবস্থা বা নির্দেশ ছিল কি না",
+            "পরিদর্শককে দুর্ঘটনা জানানো হয়েছে কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "সব দাবি ছেড়ে দেওয়ার শর্ত",
+              "what_it_says": "দফা ৩: শ্রমিক এই আঘাতের সব দাবি ছেড়ে দেবেন।",
+              "why_it_matters": "বাংলাদেশ শ্রম আইনের ধারা ১৬৫ অনুযায়ী কাজের আঘাতের ক্ষতিপূরণের অধিকার ছেড়ে দেওয়ার চুক্তি যতটা পাওনা কমায় বা সরায়, ততটা বাতিল। তবু সই করবেন না, কারণ সই করা কাগজে দেরি ও বিরোধ হতে পারে।",
+              "citation_id": "bla-2006-s165",
+              "quote": "পাওয়ার অধিকার পরিত্যাগ করেন",
+              "confidence": "high"
+            },
+            {
+              "title": "ক্ষতিপূরণকে সহায়তা বলা হচ্ছে",
+              "what_it_says": "দফা ২: সহায়তা হিসেবে এককালীন ৩,০০০ টাকা।",
+              "why_it_matters": "ধারা ১৫০ অনুযায়ী চাকরি চলাকালে তা থেকে হওয়া দুর্ঘটনায় শ্রমিক আহত হলে মালিক ক্ষতিপূরণ দিতে বাধ্য। কিছু ব্যতিক্রম আছে, যেমন আঘাতে তিন দিনের বেশি কাজের ক্ষমতা না হারালে।",
+              "citation_id": "bla-2006-s150",
+              "quote": "ক্ষতিপূরণ দিতে বাধ্য থাকিবেন",
+              "confidence": "high"
+            },
+            {
+              "title": "দুর্ঘটনার লিখিত নোটিশ নেই",
+              "what_it_says": "সুপারভাইজার দেখেছেন, কিন্তু কিছু লেখা হয়নি।",
+              "why_it_matters": "ধারা ১৫৭ অনুযায়ী যত শীঘ্র সম্ভব দুর্ঘটনার নোটিশ দিতে হয় এবং দুই বৎসরের মধ্যে দাবি তুলতে হয়। নোটিশে আহত ব্যক্তির নাম, ঠিকানা, আঘাতের কারণ ও তারিখ সহজ ভাষায় লিখতে হয়।",
+              "citation_id": "bla-2006-s157",
+              "quote": "দুই বৎসরের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "সঠিক পরিমাণ এখনো জানা নেই",
+              "what_it_says": "প্রস্তাব ৩,০০০ টাকা, যা এ পর্যন্ত চিকিৎসার খরচের চেয়েও কম।",
+              "why_it_matters": "পরিমাণটি যে তালিকার উপর নির্ভর করে তা লাইব্রেরিতে নেই, তাই এ বিষয়ে যাচাই করা বিধান পাইনি। ডাক্তার আঘাতের লিখিত বিবরণ দেওয়ার পর আইনি সহায়তা প্রদানকারীর কাছে হিসাব করিয়ে নিন।",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "১ ডিসেম্বর ২০২৬ তারিখে আহত একজন প্রেস অপারেটর কাজ করতে পারছেন না, এবং ৩,০০০ টাকার বদলে সব দাবি ছাড়তে বলা হচ্ছে।",
+          "facts": [
+            "১ ডিসেম্বর ২০২৬ তারিখে প্রেস মেশিনে দুটি আঙুল থেঁতলে গেছে।",
+            "ডাক্তার বলেছেন অন্তত দুই মাস কাজ করা যাবে না।",
+            "চিকিৎসায় প্রায় ১১,০০০ টাকা খরচ হয়েছে, পরিবার দিয়েছে।",
+            "সুপারভাইজার দুর্ঘটনা দেখেছেন। কিছু লিখে রাখা হয়নি।",
+            "১৮ ডিসেম্বর ২০২৬-এর কাগজে সই করা হয়নি।"
+          ],
+          "next_steps": [
+            "আইনি সহায়তা প্রদানকারী পড়ার আগে কাগজে সই করবেন না।",
+            "মালিককে দুর্ঘটনার লিখিত নোটিশ দিন এবং সই করা কপি বা ডাক রসিদ রাখুন।",
+            "আঘাত ও কতদিন কাজ করতে পারবেন না, ডাক্তারের কাছ থেকে লিখিত নিন।",
+            "সব বিল ও প্রেসক্রিপশন রাখুন এবং সাক্ষীদের নাম লিখে রাখুন।",
+            "এই মেমো নিয়ে আইনি সহায়তা প্রদানকারীর কাছে যান এবং সময়সীমা জেনে নিন।"
+          ],
+          "draft_complaint": "বরাবর,\nম্যানেজার,\nউদাহরণ প্লাস্টিকস লি.\n\nআমি জামাল উদাহরণ, প্রেস অপারেটর, ঠিকানা [ঠিকানা]। ১ ডিসেম্বর ২০২৬ তারিখে কাজের সময় প্রেস মেশিনে আমার হাতের দুটি আঙুল থেঁতলে যায়। সুপারভাইজার উপস্থিত ছিলেন।\n\nএটিকে দুর্ঘটনার নোটিশ হিসেবে গ্রহণ করুন। আমার প্রাপ্য ক্ষতিপূরণ ও চিকিৎসার খরচ দেওয়ার অনুরোধ করছি। আমি আমার দাবি ছেড়ে দিতে রাজি নই।\n\nজামাল উদাহরণ\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-legal-aid",
+    "issue_type": "legal_aid",
+    "title_en": "Application for a free lawyer was refused",
+    "title_bn": "বিনামূল্যে আইনজীবীর আবেদন নাকচ",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "I am a day labourer. A neighbour has filed a case against me about a boundary wall and I cannot pay a lawyer. I applied for free legal aid, but they sent me this letter saying no. What can I do now?",
+    "text_bn": "আমি দিনমজুর। সীমানা দেয়াল নিয়ে প্রতিবেশী আমার বিরুদ্ধে মামলা করেছে, আইনজীবীর খরচ দিতে পারছি না। বিনামূল্যে আইনি সহায়তার আবেদন করেছিলাম, কিন্তু এই চিঠি দিয়ে না করে দিয়েছে। এখন কী করতে পারি?",
+    "document_name": "sample-refusal-letter.txt",
+    "document_text": "REFUSAL LETTER (SAMPLE - MADE-UP DETAILS)\nLegal Aid Office, Example District.\nDate: 6 December 2026\nTo: Ms. Rokeya Example, Example Village.\n1. Your application for legal aid dated 15 November 2026 is refused.\n2. Reason: proof of income was not attached.\n3. This office will take no further step.\nSigned: For the Legal Aid Office",
+    "demo_answers": {
+      "en": [
+        "I received the letter on 8 December 2026.",
+        "I earn about BDT 9,000 a month. I have no papers for it.",
+        "The next court date is 20 January 2027.",
+        "Yes, I have a copy of my application."
+      ],
+      "bn": [
+        "৮ ডিসেম্বর ২০২৬ তারিখে চিঠি পেয়েছি।",
+        "মাসে প্রায় ৯,০০০ টাকা আয় করি। কোনো কাগজ নেই।",
+        "পরের তারিখ ২০ জানুয়ারি ২০২৭।",
+        "হ্যাঁ, আবেদনের কপি আছে।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Refusal letter",
+          "text_excerpt": "Application for legal aid refused because proof of income was not attached. The office will take no further step.",
+          "key_terms": {
+            "parties": [
+              "Legal Aid Office, Example District",
+              "Rokeya Example (Applicant)"
+            ],
+            "amounts": [],
+            "dates": [
+              "Application dated 15 November 2026",
+              "Letter dated 6 December 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A day labourer facing a civil case was refused free legal aid because no proof of income was attached.",
+          "questions": [
+            "When did you receive the letter?",
+            "What is your monthly income, and do you have any paper that shows it?",
+            "When is the next court date?",
+            "Do you have a copy of your application?"
+          ]
+        },
+        "triage": {
+          "issue_type": "legal_aid",
+          "urgency": "high",
+          "urgency_reason": "There is a court date on 20 January 2027 and a time limit for challenging the refusal.",
+          "unknowns": [
+            "Which paper the office accepts as proof of income",
+            "Whether a new application is quicker than an appeal"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "The refusal can be challenged, but not for long",
+              "what_it_says": "Clause 1: the application is refused. The letter does not mention an appeal.",
+              "why_it_matters": "Section 16 of the Legal Aid Services Act says that a person whose application is refused can appeal to the Director General within 60 days of the decision. The Director General's decision is final.",
+              "citation_id": "lapa-2000-s16",
+              "quote": "৬০ (ষাট) দিনের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "The office closed the file",
+              "what_it_says": "Clause 3: this office will take no further step.",
+              "why_it_matters": "Section 16 lets people apply directly or online at a legal aid office. Ask the office whether you can also apply again with the missing paper, because that may be quicker than an appeal.",
+              "citation_id": "lapa-2000-s16",
+              "quote": "সরাসরি বা অনলাইনে",
+              "confidence": "medium"
+            },
+            {
+              "title": "You were not told about advice",
+              "what_it_says": "The letter does not offer any other help.",
+              "why_it_matters": "Section 2 defines legal aid to include legal information and advice for any applicant, not only for people who qualify for a lawyer. You can ask for advice about your court date now.",
+              "citation_id": "lapa-2000-s2",
+              "quote": "যেকোন আবেদনকারীকে আইনি তথ্য ও পরামর্শসেবা প্রদান",
+              "confidence": "medium"
+            },
+            {
+              "title": "A court date is close",
+              "what_it_says": "Your next date is 20 January 2027.",
+              "why_it_matters": "I could not find a verified provision in the library that stops a case while an appeal for legal aid is waiting. Treat this as a practical risk: do not miss the date, and ask the legal aid office what to do before it.",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A day labourer with a civil case against her was refused legal aid on 6 December 2026 because proof of income was missing.",
+          "facts": [
+            "Applied for legal aid on 15 November 2026.",
+            "The refusal is dated 6 December 2026 and was received on 8 December 2026.",
+            "The reason given is that proof of income was not attached.",
+            "She earns about BDT 9,000 a month as a day labourer and has no papers for it.",
+            "The next court date is 20 January 2027."
+          ],
+          "next_steps": [
+            "Ask the legal aid office in writing which proof of income it accepts.",
+            "Prepare the appeal and attach the refusal letter and a copy of your application.",
+            "Ask whether you can apply again at the same time.",
+            "Go to court on the next date, even if the legal aid question is not settled.",
+            "Check the time limit for the appeal with the legal aid office."
+          ],
+          "draft_complaint": "To the Director General,\n[name and address of the office]\n\nSubject: Appeal against the refusal of legal aid\n\nI, Rokeya Example, applied for legal aid on 15 November 2026. The Legal Aid Office, Example District, refused my application by a letter dated 6 December 2026, because proof of income was not attached.\n\nI am a day labourer. I earn about BDT 9,000 a month and do not receive pay slips. I am attaching [paper that shows income], the refusal letter and a copy of my application.\n\nI face a civil case and the next date is 20 January 2027. I ask you to review the decision and grant me legal aid.\n\nRokeya Example\n[address, phone, date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "আবেদন নাকচের চিঠি",
+          "text_excerpt": "আয়ের প্রমাণ না থাকায় আইনি সহায়তার আবেদন নাকচ। অফিস আর কোনো ব্যবস্থা নেবে না।",
+          "key_terms": {
+            "parties": [
+              "লিগ্যাল এইড অফিস, উদাহরণ জেলা",
+              "রোকেয়া উদাহরণ (আবেদনকারী)"
+            ],
+            "amounts": [],
+            "dates": [
+              "আবেদনের তারিখ ১৫ নভেম্বর ২০২৬",
+              "চিঠির তারিখ ৬ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "দেওয়ানি মামলায় পড়া একজন দিনমজুরের আইনি সহায়তার আবেদন আয়ের প্রমাণ না থাকায় নাকচ হয়েছে।",
+          "questions": [
+            "চিঠি কবে পেয়েছেন?",
+            "মাসিক আয় কত, এবং তার কোনো কাগজ আছে?",
+            "মামলার পরের তারিখ কবে?",
+            "আবেদনের কপি আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "legal_aid",
+          "urgency": "high",
+          "urgency_reason": "২০ জানুয়ারি ২০২৭ মামলার তারিখ, এবং নাকচের বিরুদ্ধে আপিলের সময়সীমা আছে।",
+          "unknowns": [
+            "আয়ের প্রমাণ হিসেবে অফিস কোন কাগজ নেয়",
+            "আপিলের চেয়ে নতুন আবেদন দ্রুত হবে কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "নাকচের বিরুদ্ধে আপিল করা যায়, তবে সময় সীমিত",
+              "what_it_says": "দফা ১: আবেদন নাকচ। চিঠিতে আপিলের কথা নেই।",
+              "why_it_matters": "আইনগত সহায়তা প্রদান আইনের ধারা ১৬ অনুযায়ী আবেদন অগ্রাহ্য হলে সিদ্ধান্তের ৬০ দিনের মধ্যে মহাপরিচালকের কাছে আপিল করা যায়। তাঁর সিদ্ধান্ত চূড়ান্ত।",
+              "citation_id": "lapa-2000-s16",
+              "quote": "৬০ (ষাট) দিনের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "অফিস ফাইল বন্ধ করে দিয়েছে",
+              "what_it_says": "দফা ৩: অফিস আর কোনো ব্যবস্থা নেবে না।",
+              "why_it_matters": "ধারা ১৬ অনুযায়ী লিগ্যাল এইড কার্যালয়ে সরাসরি বা অনলাইনে আবেদন করা যায়। বাদ পড়া কাগজসহ আবার আবেদন করা যাবে কি না জিজ্ঞেস করুন, এতে আপিলের চেয়ে কম সময় লাগতে পারে।",
+              "citation_id": "lapa-2000-s16",
+              "quote": "সরাসরি বা অনলাইনে",
+              "confidence": "medium"
+            },
+            {
+              "title": "পরামর্শ পাওয়ার কথা জানানো হয়নি",
+              "what_it_says": "চিঠিতে অন্য কোনো সাহায্যের কথা নেই।",
+              "why_it_matters": "ধারা ২-এর সংজ্ঞায় যেকোনো আবেদনকারীকে আইনি তথ্য ও পরামর্শ দেওয়াও আইনগত সহায়তার অংশ, শুধু আইনজীবী দেওয়া নয়। মামলার তারিখ নিয়ে এখনই পরামর্শ চাইতে পারেন।",
+              "citation_id": "lapa-2000-s2",
+              "quote": "যেকোন আবেদনকারীকে আইনি তথ্য ও পরামর্শসেবা প্রদান",
+              "confidence": "medium"
+            },
+            {
+              "title": "মামলার তারিখ কাছে",
+              "what_it_says": "পরের তারিখ ২০ জানুয়ারি ২০২৭।",
+              "why_it_matters": "আইনি সহায়তার আপিল চলাকালে মামলা থেমে থাকে, এমন কোনো যাচাই করা বিধান লাইব্রেরিতে পাইনি। এটিকে ব্যবহারিক ঝুঁকি হিসেবে দেখুন: তারিখ বাদ দেবেন না, এবং তার আগে কী করবেন লিগ্যাল এইড অফিসে জিজ্ঞেস করুন।",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "দেওয়ানি মামলায় পড়া একজন দিনমজুরের আইনি সহায়তার আবেদন ৬ ডিসেম্বর ২০২৬ তারিখে আয়ের প্রমাণ না থাকায় নাকচ হয়েছে।",
+          "facts": [
+            "১৫ নভেম্বর ২০২৬ তারিখে আইনি সহায়তার আবেদন করেছেন।",
+            "নাকচের চিঠির তারিখ ৬ ডিসেম্বর ২০২৬, পেয়েছেন ৮ ডিসেম্বর ২০২৬।",
+            "কারণ হিসেবে বলা হয়েছে আয়ের প্রমাণ দেওয়া হয়নি।",
+            "দিনমজুরি করে মাসে প্রায় ৯,০০০ টাকা আয়, কোনো কাগজ নেই।",
+            "মামলার পরের তারিখ ২০ জানুয়ারি ২০২৭।"
+          ],
+          "next_steps": [
+            "আয়ের কোন প্রমাণ নেওয়া হয় তা লিগ্যাল এইড অফিসে লিখিতভাবে জিজ্ঞেস করুন।",
+            "আপিল তৈরি করুন, সাথে নাকচের চিঠি ও আবেদনের কপি দিন।",
+            "একই সাথে নতুন আবেদন করা যাবে কি না জেনে নিন।",
+            "আইনি সহায়তার বিষয়টি ঠিক না হলেও মামলার তারিখে আদালতে যান।",
+            "আপিলের সময়সীমা লিগ্যাল এইড অফিসে জেনে নিন।"
+          ],
+          "draft_complaint": "বরাবর,\nমহাপরিচালক,\n[অফিসের নাম ও ঠিকানা]\n\nবিষয়: আইনি সহায়তার আবেদন নাকচের বিরুদ্ধে আপিল\n\nআমি রোকেয়া উদাহরণ, ১৫ নভেম্বর ২০২৬ তারিখে আইনি সহায়তার আবেদন করি। আয়ের প্রমাণ না থাকায় লিগ্যাল এইড অফিস, উদাহরণ জেলা, ৬ ডিসেম্বর ২০২৬ তারিখের চিঠিতে আবেদনটি নাকচ করে।\n\nআমি দিনমজুর। মাসে প্রায় ৯,০০০ টাকা আয় করি এবং কোনো পে-স্লিপ পাই না। [আয়ের কাগজ], নাকচের চিঠি ও আবেদনের কপি সংযুক্ত করছি।\n\nআমার বিরুদ্ধে একটি দেওয়ানি মামলা চলছে, পরের তারিখ ২০ জানুয়ারি ২০২৭। সিদ্ধান্তটি আবার দেখে আমাকে আইনি সহায়তা দেওয়ার অনুরোধ করছি।\n\nরোকেয়া উদাহরণ\n[ঠিকানা, ফোন, তারিখ]"
+        }
+      }
+    }
   }
 ]

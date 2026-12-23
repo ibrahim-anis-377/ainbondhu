@@ -21,11 +21,11 @@ test('retrieval finds the right official sections from English, Bangla and Bangl
   for (const core of ['prca-1991-s10', 'prca-1991-s13', 'prca-1991-s29']) assert.ok(ids('rent', 'repair').includes(core), 'core sections are always offered');
 });
 
-test('statute library holds official text for all three Acts', () => {
+test('statute library holds official text for all its Acts', () => {
   const acts = new Set(statutes.map(e => e.act_name));
-  assert.deepStrictEqual([...acts].sort(), ['Bangladesh Labour Act', 'Consumer Rights Protection Act', 'Premises Rent Control Act']);
+  assert.deepStrictEqual([...acts].sort(), ['Bangladesh Labour Act', 'Consumer Rights Protection Act', 'Food Safety Act', 'Legal Aid Services (Amendment) Act', 'Legal Aid Services Act', 'Premises Rent Control Act', 'Rent Receipt Ordinance']);
   assert.ok(statutes.length > 90);
-  assert.ok(statutes.every(e => e.text_bn && e.source_type === 'official' && /bdlaws\.minlaw\.gov\.bd/.test(e.source_url)));
+  assert.ok(statutes.every(e => (e.lang === 'en' ? e.text_en : e.text_bn) && e.source_type === 'official' && /bdlaws\.minlaw\.gov\.bd/.test(e.source_url)));
   assert.strictEqual(new Set(statutes.map(e => e.id)).size, statutes.length, 'ids are unique');
   assert.ok(!statutes.some(e => /\u09F0|\d\[/.test(e.text_bn)), 'conversion errors and footnote markers are cleaned');
 });

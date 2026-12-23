@@ -2,27 +2,31 @@
 
 AinBondhu uses three kinds of data: the law (official text), app configuration and made-up sample cases. It stores no user data.
 
-## 1. The law: official text of three Acts
+## 1. The law: official text of seven laws
 
 **Source:** Laws of Bangladesh, the official website of the Legislative and Parliamentary Affairs Division, Government of Bangladesh: [bdlaws.minlaw.gov.bd](http://bdlaws.minlaw.gov.bd). The text is the official Bangla text as published there, including amendments incorporated by the site.
 
-**Extracted:** 17 November 2026.
+**Extracted:** 23 December 2026. Each file in `data/source/acts/` holds its own download time.
 
-| Act | Official page | Sections loaded | Issue type |
-|---|---|---|---|
-| Premises Rent Control Act 1991 (বাড়ী ভাড়া নিয়ন্ত্রণ আইন, ১৯৯১) | [act-details-748](http://bdlaws.minlaw.gov.bd/act-details-748.html) | 32 of 36: all except the short title, rule-making, saving and repeal sections | House rent |
-| Consumer Rights Protection Act 2009 (ভোক্তা-অধিকার সংরক্ষণ আইন, ২০০৯) | [act-details-1014](http://bdlaws.minlaw.gov.bd/act-details-1014.html) | 35: section 2 (definitions), 37 to 56 (offences and penalties), 57 to 65 (trial, complaints, time limits), 66 to 68 (civil remedies), 70 and 76 | Consumer |
-| Bangladesh Labour Act 2006 (বাংলাদেশ শ্রম আইন, ২০০৬) | [act-details-952](http://bdlaws.minlaw.gov.bd/act-details-952.html) | 39: appointment, classification and termination (3, 4, 5, 20, 22, 23, 26, 27, 30, 31, 33), working hours, overtime and leave (100, 102, 103, 108, 115 to 119), and the whole wages chapter (120 to 137) | Unpaid wages |
+| Law | Sections loaded | Topic |
+|---|---|---|
+| [Premises Rent Control Act 1991](http://bdlaws.minlaw.gov.bd/act-details-748.html) | 36 | House rent |
+| [Rent Receipt Ordinance 1959](http://bdlaws.minlaw.gov.bd/act-details-292.html) | 2 | None: in the library only |
+| [Bangladesh Labour Act 2006](http://bdlaws.minlaw.gov.bd/act-details-952.html) | 368 | Unpaid wages, losing a job, maternity, injury at work |
+| [Consumer Rights Protection Act 2009](http://bdlaws.minlaw.gov.bd/act-details-1014.html) | 82 | Consumer |
+| [Food Safety Act 2013](http://bdlaws.minlaw.gov.bd/act-details-1127.html) | 90 | Consumer |
+| [Legal Aid Services Act 2000](http://bdlaws.minlaw.gov.bd/act-details-834.html) | 40 | Free legal aid |
+| [Legal Aid Services (Amendment) Act 2026](http://bdlaws.minlaw.gov.bd/act-details-1674.html) | 2: sections 1 and 34 (commencement, mediation schedule) | Free legal aid; mediation notice for rent |
 
-Total: **106 sections, about 80,000 characters** of Bangla text.
+Total: **620 sections**. Choices that a person must approve are in [review-queue.md](review-queue.md).
 
-The rest of the Labour Act (369 sections: factories, safety, trade unions and so on) is left out because it does not bear on unpaid wages.
+All sections of a law are loaded, but only a few are key sections that the AI always gets for a topic. The schedules of the Labour Act are not on the official page, so they are not in the library.
 
 ### How it was collected and processed
 
-1. The three official pages were opened in a browser, and each section's heading, chapter and text were saved exactly as displayed to `data/source/bdlaws-official-bangla.json`.
-2. `scripts/import-bdlaws.js` turns that file into one file per law in `data/laws/`, plus an index. Anyone can re-run it and get the same result. It:
-   - selects the sections listed above;
+1. `scripts/fetch-bdlaws.js` saved each official page to `data/source/acts/<id>.json`. The earlier browser copy, `data/source/bdlaws-official-bangla.json`, is no longer read.
+2. `scripts/import-bdlaws.js` turns those files into one file per law in `data/laws/`, plus an index. Anyone can re-run it and get the same result. It:
+   - loads the sections listed above;
    - removes footnote reference numbers that the website places before amended text (for example `158[`), keeping the brackets that mark amendments;
    - corrects a fixed list of known font-conversion errors that appear on the website itself, for example `ৰ` written for `ক্ষ` (`ৰতি` for `ক্ষতি`), `বিরম্নদ্ধে` for `বিরুদ্ধে` and `দরখাসত্দ` for `দরখাস্ত`. Each section records how many corrections were made;
    - keeps any team verification already recorded when it is re-run.
@@ -50,13 +54,15 @@ The website sends UTF-16 text and is slow. The tool waits at least 3 seconds bet
 | `id` | For example `prca-1991-s10` (Act code, year, section) |
 | `act_name`, `act_name_bn`, `year`, `section`, `heading`, `chapter` | Identification |
 | `text_bn` | The official Bangla text of the section |
-| `text_en` | The official text when a law is published in English. Empty for the three Bangla Acts loaded now; the AI explains them in English |
+| `text_en` | The official text when a law is published in English. Empty for the Bangla laws; the AI explains them in English |
 | `lang`, `act_id` | The language of the official text (`bn` or `en`), and the law's number on the official website |
 | `unit` | Only when the entry is not a section: `article`, `preamble` or `schedule` |
 | `source_url`, `source_type`, `source_note` | Where it came from and what processing was applied |
 | `verified_by`, `verified_on` | Filled in when a team member has checked the section against the official page |
-| `issue_types`, `core` | Which issue type it serves; whether Retrieval always includes it |
-| `time_limit_en`, `time_limit_bn` | A plain-language summary of a time limit in the section (only on 5 sections) |
+| `issue_types`, `core` | Which topics it serves; the topics for which Retrieval always includes it |
+| `time_limit_en`, `time_limit_bn` | A plain-language summary of a time limit in the section (10 sections) |
+| `time_limit_checked` | `false` until a person has checked the summary; the app says so |
+| `amended_by` | The law that changed something this section depends on, when the new text is not on the page |
 
 ### Time limits
 
@@ -69,6 +75,11 @@ These summaries were written for the app from the official text, and are marked 
 | Labour Act, section 132 | Labour Court application within 12 months of the wages being due or deducted |
 | Consumer Act, section 60 | Complaint within 30 days of the cause of action |
 | Rent Act, section 29 | Complaints about offences under sections 23, 25, 26 or 27 within 6 months |
+| Labour Act, section 33 | Complaint to the employer within 30 days of learning of the cause, then the Labour Court within 30 days |
+| Labour Act, section 47 | Notice within 7 days after the birth; proof of the birth within 3 months |
+| Labour Act, section 157 | Injury claim within 2 years |
+| Food Safety Act, section 66 | Case in the Food Court within 30 days of the cause |
+| Legal Aid Services Act, section 16 | Appeal against a refusal within 60 days |
 
 ### Verification status
 
@@ -82,12 +93,12 @@ The Acts are laws of Bangladesh published by the Government on its official webs
 
 | File | Content | Source |
 |---|---|---|
-| `data/issue-types.json` | The three topics: English and Bangla labels, laws, core sections and evidence checklists. `helplines`, `draft_type` and `safety` are recorded for later topics and are not used by the app yet | Written by the team |
+| `data/issue-types.json` | The seven topics: English and Bangla labels, laws, core sections and evidence checklists. `draft_type` decides who the draft is addressed to, and `pre_case_mediation` lists the sections behind the mediation notice. `helplines` and `safety` are not used yet | Written by the team |
 | `data/search-words/` (word lists) | English and Banglish words (for example "advance", "beton", "salami") and everyday Bangla words (for example বেতন, রসিদ) mapped to the terms used in the Acts (মজুরী, রশিদ) | Written by the team |
 
 ## 3. Sample cases
 
-`data/samples.json` holds three cases, one per issue type. **All names, addresses, amounts and documents are made up.** Each sample includes a made-up document (a rental agreement, an appointment letter or a sales receipt), answers to the clarifying questions, and prepared outputs in English and Bangla for every AI agent, used in demo mode (see [simulation_engine.md](simulation_engine.md)).
+`data/samples.json` holds seven cases, one per topic. **All names, addresses, amounts and documents are made up.** Each sample includes a made-up document (for example a rental agreement or a termination letter), answers to the clarifying questions, and prepared outputs in English and Bangla for every AI agent, used in demo mode (see [simulation_engine.md](simulation_engine.md)).
 
 The rent sample includes one deliberately false citation (a "section 50" that does not exist) to show the Verifier removing it. The prepared output is labelled to say so.
 

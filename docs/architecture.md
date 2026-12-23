@@ -14,7 +14,7 @@ flowchart LR
   A --> V[Verifier<br/>lib/verifier.js]
   A --> L[AI wrapper<br/>lib/llm.js]
   L -- HTTPS, key stays on server --> G[Google Gemini API]
-  R --> D[(data/laws/<br/>106 official sections)]
+  R --> D[(data/laws/<br/>620 official sections)]
   V --> D
   A --> SM[(data/samples.json<br/>3 made-up cases)]
 ```
@@ -81,7 +81,7 @@ Everything removed is listed in the "How this answer was made" panel.
 | Whole step takes more than 50 seconds | Stop and show "The AI service is busy or slow right now" |
 | AI fails on a sample case | Show the sample's prepared output, labelled as such |
 | No AI key configured | Demo mode: sample cases work; free-text cases show a clear message |
-| Case outside the three issue types | Triage marks it out of scope; the user is sent to Find help |
+| Case outside the available topics | Triage marks it out of scope; the user is sent to Find help |
 | Request for fraud, harassment, forgery or evidence tampering | Triage refuses; no further agents run |
 
 Model order: `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`, `gemini-3.7-flash`, `gemini-3.6-flash`. All are configurable.

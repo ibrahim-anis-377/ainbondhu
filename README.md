@@ -28,7 +28,7 @@ You need Node.js 18 or newer. There is nothing to install.
 npm run dev
 ```
 
-Open http://localhost:3000. Without an AI key the app runs in **demo mode**: the three sample cases show prepared output, while the Retrieval and Verifier steps run for real.
+Open http://localhost:3000. Without an AI key the app runs in **demo mode**: the sample cases show prepared output, while the Retrieval and Verifier steps run for real.
 
 ## Turn on live AI
 
@@ -77,7 +77,7 @@ lib/llm.js          Gemini API wrapper (server side only)
 data/laws/          the statute library: index.json, and one file of sections per law
 data/search-words/  everyday words mapped to the terms the laws use, one file per topic
 data/issue-types.json  topics: labels, laws, core sections, evidence checklists
-data/samples.json   three made-up sample cases with prepared demo output
+data/samples.json   seven made-up sample cases with prepared demo output
 public/             the web app (HTML, CSS, JavaScript; no framework)
 server.js           local development server
 test/               automated tests (npm test)
@@ -87,24 +87,28 @@ scripts/fetch-bdlaws.js   downloads laws from the official website (does not add
 
 ## The statute library
 
-`data/laws/` holds **106 sections of official Bangla law text** from the government's Laws of Bangladesh website (bdlaws.minlaw.gov.bd):
+`data/laws/` holds **620 sections of official law text from 7 laws** from the government's Laws of Bangladesh website (bdlaws.minlaw.gov.bd):
 
-| Act | Sections loaded | Issue type |
+| Law | Sections loaded | Topic |
 |---|---|---|
-| Premises Rent Control Act 1991 (বাড়ী ভাড়া নিয়ন্ত্রণ আইন) | 32 of 36 (all except title, rule-making and repeal) | House rent |
-| Consumer Rights Protection Act 2009 (ভোক্তা-অধিকার সংরক্ষণ আইন) | 35: definitions, offences (37 to 56), trial and complaints (57 to 65), civil remedies (66 to 68), 70, 76 | Consumer |
-| Bangladesh Labour Act 2006 (বাংলাদেশ শ্রম আইন) | 39: appointment and termination, working hours and leave, and the whole wages chapter (120 to 137) | Unpaid wages |
+| Premises Rent Control Act 1991 | 36 | House rent |
+| Rent Receipt Ordinance 1959 | 2 | None: in the library only |
+| Bangladesh Labour Act 2006 | 368 | Unpaid wages, losing a job, maternity, injury at work |
+| Consumer Rights Protection Act 2009 | 82 | Consumer |
+| Food Safety Act 2013 | 90 | Consumer |
+| Legal Aid Services Act 2000 | 40 | Free legal aid |
+| Legal Aid Services (Amendment) Act 2026 | 2: sections 1 and 34 (commencement, mediation schedule) | Free legal aid; mediation notice for rent |
 
 How it was built:
 
-1. The browser saved the Acts' official pages to `data/source/bdlaws-official-bangla.json`.
-2. `node scripts/import-bdlaws.js` selects the sections above, corrects a few known font-conversion errors on the source site (for example `ৰ` for `ক্ষ`), removes footnote numbers, and writes one file per law to `data/laws/`, plus `data/laws/index.json`. The script lists every correction it makes.
+1. `scripts/fetch-bdlaws.js` saved the official pages to `data/source/acts/`.
+2. `node scripts/import-bdlaws.js` loads the sections above, corrects a few known font-conversion errors on the source site (for example `ৰ` for `ক্ষ`), removes footnote numbers, and writes one file per law to `data/laws/`, plus `data/laws/index.json`. The script lists every correction it makes.
 
 Each section shows an amber **"Official text · team check pending"** badge until a team member checks it. To mark a section checked, compare it with the official page, then fill `verified_by` (name) and `verified_on` (date) in that law's file in `data/laws/`. Then run `node scripts/import-bdlaws.js` again: it keeps these fields and updates the counts in the index.
 
-The time-limit notes (`time_limit_en` / `time_limit_bn`) are short plain-language summaries written for the app, marked `time_limit_is_summary`. Check them too.
+The time-limit notes (`time_limit_en` / `time_limit_bn`) are short plain-language summaries written for the app, marked `time_limit_is_summary`. The app says that they are unchecked until `time_limit_checked` is `true`. [docs/review-queue.md](docs/review-queue.md) lists what a person must approve.
 
-The official text is in Bangla; `text_en` is empty. The AI explains the law in English when the user chooses English. If you add an English translation to `text_en`, the app shows it in English mode.
+Six of the laws are in Bangla, so their `text_en` is empty; the 1959 Ordinance is in English. The AI explains the law in English when the user chooses English. If you add an English translation to `text_en`, the app shows it in English mode.
 
 ## Download more laws
 
@@ -120,7 +124,7 @@ It downloads one page at a time with a pause between pages, skips laws it alread
 ## Add a new issue type
 
 1. Add an object to `data/issue-types.json` with the same fields as the existing topics, and add everyday words for it in `data/search-words/<id>.json`.
-2. Add the Act to `ACTS` in `scripts/import-bdlaws.js` and its official text to the source file, then run the importer. List the Act's id in the topic's `laws`.
+2. Add the Act to `ACTS` in `scripts/import-bdlaws.js` after downloading it, then run the importer. List the Act's id in the topic's `laws`, and choose `draft_type`: `letter` (to the other party) or `authority` (to an office).
 3. Optionally add a sample case to `data/samples.json`.
 
 No code changes are needed.
@@ -139,7 +143,7 @@ No code changes are needed.
 npm test
 ```
 
-52 tests cover the official statute library, the download tool (with a made-up website), retrieval in English, Bangla and Banglish, the verifier, all three sample cases in both languages, and the live-AI path with a simulated provider.
+81 tests cover the official statute library, the download tool (with a made-up website), retrieval in English, Bangla and Banglish, the verifier, all sample cases in both languages, and the live-AI path with a simulated provider.
 
 ## Tools used (for the Congress tooling disclosure)
 

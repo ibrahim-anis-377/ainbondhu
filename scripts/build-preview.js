@@ -11,7 +11,7 @@ const store = require('../lib/store');
 // Only the laws that the sample cases need, so the file stays small however large the library grows.
 const samples = JSON.parse(read('data/samples.json'));
 const topics = store.topics.filter(t => samples.some(s => s.issue_type === t.id));
-const laws = store.laws.filter(l => topics.some(t => t.laws.includes(l.id)));
+const laws = store.laws.filter(l => topics.some(t => t.laws.includes(l.id) || (t.pre_case_mediation || []).some(id => store.lawOfSection(id) === l)));
 const acts = {}; laws.forEach(l => { acts[l.id] = store.act(l.id); });
 const offline = { laws, acts, issue_types: topics, samples };
 let html = read('public/index.html');

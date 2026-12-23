@@ -1,0 +1,35 @@
+{
+ "id": "292",
+ "url": "https://bdlaws.minlaw.gov.bd/act-details-292.html",
+ "title": "The Rent Receipt Ordinance, 1959 (East Pakistan Ordinance)",
+ "year": 1959,
+ "status": "in_force",
+ "amends_only": false,
+ "act_no": "( Ordinance NO. LVII OF 1959 )",
+ "published": "[ 15th August, 1959 ]",
+ "lang": "en",
+ "extracted_at": "2026-12-23T12:56:53.212Z",
+ "encoding": "utf-16be",
+ "sha256": "8a8b17a80ce3ecea1c0a8715538b3b0487f04237f900fff489b61cb070dbb60e",
+ "preamble": "An Ordinance to make provision for prevention of issue, possession and use of ante-dated rent-receipt by any person.\nWHEREAS it is expedient to make provision for prevention of issue, possession and use of ante-dated rent-receipt by any person;\nNOW, THEREFORE, in pursuance of the Presidential Proclamation of the seventh day of October, 1958, and in exercise of all powers enabling him in that behalf, the Governor of East Pakistan is pleased to make and promulgate the following Ordinance, namely:-",
+ "checks": {
+  "numbered": 2,
+  "gaps": [],
+  "repeated": [],
+  "unnumbered": 0,
+  "empty": 0,
+  "markup_left": 0
+ },
+ "sections": [
+  {
+   "head": "Short title, extent and commencement",
+   "chapter": "",
+   "body": "1. (1) This Ordinance may be called the 1[* * *] Rent-receipt Ordinance, 1959.\n(2) It extends to the whole of 2[Bangladesh].\n(3) It shall come into force at once."
+  },
+  {
+   "head": "Prohibition of issue, possession and use of ante-dated rent-receipt",
+   "chapter": "",
+   "body": "2. Whoever issues any ante-dated rent-receipt or amalnama or has in his possession any ante-dated rent-receipt or amalnama, knowing or having reason to believe the same to be ante-dated, or uses the same as genuine, shall be punished with imprisonment for a term which may extend to five years, or with fine, or with both."
+  }
+ ]
+}

@@ -65,7 +65,7 @@
   /* A saved case holds only section ids, so the laws they belong to are fetched before it is opened. */
   function openSavedCase(id) {
     var rec = savedCases().filter(function (x) { return x.id === id; })[0]; if (!rec) return;
-    var need = (rec.entryIds || []).map(function (x) { return lawOfSection(x.id); }).filter(Boolean).map(function (l) { return l.id; });
+    var need = (rec.entryIds || []).map(function (x) { return x.id; }).concat(mediationIds(rec.triage)).map(lawOfSection).filter(Boolean).map(function (l) { return l.id; });
     state.casesError = null;
     Promise.all(need.filter(function (x, i) { return need.indexOf(x) === i; }).map(loadAct)).then(function () { if (route() === 'cases') openSaved(id); }, function () { state.casesError = t('law_load_error'); if (route() === 'cases') render(); });
   }
@@ -79,6 +79,8 @@
   function go(r) { if (route() === r) render(); else location.hash = '#' + (r || 'home'); }
   function issueLabel(id) { var it = (state.lib.issue_types || []).filter(function (x) { return x.id === id; })[0]; return it ? L(it, 'label') : id; }
   function entryById(id) { return state.sections[id]; }
+  function topicById(id) { return (state.lib.issue_types || []).filter(function (x) { return x.id === id; })[0] || {}; }
+  function mediationIds(triage) { return (triage && topicById(triage.issue_type).pre_case_mediation) || []; }
   function lawOfSection(id) { return state.lib.laws.filter(function (l) { return String(id).indexOf(l.code + '-s') === 0; })[0]; }
   function keepSections(list) { (list || []).forEach(function (e) { if (!state.sections[e.id]) state.sections[e.id] = e; }); }
   /* Text with {topics} or {laws} is filled in from the library, so it stays true when topics are added. */
@@ -114,7 +116,8 @@
     var lang = input.lang === 'bn' ? 'bn' : 'en';
     if (agent === 'retrieval') {
       var hits = window.ABLib.retrieve({ issue_type: input.issue_type, text: input.text }, statutes, 5);
-      return { entries: hits.map(function (h) { return Object.assign({ score: h.score, matched: h.matched }, statutes.filter(function (e) { return e.id === h.id; })[0]); }), library_size: statutes.length };
+      return { entries: hits.map(function (h) { return Object.assign({ score: h.score, matched: h.matched }, statutes.filter(function (e) { return e.id === h.id; })[0]); }), library_size: statutes.length,
+        pre_case_mediation: (topicById(input.issue_type).pre_case_mediation || []).map(function (id) { return statutes.filter(function (e) { return e.id === id; })[0]; }) };
     }
     if (agent === 'verifier') return window.ABLib.verifyRisks(input.risks, statutes, input.retrieved_ids, OFF.laws);
     var sample = OFF.samples.filter(function (s) { return s.id === input.sample_id; })[0];
@@ -194,7 +197,7 @@
       var searchText = [c.text, qa().map(function (p) { return p.a; }).join(' '), c.document ? JSON.stringify(c.document) : ''].join(' ');
       return run('retrieval', { issue_type: triage.issue_type, text: searchText });
     }).then(function (found) {
-      c.entries = found.entries; keepSections(found.entries);
+      c.entries = found.entries; keepSections(found.entries); keepSections(found.pre_case_mediation);
       return run('risk', Object.assign(base(), { triage: c.triage, retrieved_ids: c.entries.map(function (e) { return e.id; }) }));
     }).then(function (risk) {
       c.rawRiskCount = risk.risks.length;
@@ -280,10 +283,22 @@
     if (e.unit === 'preamble' || e.unit === 'schedule') return t(e.unit) + String(e.section).replace(/^\D+/, ' ').replace(/\s+$/, '');
     return t(e.unit === 'article' ? 'article' : 'section') + ' ' + e.section;
   }
+  function timeLimit(e) { // a summary by the app of what the section says, so it is marked until a person has checked it
+    return esc(L(e, 'time_limit')) + (e.time_limit_checked ? '' : ' <span class="small muted">(' + esc(t('time_limit_unchecked')) + ')</span>');
+  }
+  function amendedNote(e) {
+    var a = e.amended_by, url = a && safeUrl(a.url);
+    return a ? '<p class="small" style="margin:.4em 0"><span class="chip amber">' + esc(t('amended')) + '</span> ' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' : '') + esc(state.lang === 'bn' ? a.name_bn : a.name) + (url ? '</a>' : '') + '</p>' : '';
+  }
+  /* Some disputes may have to go to the legal aid office for mediation before a court case, in areas the government has named. */
+  function mediationCard(triage) {
+    var list = mediationIds(triage).map(entryById).filter(Boolean);
+    return list.length ? '<section class="card"><h2>' + esc(t('mediation_title')) + '</h2><p>' + esc(t('mediation_text')) + '</p>' + list.map(function (e) { return entryCard(e); }).join('<div style="height:8px"></div>') + '</section>' : '';
+  }
   function entryCard(e, extra) {
     var url = safeUrl(e.source_url);
     return '<div class="cite"><div class="row"><strong>' + esc(actName(e)) + ', ' + esc(e.year) + ' · ' + esc(sectionLabel(e)) + '</strong> ' + badge(e) + '</div>' +
-      '<div lang="' + (e.lang === 'en' ? 'en' : 'bn') + '">' + esc(e.heading) + '</div>' + (extra || '') +
+      '<div lang="' + (e.lang === 'en' ? 'en' : 'bn') + '">' + esc(e.heading) + '</div>' + amendedNote(e) + (extra || '') +
       '<div class="small muted">' + (e.verified_by ? esc(t('verified_by')) + ': ' + esc(e.verified_by) + (e.verified_on ? ' (' + esc(e.verified_on) + ')' : '') + ' · ' : '') +
       (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('source')) + '</a>' : '') + '</div></div>';
   }
@@ -376,7 +391,7 @@
     var tr = c.triage; var urgencyClass = { low: 'green', medium: 'amber', high: 'red' }[tr.urgency];
     var limits = c.entries.filter(function (e) { return L(e, 'time_limit'); });
     var deadline = limits.length
-      ? limits.map(function (e) { return '<p style="margin:0 0 .6em">' + esc(L(e, 'time_limit')) + '</p>' + entryCard(e); }).join('') + '<p class="small muted" style="margin:.8em 0 0">' + esc(t('deadline_generic')) + '</p>'
+      ? limits.map(function (e) { return '<p style="margin:0 0 .6em">' + timeLimit(e) + '</p>' + entryCard(e); }).join('') + '<p class="small muted" style="margin:.8em 0 0">' + esc(t('deadline_generic')) + '</p>'
       : '<p style="margin:0">' + esc(t('deadline_generic')) + '</p>';
     var risks = c.risks.map(function (r, i) {
       var e = r.verified_citation ? entryById(r.citation_id) : null;
@@ -385,7 +400,7 @@
         '<span class="chip grey">' + esc(t('confidence')) + ': ' + esc(t('c_' + r.confidence)) + '</span></article>';
     }).join('');
     var cited = c.risks.filter(function (r) { return r.verified_citation; }).map(function (r) { return r.citation_id; }).filter(function (id, i, a) { return a.indexOf(id) === i; }).map(entryById).filter(Boolean);
-    var it = state.lib.issue_types.filter(function (x) { return x.id === tr.issue_type; })[0] || {};
+    var it = topicById(tr.issue_type), draftTitle = t(it.draft_type === 'authority' ? 'memo_draft_authority' : 'memo_draft');
     var m = c.memo;
     var memo = '<section class="card memo" id="memo"><h2>' + esc(t('memo_title')) + ' · ' + esc(issueLabel(tr.issue_type)) + '</h2><p class="small muted">' + esc(t('disclaimer')) + '</p>' +
       '<h3>' + esc(t('memo_summary')) + '</h3><p>' + esc(m.summary) + '</p>' +
@@ -394,7 +409,7 @@
       '<h3>' + esc(t('memo_provisions')) + '</h3>' + (cited.length ? cited.map(function (e) { return entryCard(e, '<div class="small" style="margin:.5em 0">' + sectionText(e) + '</div>'); }).join('<div style="height:8px"></div>') : '<p>' + esc(t('memo_none')) + '</p>') +
       '<h3>' + esc(t('memo_evidence')) + '</h3>' + list(L(it, 'evidence') || []) +
       '<h3>' + esc(t('memo_steps')) + '</h3>' + list(m.next_steps) +
-      '<h3>' + esc(t('memo_draft')) + '</h3><div class="draft" id="draft" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(t('memo_draft')) + '">' + esc(m.draft_complaint) + '</div>' +
+      '<h3>' + esc(draftTitle) + '</h3><div class="draft" id="draft" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(draftTitle) + '">' + esc(m.draft_complaint) + '</div>' +
       '<div class="row no-print" style="margin-top:14px"><button class="btn" data-act="print">' + esc(t('download')) + '</button><button class="btn ghost" data-act="copy">' + esc(t('copy')) + '</button></div><p class="small muted no-print" style="margin:.6em 0 0">' + esc(t('print_hint')) + '</p></section>';
     var removed = (c.verification.removed || []).concat(c.memoRemoved || []);
     var how = '<details><summary>' + esc(t('how_title')) + '</summary><div class="inner">' +
@@ -410,7 +425,7 @@
     return '<h1 class="no-print">' + esc(t('result_title')) + '</h1>' + (tr.danger ? dangerBanner() : '') + (c.live ? '' : '<div class="banner demo">' + esc(t(c.mixed ? 'how_mode_mixed' : (state.lib.live ? 'how_mode_fallback' : 'how_mode_demo'))) + '</div>') +
       '<section class="card no-print"><div class="row"><span class="chip">' + esc(t('issue')) + ': ' + esc(issueLabel(tr.issue_type)) + '</span><span class="chip ' + urgencyClass + '">' + esc(t('urgency')) + ': ' + esc(t('u_' + tr.urgency)) + '</span></div>' +
       '<p style="margin-top:.8em">' + esc(tr.urgency_reason) + '</p>' + (tr.unknowns.length ? '<h3>' + esc(t('unknowns')) + '</h3>' + list(tr.unknowns) : '') + '</section>' +
-      '<section class="card no-print"><h2>' + esc(t('deadline_title')) + '</h2>' + deadline + '</section>' +
+      '<section class="card no-print"><h2>' + esc(t('deadline_title')) + '</h2>' + deadline + '</section>' + mediationCard(tr) +
       '<h2 class="no-print">' + esc(t('risks_title')) + '</h2><div class="no-print">' + risks + '</div>' + memo + saveCard(c) + how + fb +
       '<p class="no-print"><a class="btn" href="#help">' + esc(t('go_help')) + '</a></p>';
   }
@@ -433,7 +448,7 @@
     var law = state.lib.laws.filter(function (l) { return l.id === id; })[0], list = state.actSections[id];
     var note = law.source_note ? '<p class="small muted">' + esc(law.source_note) + '</p>' : '';
     if (list) return note + list.map(function (e) {
-      return '<div class="card flat">' + entryCard(e, '<div style="margin:.6em 0">' + sectionText(e) + '</div>' + (L(e, 'time_limit') ? '<p class="small"><strong>' + esc(t('deadline_title')) + ':</strong> ' + esc(L(e, 'time_limit')) + '</p>' : '')) + '</div>';
+      return '<div class="card flat">' + entryCard(e, '<div style="margin:.6em 0">' + sectionText(e) + '</div>' + (L(e, 'time_limit') ? '<p class="small"><strong>' + esc(t('deadline_title')) + ':</strong> ' + timeLimit(e) + '</p>' : '')) + '</div>';
     }).join('');
     if (state.actErrors[id]) return note + '<div class="banner err" role="alert">' + esc(t('law_load_error')) + '</div><button class="btn small" data-act="retry-act" data-id="' + esc(id) + '">' + esc(t('retry')) + '</button>';
     return note + '<p class="muted" role="status">' + esc(t('law_loading')) + '</p>';
@@ -445,7 +460,7 @@
       '<p><span class="chip">' + all + ' ' + esc(t('library_count')) + '</span> <span class="chip green">' + esc(t('verified')) + ': ' + checked + '</span> <span class="chip amber">' + esc(t('official_pending')) + ': ' + (all - checked) + '</span></p>' +
       (checked < all ? '<div class="banner demo">' + esc(t('library_unverified_warn')) + '</div>' : '') +
       laws.map(function (l) {
-        return '<details class="act" data-law="' + esc(l.id) + '"' + (state.openActs[l.id] ? ' open' : '') + '><summary>' + esc(actName(l)) + ', ' + esc(l.year) + ' <span class="chip grey">' + l.section_count + ' ' + esc(t('library_count')) + '</span> <span class="chip">' + (l.topics || []).map(issueLabel).map(esc).join(', ') + '</span></summary><div class="inner">' +
+        return '<details class="act" data-law="' + esc(l.id) + '"' + (state.openActs[l.id] ? ' open' : '') + '><summary>' + esc(actName(l)) + ', ' + esc(l.year) + ' <span class="chip grey">' + l.section_count + ' ' + esc(t('library_count')) + '</span> ' + (l.topics || []).map(function (id) { return '<span class="chip">' + esc(issueLabel(id)) + '</span>'; }).join(' ') + '</summary><div class="inner">' +
           (state.openActs[l.id] ? actBody(l.id) : '') + '</div></details>';
       }).join('');
   }
