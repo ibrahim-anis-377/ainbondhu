@@ -1,0 +1,88 @@
+{
+ "rent": { "group": "A", "laws": [
+  {"id":"748","name":"Premises Rent Control Act 1991"},
+  {"id":"292","name":"Rent Receipt Ordinance 1959"}
+ ] },
+ "wages": { "group": "A", "laws": [
+  {"id":"952","name":"Labour Act 2006"}
+ ] },
+ "consumer": { "group": "A", "laws": [
+  {"id":"1014","name":"Consumer Rights Protection Act 2009"},
+  {"id":"1127","name":"Food Safety Act 2013"}
+ ] },
+ "legal_aid": { "group": "A", "laws": [
+  {"id":"834","name":"Legal Aid Act 2000"},
+  {"id":"1674","name":"Legal Aid (Amendment) Act 2026"}
+ ] },
+ "family": { "group": "B", "laws": [
+  {"id":"1444","name":"Family Courts Act 2023"},
+  {"id":"305","name":"Muslim Family Laws Ordinance 1961"},
+  {"id":"476","name":"Muslim Marriages and Divorces (Registration) Act 1974"},
+  {"id":"180","name":"Dissolution of Muslim Marriages Act 1939"},
+  {"id":"64","name":"Guardians and Wards Act 1890"},
+  {"id":"1105","name":"Hindu Marriage Registration Act 2012"},
+  {"id":"27","name":"Christian Marriage Act 1872"},
+  {"id":"20","name":"Divorce Act 1869"},
+  {"id":"25","name":"Special Marriage Act 1872"},
+  {"id":"1132","name":"Parents Maintenance Act 2013"}
+ ] },
+ "violence": { "group": "B", "laws": [
+  {"id":"1256","name":"Dowry Prohibition Act 2018"},
+  {"id":"1207","name":"Child Marriage Restraint Act 2017"},
+  {"id":"1063","name":"Domestic Violence Act 2010"},
+  {"id":"835","name":"Women and Children Repression Prevention Act 2000"},
+  {"id":"1351","name":"its 2020 amendment"},
+  {"id":"1714","name":"its 2026 amendment"},
+  {"id":"883","name":"Acid Offences Act 2002"},
+  {"id":"1119","name":"Children Act 2013"}
+ ] },
+ "land": { "group": "C", "laws": [
+  {"id":"48","name":"Transfer of Property Act 1882"},
+  {"id":"1735","name":"its 2026 amendment"},
+  {"id":"90","name":"Registration Act 1908"},
+  {"id":"241","name":"State Acquisition and Tenancy Act 1950"},
+  {"id":"232","name":"Non-Agricultural Tenancy Act 1949"},
+  {"id":"36","name":"Specific Relief Act 1877"},
+  {"id":"1454","name":"Land Crimes Act 2023"},
+  {"id":"1220","name":"Property Acquisition Act 2017"},
+  {"id":"1055","name":"Real Estate Act 2010"},
+  {"id":"138","name":"Succession Act 1925"}
+ ] },
+ "police": { "group": "D", "laws": [
+  {"id":"957","name":"Constitution (Bangla)"},
+  {"id":"367","name":"Constitution (English)"},
+  {"id":"75","name":"Code of Criminal Procedure 1898"},
+  {"id":"1640","name":"its 2026 amendment"},
+  {"id":"11","name":"Penal Code 1860"},
+  {"id":"1276","name":"Narcotics Control Act 2018"},
+  {"id":"1355","name":"its 2020 amendment"},
+  {"id":"1730","name":"its 2026 amendment"}
+ ] },
+ "online": { "group": "E", "laws": [
+  {"id":"1710","name":"Cyber Protection Act 2026"},
+  {"id":"1728","name":"its amendment"},
+  {"id":"1091","name":"Pornography Control Act 2012"},
+  {"id":"1692","name":"Personal Data Protection Act 2026"}
+ ] },
+ "money": { "group": "F", "laws": [
+  {"id":"26","name":"Contract Act 1872"},
+  {"id":"46","name":"Negotiable Instruments Act 1881"},
+  {"id":"1694","name":"its 2026 amendment"},
+  {"id":"901","name":"Money Loan Court Act 2003"},
+  {"id":"88","name":"Limitation Act 1908"},
+  {"id":"86","name":"Code of Civil Procedure 1908"},
+  {"id":"1665","name":"its 2026 amendment"}
+ ] },
+ "everyday": { "group": "G", "laws": [
+  {"id":"1262","name":"Road Transport Act 2018"},
+  {"id":"1131","name":"Overseas Employment and Migrants Act 2013"},
+  {"id":"1459","name":"its 2023 amendment"},
+  {"id":"1671","name":"its 2026 amendment"},
+  {"id":"1684","name":"Human Trafficking Act 2026"},
+  {"id":"938","name":"Village Courts Act 2006"},
+  {"id":"1488","name":"its 2024 amendment"},
+  {"id":"1011","name":"Right to Information Act 2009"},
+  {"id":"921","name":"Birth and Death Registration Act 2004"},
+  {"id":"1126","name":"Disability Rights Act 2013"}
+ ] }
+}

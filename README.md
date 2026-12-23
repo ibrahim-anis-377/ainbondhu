@@ -82,6 +82,7 @@ public/             the web app (HTML, CSS, JavaScript; no framework)
 server.js           local development server
 test/               automated tests (npm test)
 scripts/build-preview.js  builds one self-contained preview file
+scripts/fetch-bdlaws.js   downloads laws from the official website (does not add them to the app)
 ```
 
 ## The statute library
@@ -105,6 +106,17 @@ The time-limit notes (`time_limit_en` / `time_limit_bn`) are short plain-languag
 
 The official text is in Bangla; `text_en` is empty. The AI explains the law in English when the user chooses English. If you add an English translation to `text_en`, the app shows it in English mode.
 
+## Download more laws
+
+`scripts/fetch-bdlaws.js` saves laws from the official website to `data/source/acts/`, exactly as published. It does not add them to the app.
+
+```
+node scripts/fetch-bdlaws.js --topic family      topics are listed in data/source/topic-laws.json
+node scripts/fetch-bdlaws.js --ids 305,476
+```
+
+It downloads one page at a time with a pause between pages, skips laws it already has, and never saves a page that was cut off. After each run, read [docs/import-report.md](docs/import-report.md) for what failed and what a person should check. `--all` takes many hours, so it only shows the size of the job until you add `--confirm`.
+
 ## Add a new issue type
 
 1. Add an object to `data/issue-types.json` with the same fields as the existing topics, and add everyday words for it in `data/search-words/<id>.json`.
@@ -127,7 +139,7 @@ No code changes are needed.
 npm test
 ```
 
-23 tests cover the official statute library, retrieval in English, Bangla and Banglish, the verifier, all three sample cases in both languages, and the live-AI path with a simulated provider.
+52 tests cover the official statute library, the download tool (with a made-up website), retrieval in English, Bangla and Banglish, the verifier, all three sample cases in both languages, and the live-AI path with a simulated provider.
 
 ## Tools used (for the Congress tooling disclosure)
 

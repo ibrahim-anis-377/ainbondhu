@@ -23,7 +23,7 @@ lib/                 agents, AI wrapper, Retrieval, Verifier
 public/              the web app
 data/                statute library, issue types, sample cases
 data/source/         official text saved from bdlaws.minlaw.gov.bd
-scripts/             import-bdlaws.js, check-key.js, build-preview.js
+scripts/             fetch-bdlaws.js, import-bdlaws.js, check-key.js, build-preview.js
 test/                automated tests
 docs/                these documents
 server.js            local server
@@ -51,6 +51,7 @@ The browser drives the case and calls the server once per agent. The server keep
 | Start anywhere | `node server.js`, then open http://localhost:3000 |
 | Turn on live AI | Copy `.env.example` to `.env` and add `GEMINI_API_KEY` |
 | Check the AI key and list usable models | `node scripts/check-key.js` (never prints the key) |
+| Download laws from the official website | `node scripts/fetch-bdlaws.js --topic family` |
 | Rebuild the statute library | `node scripts/import-bdlaws.js` |
 | Build the one-file offline preview | `node scripts/build-preview.js` |
 | Run the tests | `node --test` |

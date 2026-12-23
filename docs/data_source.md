@@ -27,6 +27,22 @@ The rest of the Labour Act (369 sections: factories, safety, trade unions and so
    - corrects a fixed list of known font-conversion errors that appear on the website itself, for example `ৰ` written for `ক্ষ` (`ৰতি` for `ক্ষতি`), `বিরম্নদ্ধে` for `বিরুদ্ধে` and `দরখাসত্দ` for `দরখাস্ত`. Each section records how many corrections were made;
    - keeps any team verification already recorded when it is re-run.
 
+### Downloading more laws
+
+`scripts/fetch-bdlaws.js` downloads laws from the same website for later phases. Nothing it saves is used by the app until it is imported.
+
+| File | Content |
+|---|---|
+| `data/source/laws-list.json` | Every law on the official index: id, title, year, whether it is marked repealed, whether it only amends another law |
+| `data/source/topic-laws.json` | Which laws belong to each planned topic. Chosen by the team, not by the website |
+| `data/source/acts/<id>.json` | One law as published: headings, chapters, text, address, download time, encoding, and the SHA-256 hash of the page |
+| `data/source/download-log.json` | Laws that could not be downloaded, and why |
+| [import-report.md](import-report.md) | What was downloaded, what failed, and gaps in section numbers for a person to check |
+
+The website sends UTF-16 text and is slow. The tool waits at least 3 seconds between pages, allows 180 seconds for each, tries twice more after a failure, and stops completely if the site answers 403 or 429. A page is saved only if it is complete and its title matches the official list.
+
+**Terms of use:** on 23 December 2026 the website had no robots.txt file, and its home page linked to no terms of use. It carries the notice "Copyright © 2019, Legislative and Parliamentary Affairs Division". Asking that office before downloading every law would be the careful choice.
+
 ### What each section record holds
 
 | Field | Meaning |

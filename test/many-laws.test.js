@@ -79,6 +79,7 @@ test('section numbers are read in Bangla and English, with letters', () => {
   assert.strictEqual(sectionNumber('5. Nothing in this Act'), '5');
   assert.strictEqual(sectionNumber('120A. When two or more'), '120A');
   assert.strictEqual(sectionNumber('12[ 4AA. Text'), '4AA');
+  assert.strictEqual(sectionNumber('.\n301. If a person'), '301');
   assert.strictEqual(sectionNumber('WHEREAS it is expedient'), null);
   assert.strictEqual(sectionNumber('(1) In 1971. Something'), null);
 });

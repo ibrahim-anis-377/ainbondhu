@@ -1,0 +1,50 @@
+{
+ "id": "180",
+ "url": "https://bdlaws.minlaw.gov.bd/act-details-180.html",
+ "title": "The Dissolution of Muslim Marriages Act, 1939",
+ "year": 1939,
+ "status": "in_force",
+ "amends_only": false,
+ "act_no": "( ACT NO. VIII OF 1939 )",
+ "published": "[ 17th March, 1939 ]",
+ "lang": "en",
+ "extracted_at": "2026-12-23T12:50:41.833Z",
+ "encoding": "utf-16be",
+ "sha256": "7519c0cd4b7e192347bc8b62c1d2850f7d0e8a5cfccfec58582d8cf1baae861a",
+ "preamble": "An Act to consolidate and clarify the provisions of Muslim law relating to suits for dissolution of marriage by women married under Muslim law and to remove doubts as to the effect of the renunciation of Islam by a married Muslim woman on her marriage tie.\nWHEREAS it is expedient to consolidate and clarify the provisions of Muslim law relating to suits for dissolution of marriage by women married under Muslim law and to remove doubts as to the effect of the renunciation of Islam by a married Muslim woman on her marriage tie;\nIt is hereby enacted as follows:-",
+ "checks": {
+  "numbered": 5,
+  "gaps": [],
+  "repeated": [],
+  "unnumbered": 0,
+  "empty": 0,
+  "markup_left": 0
+ },
+ "sections": [
+  {
+   "head": "Short title and extent",
+   "chapter": "",
+   "body": "1. (1) This Act may be called the Dissolution of Muslim Marriages Act, 1939.\n(2) It extends to the whole of 1[Bangladesh]."
+  },
+  {
+   "head": "Grounds for decree for dissolution of marriage",
+   "chapter": "",
+   "body": "2. A woman married under Muslim law shall be entitled to obtain a decree for the dissolution of her marriage on any one or more of the following grounds, namely:-\n(i) that the whereabouts of the husband have not been known for a period of four years;\n(ii) that the husband has neglected or has failed to provide for her maintenance for a period of two years;\n2[(iia) that the husband has taken an additional wife in contravention of the provisions of the Muslim Family Laws Ordinance, 1961;]\n(iii) that the husband has been sentenced to imprisonment for a period of seven years or upwards;\n(iv) that the husband has failed to perform, without reasonable cause, his marital obligations for a period of three years;\n(v) that the husband was impotent at the time of the marriage and continues to be so;\n(vi) that the husband has been insane for a period of two years or is suffering from leprosy or a virulent venereal disease;\n(vii) that she, having been given in marriage by her father or other guardian before she attained the age of 3[eighteen years], repudiated the marriage before attaining the age of 4[nineteen years]:\nProvided that the marriage has not been consummated;\n(viii) that the husband treats her with cruelty, that is to say,-\n(a) habitually assaults her or makes her life miserable by cruelty of conduct even if such conduct does not amount to physical ill-treatment, or\n(b) associates with women of evil repute or leads an infamous life, or\n(c) attempts to force her to lead an immoral life, or\n(d) disposes of her property or prevents her exercising her legal rights over it, or\n(e) obstructs her in the observance of her religious profession or practice, or\n(f) if he has more wives than one, does not treat her equitably in accordance with the injunctions of the Qoran;\n(ix) on any other ground which is recognised as valid for the dissolution of marriage under Muslim law:\nProvided that-\n(a) no decree shall be passed on ground (iii) until the sentence has become final;\n(b) a decree passed on ground (i) shall not take effect for a period of six months from the date of such decree, and if the husband appears either in person or through an authorised agent within that period and satisfies the Court that he is prepared to perform his conjugal duties, the Court shall set aside the said decree; and\n(c) before passing a decree on ground (v) the Court shall, on application by the husband, make an order requiring the husband to satisfy the Court within a period of one year from the date of such order that he has ceased to be impotent, and if the husband so satisfies the Court within such period, no decree shall be passed on the said ground."
+  },
+  {
+   "head": "Notice to be served on heirs of the husband when the husband’s whereabouts are not known",
+   "chapter": "",
+   "body": "3. In a suit to which clause (i) of section 2 applies-\n(a) the names and address of the persons who would have been the heirs of the husband under Muslim law if he had died on the date of the filing of the plaint shall be stated in the plaint,\n(b) notice of the suit shall be served on such persons, and\n(c) such person shall have the right to be heard in the suit:\nProvided that paternal uncle and brother of the husband, if any, shall be cited as party even if he or they are not heirs."
+  },
+  {
+   "head": "Effect of conversion to another faith",
+   "chapter": "",
+   "body": "4. The renunciation of Islam by a married Muslim woman or her conversion to a faith other than Islam shall not by itself operate to dissolve her marriage: Provided that after such renunciation, or conversion, the woman shall be entitled to obtain a decree for the dissolution of her marriage on any of the grounds mentioned in section 2:\nProvided further that the provisions of this section shall not apply to a woman converted to Islam from some other faith who re-embraces her former faith."
+  },
+  {
+   "head": "Rights to dower not to be affected",
+   "chapter": "",
+   "body": "5. Nothing contained in this Act shall affect any right which a married woman may have under Muslim law to her dower or any part thereof on the dissolution of her marriage."
+  }
+ ]
+}

@@ -1,4 +1,4 @@
 {
   "outputDirectory": "public",
-  "functions": { "api/*.js": { "maxDuration": 60, "includeFiles": "data/**" } }
+  "functions": { "api/*.js": { "maxDuration": 60, "includeFiles": "data/**", "excludeFiles": "data/source/**" } }
 }

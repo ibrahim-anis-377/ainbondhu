@@ -1,0 +1,34 @@
+# Import report
+
+Written by `scripts/fetch-bdlaws.js`. Do not edit it by hand. Downloading a law does not add it to the app, and nobody has checked these texts yet.
+
+| | Laws |
+|---|---|
+| On the official list (2026-12-23) | 1690 |
+| Marked repealed on the list | 337 |
+| Not marked repealed | 1353 |
+| Of those, only amend another law | 125 |
+| Downloaded | 14 |
+| Failed | 0 |
+| Incomplete (page cut off, not saved) | 0 |
+
+## Downloaded
+
+A missing number is not always an error: the site leaves out some repealed sections. A person should compare each one with the official page. Numbers can repeat when a schedule or an amending law has numbered paragraphs of its own.
+
+| Id | Law | Language | Numbered sections | To check |
+|---|---|---|---|---|
+| [11](https://bdlaws.minlaw.gov.bd/act-details-11.html) | The Penal Code, 1860 | English | 555 | Missing numbers: 371-372. Rows without a number: 27 |
+| [20](https://bdlaws.minlaw.gov.bd/act-details-20.html) | The Divorce Act, 1869 | English | 63 | Rows without a number: 9 |
+| [25](https://bdlaws.minlaw.gov.bd/act-details-25.html) | The Special Marriage Act, 1872 | English | 27 |  |
+| [27](https://bdlaws.minlaw.gov.bd/act-details-27.html) | The Christian Marriage Act, 1872 | English | 88 | Rows without a number: 17 |
+| [64](https://bdlaws.minlaw.gov.bd/act-details-64.html) | The Guardians and Wards Act, 1890 | English | 55 |  |
+| [180](https://bdlaws.minlaw.gov.bd/act-details-180.html) | The Dissolution of Muslim Marriages Act, 1939 | English | 5 |  |
+| [305](https://bdlaws.minlaw.gov.bd/act-details-305.html) | The Muslim Family Laws Ordinance, 1961 | English | 14 |  |
+| [367](https://bdlaws.minlaw.gov.bd/act-details-367.html) | The Constitution of the People‌‌‍’s Republic of Bangladesh | English | 167 | Rows without a number: 3 |
+| [476](https://bdlaws.minlaw.gov.bd/act-details-476.html) | The Muslim Marriages and Divorces (Registration) Act, 1974 | English | 18 |  |
+| [952](https://bdlaws.minlaw.gov.bd/act-details-952.html) | বাংলাদেশ শ্রম আইন, ২০০৬ | Bangla | 368 | Missing numbers: 184, 253-262. Rows without a number: 1 |
+| [1014](https://bdlaws.minlaw.gov.bd/act-details-1014.html) | ভোক্তা অধিকার সংরক্ষণ আইন, ২০০৯ | Bangla | 82 |  |
+| [1105](https://bdlaws.minlaw.gov.bd/act-details-1105.html) | হিন্দু বিবাহ নিবন্ধন আইন, ২০১২ | Bangla | 15 |  |
+| [1132](https://bdlaws.minlaw.gov.bd/act-details-1132.html) | পিতা-মাতার ভরণ-পোষণ আইন, ২০১৩ | Bangla | 9 |  |
+| [1444](https://bdlaws.minlaw.gov.bd/act-details-1444.html) | পারিবারিক আদালত আইন, ২০২৩ | Bangla | 31 |  |

@@ -61,9 +61,9 @@ const FIXES = [
 const BN = '০১২৩৪৫৬৭৮৯';
 const ascii = s => s.replace(/[০-৯]/g, d => String(BN.indexOf(d)));
 
-/* The number at the start of a section: 10, 10ক, 21খ, 10A, 120B. A footnote mark such as "3[" may come first. */
+/* The number at the start of a section: 10, 10ক, 21খ, 10A, 120B. A footnote mark such as "3[" may come first, or a stray full stop. */
 function sectionNumber(body) {
-  const m = ascii(String(body || '').slice(0, 60)).match(/^\s*(?:\d+\s*\[\s*)?(\d+(?:[ক-হ]{1,2}|[A-Z]{1,2})?)\s*[।.৷]/);
+  const m = ascii(String(body || '').slice(0, 60)).match(/^[\s.]*(?:\d+\s*\[\s*)?(\d+(?:[ক-হ]{1,2}|[A-Z]{1,2})?)\s*[।.৷]/);
   return m ? m[1] : null;
 }
 
