@@ -173,11 +173,51 @@ const ACTS = {
   },
   1276: {
     code: 'nca-2018', act_name: 'Narcotics Control Act', act_name_bn: 'মাদকদ্রব্য নিয়ন্ত্রণ আইন', year: 2018
+  },
+  26: {
+    code: 'ca-1872', act_name: 'Contract Act', act_name_bn: 'চুক্তি আইন', year: 1872
+  },
+  46: {
+    code: 'nia-1881', act_name: 'Negotiable Instruments Act', act_name_bn: 'হস্তান্তরযোগ্য দলিল আইন', year: 1881,
+    time_limits: {
+      '138': { en: "After the bank returns a cheque unpaid, written notice must be given to the person who wrote it within thirty days of the bank's information. That person then has thirty days from receiving the notice to pay (section 138).", bn: "ব্যাংক চেক ফেরত দিলে সেই খবর পাওয়ার ত্রিশ দিনের মধ্যে চেকদাতাকে লিখিত নোটিশ দিতে হবে। নোটিশ পাওয়ার পর টাকা দিতে তিনি ত্রিশ দিন সময় পান (ধারা ১৩৮)।" },
+      '141': { en: "The complaint to the court must be made within one month of the date the time to pay ran out (section 141).", bn: "টাকা দেওয়ার সময় শেষ হওয়ার তারিখ থেকে এক মাসের মধ্যে আদালতে নালিশ করতে হবে (ধারা ১৪১)।" }
+    }
+  },
+  86: {
+    code: 'cpc-1908', act_name: 'Code of Civil Procedure', act_name_bn: 'দেওয়ানি কার্যবিধি', year: 1908
+  },
+  88: {
+    code: 'la-1908', act_name: 'Limitation Act', act_name_bn: 'তামাদি আইন', year: 1908
+  },
+  901: {
+    code: 'mlca-2003', act_name: 'Money Loan Court Act', act_name_bn: 'অর্থ ঋণ আদালত আইন', year: 2003,
+    time_limits: {
+      '19': { en: "A borrower can ask to set aside a decree made in their absence within 30 days of the decree or of learning about it (section 19). A deposit is also needed.", bn: "একতরফা ডিক্রী রদের জন্য ডিক্রীর তারিখ বা তা জানার ৩০ দিনের মধ্যে দরখাস্ত করতে হবে (ধারা ১৯)। টাকা জমাও দিতে হয়।" },
+      '41': { en: "An appeal must be made within 60 days to the High Court Division if the decree is above 50 lakh taka, or within 30 days to the District Judge if it is 50 lakh taka or less (section 41).", bn: "ডিক্রী ৫০ লক্ষ টাকার বেশি হলে ৬০ দিনের মধ্যে হাইকোর্ট বিভাগে, ৫০ লক্ষ বা কম হলে ৩০ দিনের মধ্যে জেলাজজ আদালতে আপীল করতে হবে (ধারা ৪১)।" }
+    }
+  },
+  1091: {
+    code: 'pca-2012', act_name: 'Pornography Control Act', act_name_bn: 'পর্নোগ্রাফি নিয়ন্ত্রণ আইন', year: 2012
+  },
+  1692: {
+    code: 'pdpa-2026', act_name: 'Personal Data Protection Act', act_name_bn: 'ব্যক্তিগত উপাত্ত সুরক্ষা আইন', year: 2026,
+    time_limits: {
+      '23': { en: "Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 23 has started.", bn: "ধারা ১ অনুযায়ী আইন জারির আঠারো মাস পার হওয়ার পর সরকার যে তারিখ ঘোষণা করবে, সেদিন থেকে এই ধারা কার্যকর হবে। ধারাটি চালু হয়েছে কি না জেনে নিন।" },
+      '31': { en: "Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 31 has started.", bn: "ধারা ১ অনুযায়ী আইন জারির আঠারো মাস পার হওয়ার পর সরকার যে তারিখ ঘোষণা করবে, সেদিন থেকে এই ধারা কার্যকর হবে। ধারাটি চালু হয়েছে কি না জেনে নিন।" },
+      '32': { en: "Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 32 has started.", bn: "ধারা ১ অনুযায়ী আইন জারির আঠারো মাস পার হওয়ার পর সরকার যে তারিখ ঘোষণা করবে, সেদিন থেকে এই ধারা কার্যকর হবে। ধারাটি চালু হয়েছে কি না জেনে নিন।" },
+      '33': { en: "Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 33 has started.", bn: "ধারা ১ অনুযায়ী আইন জারির আঠারো মাস পার হওয়ার পর সরকার যে তারিখ ঘোষণা করবে, সেদিন থেকে এই ধারা কার্যকর হবে। ধারাটি চালু হয়েছে কি না জেনে নিন।" },
+      '34': { en: "Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 34 has started.", bn: "ধারা ১ অনুযায়ী আইন জারির আঠারো মাস পার হওয়ার পর সরকার যে তারিখ ঘোষণা করবে, সেদিন থেকে এই ধারা কার্যকর হবে। ধারাটি চালু হয়েছে কি না জেনে নিন।" },
+      '35': { en: "Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 35 has started.", bn: "ধারা ১ অনুযায়ী আইন জারির আঠারো মাস পার হওয়ার পর সরকার যে তারিখ ঘোষণা করবে, সেদিন থেকে এই ধারা কার্যকর হবে। ধারাটি চালু হয়েছে কি না জেনে নিন।" }
+    }
+  },
+  1710: {
+    code: 'csa-2026', act_name: 'Cyber Protection Act', act_name_bn: 'সাইবার সুরক্ষা আইন', year: 2026
   }
 };
 
 // Object keys that are numbers are always sorted, so the order is given here.
-const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674', '20', '25', '27', '64', '180', '305', '476', '835', '883', '1063', '1105', '1119', '1132', '1207', '1256', '1444', '36', '48', '90', '138', '232', '241', '1055', '1220', '1454', '11', '75', '957', '1276'];
+const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674', '20', '25', '27', '64', '180', '305', '476', '835', '883', '1063', '1105', '1119', '1132', '1207', '1256', '1444', '36', '48', '90', '138', '232', '241', '1055', '1220', '1454', '11', '75', '957', '1276', '26', '46', '86', '88', '901', '1091', '1692', '1710'];
 
 /* Known conversion errors in the source site's Bangla text (old font conversion).
    Only unambiguous ones are fixed; every fix is counted per section. */

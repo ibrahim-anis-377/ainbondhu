@@ -257,5 +257,53 @@
     "draft_type": "authority",
     "evidence_en": ["Date, time and place of what happened", "Photos, video or CCTV", "Receipts or serial numbers of stolen things", "Medical papers, if someone was hurt", "Names and phone numbers of witnesses", "GD number and the name of the officer you spoke to"],
     "evidence_bn": ["ঘটনার তারিখ, সময় ও স্থান", "ছবি, ভিডিও বা সিসিটিভি", "চুরি যাওয়া জিনিসের রসিদ বা সিরিয়াল নম্বর", "কেউ আহত হলে চিকিৎসার কাগজ", "সাক্ষীদের নাম ও ফোন নম্বর", "জিডি নম্বর ও যে কর্মকর্তার সাথে কথা হয়েছে তাঁর নাম"]
+  },
+  {
+    "helplines": ["legal_aid"],
+    "safety": "sensitive",
+    "id": "online_abuse",
+    "group": "online",
+    "label_en": "Online abuse and blackmail",
+    "label_bn": "অনলাইন হয়রানি ও ব্ল্যাকমেইল",
+    "scope_en": "online abuse, blackmail and hacking",
+    "scope_bn": "অনলাইন হয়রানি, ব্ল্যাকমেইল ও হ্যাকিং",
+    "triage_hint": "threats to share private pictures, sexual harassment online, fake profiles, blackmail, hacked accounts, and online fraud by a stranger",
+    "laws": ["1710", "1091"],
+    "core_sections": ["csa-2026-s25", "csa-2026-s40", "pca-2012-s8"],
+    "draft_type": "helper_note",
+    "evidence_en": ["Screenshots that show the name, link, date and time", "Links to the profile, page or post", "Phone numbers and account numbers used", "Proof of any money sent", "The original messages, not deleted", "Any GD number"],
+    "evidence_bn": ["নাম, লিংক, তারিখ ও সময়সহ স্ক্রিনশট", "প্রোফাইল, পেজ বা পোস্টের লিংক", "ব্যবহৃত ফোন ও অ্যাকাউন্ট নম্বর", "টাকা পাঠিয়ে থাকলে প্রমাণ", "মূল মেসেজ, মুছবেন না", "জিডি নম্বর, থাকলে"]
+  },
+  {
+    "helplines": ["legal_aid"],
+    "safety": "standard",
+    "id": "data_privacy",
+    "group": "online",
+    "label_en": "Personal data and privacy",
+    "label_bn": "ব্যক্তিগত তথ্য ও গোপনীয়তা",
+    "scope_en": "misuse of personal data",
+    "scope_bn": "ব্যক্তিগত তথ্যের অপব্যবহার",
+    "triage_hint": "a company, app, office or school collects, shares, leaks or will not delete personal data such as a phone number or national ID. Not for threats or blackmail",
+    "laws": ["1692"],
+    "core_sections": ["pdpa-2026-s1", "pdpa-2026-s5", "pdpa-2026-s13"],
+    "draft_type": "letter",
+    "evidence_en": ["Screenshots of your data where it was shared", "The form, app or website where you gave it", "The privacy notice or terms", "Messages with the company", "Dates of unwanted calls or messages"],
+    "evidence_bn": ["যেখানে তথ্য প্রকাশ হয়েছে তার স্ক্রিনশট", "যে ফর্ম, অ্যাপ বা ওয়েবসাইটে তথ্য দিয়েছেন", "গোপনীয়তার নোটিশ বা শর্ত", "প্রতিষ্ঠানের সাথে মেসেজ", "অবাঞ্ছিত কল বা মেসেজের তারিখ"]
+  },
+  {
+    "helplines": ["legal_aid"],
+    "safety": "standard",
+    "id": "money",
+    "group": "money",
+    "label_en": "Money, cheques and contracts",
+    "label_bn": "টাকা, চেক ও চুক্তি",
+    "scope_en": "unpaid money, bounced cheques, loans and contracts",
+    "scope_bn": "পাওনা টাকা, চেক ডিজঅনার, ঋণ ও চুক্তি",
+    "triage_hint": "money lent and not returned, a cheque that bounced, a broken contract, a business deal, a bank loan or a loan case. Not for wages, rent, shopping, land or online fraud",
+    "laws": ["46", "26", "901", "88", "86"],
+    "core_sections": ["nia-1881-s138", "nia-1881-s141", "ca-1872-s73", "la-1908-s3"],
+    "draft_type": "letter",
+    "evidence_en": ["The cheque and the bank's return slip", "The contract, stamp paper or receipt", "Bank or mobile payment records", "Messages that admit the debt", "Copies of notices and postal receipts", "Names of witnesses"],
+    "evidence_bn": ["চেক ও ব্যাংকের ফেরত স্লিপ", "চুক্তি, স্ট্যাম্প বা রসিদ", "ব্যাংক বা মোবাইল লেনদেনের রেকর্ড", "পাওনা স্বীকার করা মেসেজ", "নোটিশের কপি ও ডাকের রসিদ", "সাক্ষীদের নাম"]
   }
 ]

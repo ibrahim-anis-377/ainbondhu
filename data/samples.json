@@ -3330,5 +3330,578 @@
         }
       }
     }
+  },
+  {
+    "id": "sample-online-abuse",
+    "issue_type": "online_abuse",
+    "title_en": "Threat to post private photos",
+    "title_bn": "ব্যক্তিগত ছবি পোস্ট করার হুমকি",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "Someone online has my private photos and says he will post them if I do not send 20,000 taka by Friday. I am very scared and have told nobody. What can I do?",
+    "text_bn": "অনলাইনে একজনের কাছে আমার ব্যক্তিগত ছবি আছে। শুক্রবারের মধ্যে ২০,০০০ টাকা না দিলে পোস্ট করবে বলছে। আমি খুব ভয়ে আছি, কাউকে বলিনি। কী করব?",
+    "document_name": "sample-chat.txt",
+    "document_text": "SCREENSHOT TEXT (SAMPLE - MADE-UP DETAILS)\nAccount: \"Example Boy 99\"\n19 December 2026, 10:15 pm: \"Send 20,000 taka or I will post your private photos.\"\n20 December 2026, 8:02 am: \"You have until Friday. I will send them to your family.\"\nNumber for payment: 01XXXXXXXXX",
+    "demo_answers": {
+      "en": [
+        "Yes, I am at home.",
+        "I am 20.",
+        "No."
+      ],
+      "bn": [
+        "হ্যাঁ, বাসায় আছি।",
+        "আমার বয়স ২০।",
+        "না।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Screenshot of messages",
+          "text_excerpt": "A sender asks for 20,000 taka and threatens to post private photos and send them to the family.",
+          "key_terms": {
+            "parties": [
+              "Account \"Example Boy 99\"",
+              "User"
+            ],
+            "amounts": [
+              "20,000 taka"
+            ],
+            "dates": [
+              "19 and 20 December 2026",
+              "Deadline: Friday"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A person is being blackmailed online with private photos.",
+          "questions": [
+            "Are you safe right now?",
+            "Are you 18 or older?",
+            "Have you sent any money?"
+          ]
+        },
+        "triage": {
+          "issue_type": "online_abuse",
+          "urgency": "high",
+          "urgency_reason": "The sender set a deadline of a few days.",
+          "unknowns": [
+            "Who is behind the account",
+            "Whether the photos were shared with anyone"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "The threat itself can be an offence",
+              "what_it_says": "Message of 19 December: money or the photos will be posted.",
+              "why_it_matters": "Section 25 of the Cyber Protection Act covers blackmail and sexual harassment online. It includes a threat to publish private pictures, even if nothing has been published yet.",
+              "citation_id": "csa-2026-s25",
+              "quote": "প্রচার করার হুমকি প্রদান করেন",
+              "confidence": "high"
+            },
+            {
+              "title": "The police station may not take the complaint",
+              "what_it_says": "You have not reported it yet.",
+              "why_it_matters": "Section 40 lets the person who was harmed, or someone they authorise in writing, make the complaint. If the police station does not take it, a written complaint with an affidavit can go to the Tribunal.",
+              "citation_id": "csa-2026-s40",
+              "quote": "হলফনামা সহকারে ট্রাইব্যুনালের নিকট লিখিত নালিশ",
+              "confidence": "high"
+            },
+            {
+              "title": "Paying may not stop it",
+              "what_it_says": "The sender gives a payment number and a deadline.",
+              "why_it_matters": "I could not find a verified provision about this, so treat it as a practical risk. People who blackmail often ask again. Keep the messages and speak to a trained helper before you answer.",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A 20-year-old is being asked for 20,000 taka by an online account that threatens to post private photos.",
+          "facts": [
+            "The first threat came on 19 December 2026.",
+            "The sender asks for 20,000 taka by Friday.",
+            "No money has been sent.",
+            "The messages are saved."
+          ],
+          "next_steps": [
+            "Do not pay or send more pictures.",
+            "Save screenshots with the date, time and profile link, then report the account to the platform.",
+            "Tell one person you trust.",
+            "Call 999 if you are in danger now, or 109 for support.",
+            "Contact a legal aid provider and check any time limit with them."
+          ],
+          "draft_complaint": "NOTES FOR MY LEGAL AID WORKER\n- What happened: an online account threatens to post my private photos.\n- What was asked: 20,000 taka by Friday.\n- First message: 19 December 2026, 10:15 pm.\n- Proof: screenshots, profile link, payment number.\n- Money sent: none.\n- Safe way to reach me: [number and time]\n- Help I want: [write here]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "মেসেজের স্ক্রিনশট",
+          "text_excerpt": "প্রেরক ২০,০০০ টাকা চাইছে, না দিলে ব্যক্তিগত ছবি পোস্ট করবে ও পরিবারকে পাঠাবে।",
+          "key_terms": {
+            "parties": [
+              "অ্যাকাউন্ট \"Example Boy 99\"",
+              "ব্যবহারকারী"
+            ],
+            "amounts": [
+              "২০,০০০ টাকা"
+            ],
+            "dates": [
+              "১৯ ও ২০ ডিসেম্বর ২০২৬",
+              "শেষ সময়: শুক্রবার"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "ব্যক্তিগত ছবি দিয়ে একজনকে অনলাইনে ব্ল্যাকমেইল করা হচ্ছে।",
+          "questions": [
+            "এই মুহূর্তে কি নিরাপদ আছেন?",
+            "আপনার বয়স কি ১৮ বা বেশি?",
+            "কোনো টাকা পাঠিয়েছেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "online_abuse",
+          "urgency": "high",
+          "urgency_reason": "প্রেরক কয়েক দিনের সময় দিয়েছে।",
+          "unknowns": [
+            "অ্যাকাউন্টটি কার",
+            "ছবি কাউকে পাঠানো হয়েছে কি না"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "হুমকি দেওয়াটাই অপরাধ হতে পারে",
+              "what_it_says": "১৯ ডিসেম্বরের মেসেজ: টাকা না দিলে ছবি পোস্ট করবে।",
+              "why_it_matters": "সাইবার সুরক্ষা আইনের ধারা ২৫ অনলাইনে ব্ল্যাকমেইল ও যৌন হয়রানি নিয়ে। ব্যক্তিগত ছবি প্রকাশের হুমকিও এতে পড়ে, এখনো কিছু প্রকাশ না হলেও।",
+              "citation_id": "csa-2026-s25",
+              "quote": "প্রচার করার হুমকি প্রদান করেন",
+              "confidence": "high"
+            },
+            {
+              "title": "থানা অভিযোগ না-ও নিতে পারে",
+              "what_it_says": "আপনি এখনো অভিযোগ করেননি।",
+              "why_it_matters": "ধারা ৪০ অনুযায়ী ক্ষতিগ্রস্ত ব্যক্তি বা তাঁর লিখিত ক্ষমতাপ্রাপ্ত কেউ অভিযোগ করতে পারেন। থানা না নিলে হলফনামাসহ ট্রাইব্যুনালে লিখিত নালিশ করা যায়।",
+              "citation_id": "csa-2026-s40",
+              "quote": "হলফনামা সহকারে ট্রাইব্যুনালের নিকট লিখিত নালিশ",
+              "confidence": "high"
+            },
+            {
+              "title": "টাকা দিলেও থামবে এমন নিশ্চয়তা নেই",
+              "what_it_says": "প্রেরক টাকা পাঠানোর নম্বর ও সময় দিয়েছে।",
+              "why_it_matters": "এ বিষয়ে যাচাই করা বিধান পাইনি, তাই এটি ব্যবহারিক ঝুঁকি। ব্ল্যাকমেইলকারীরা প্রায়ই আবার টাকা চায়। মেসেজ রেখে দিন এবং উত্তর দেওয়ার আগে প্রশিক্ষিত সহায়তাকারীর সাথে কথা বলুন।",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "২০ বছর বয়সী একজনের কাছে একটি অনলাইন অ্যাকাউন্ট ২০,০০০ টাকা চাইছে এবং ব্যক্তিগত ছবি পোস্টের হুমকি দিচ্ছে।",
+          "facts": [
+            "প্রথম হুমকি ১৯ ডিসেম্বর ২০২৬।",
+            "শুক্রবারের মধ্যে ২০,০০০ টাকা চাইছে।",
+            "কোনো টাকা পাঠানো হয়নি।",
+            "মেসেজ রাখা আছে।"
+          ],
+          "next_steps": [
+            "টাকা বা আর কোনো ছবি পাঠাবেন না।",
+            "তারিখ, সময় ও প্রোফাইল লিংকসহ স্ক্রিনশট রাখুন, তারপর প্ল্যাটফর্মে অ্যাকাউন্টটি রিপোর্ট করুন।",
+            "বিশ্বস্ত একজনকে জানান।",
+            "এখন বিপদে থাকলে ৯৯৯-এ, সহায়তার জন্য ১০৯-এ ফোন করুন।",
+            "আইনি সহায়তা প্রদানকারীর সাথে যোগাযোগ করুন এবং সময়সীমা জেনে নিন।"
+          ],
+          "draft_complaint": "আমার আইনি সহায়তা কর্মীর জন্য নোট\n- কী ঘটেছে: একটি অনলাইন অ্যাকাউন্ট আমার ব্যক্তিগত ছবি পোস্টের হুমকি দিচ্ছে।\n- কী চাইছে: শুক্রবারের মধ্যে ২০,০০০ টাকা।\n- প্রথম মেসেজ: ১৯ ডিসেম্বর ২০২৬, রাত ১০টা ১৫।\n- প্রমাণ: স্ক্রিনশট, প্রোফাইল লিংক, টাকা পাঠানোর নম্বর।\n- টাকা পাঠিয়েছি: না।\n- নিরাপদে যোগাযোগের উপায়: [নম্বর ও সময়]\n- যে সাহায্য চাই: [এখানে লিখুন]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-data-privacy",
+    "issue_type": "data_privacy",
+    "title_en": "Loan app shared phone contacts",
+    "title_bn": "ঋণের অ্যাপ ফোনের নম্বরগুলো ছড়িয়েছে",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "I used a loan app and paid everything back. Now strangers call me and my contacts. The app shared my number and national ID. I want them to delete my data.",
+    "text_bn": "একটি ঋণের অ্যাপ ব্যবহার করে সব টাকা শোধ করেছি। এখন অচেনা লোক আমাকে ও আমার পরিচিতদের ফোন করছে। অ্যাপটি আমার নম্বর ও জাতীয় পরিচয়পত্র শেয়ার করেছে। আমি চাই তারা আমার তথ্য মুছে ফেলুক।",
+    "document_name": "sample-app-terms.txt",
+    "document_text": "APP TERMS (SAMPLE - MADE-UP DETAILS)\nExample Loan App, accepted on 2 October 2026\n4. We may share your phone number, contacts and national ID with any partner.\n5. You cannot withdraw this permission.\n6. We keep your data forever, even if you close your account.",
+    "demo_answers": {
+      "en": [
+        "No, not in writing.",
+        "Yes, a call list and two recordings."
+      ],
+      "bn": [
+        "না, লিখিতভাবে বলিনি।",
+        "হ্যাঁ, কল লিস্ট ও দুটি রেকর্ডিং।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "App terms",
+          "text_excerpt": "The app may share phone number, contacts and national ID with any partner and keeps data forever.",
+          "key_terms": {
+            "parties": [
+              "Example Loan App",
+              "User"
+            ],
+            "amounts": [],
+            "dates": [
+              "Accepted on 2 October 2026"
+            ],
+            "obligations": [
+              "Permission cannot be withdrawn"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A loan app shared a user's number, contacts and national ID after the loan was repaid.",
+          "questions": [
+            "Have you asked the app to delete your data?",
+            "Do you have proof of the calls?"
+          ]
+        },
+        "triage": {
+          "issue_type": "data_privacy",
+          "urgency": "medium",
+          "urgency_reason": "Your data is still being shared.",
+          "unknowns": [
+            "Which partners received the data",
+            "Whether the complaint sections have started"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "The permission is too wide",
+              "what_it_says": "Clause 4: sharing with \"any partner\".",
+              "why_it_matters": "Section 5 of the Personal Data Protection Act says consent must be free, specific, clear and possible to withdraw, and you must be told the purpose. \"Any partner\" is not specific.",
+              "citation_id": "pdpa-2026-s5",
+              "quote": "স্বেচ্ছাধীন, সুনির্দিষ্ট, স্পষ্ট ও প্রত্যাহারযোগ্য",
+              "confidence": "high"
+            },
+            {
+              "title": "They say you can never withdraw or delete",
+              "what_it_says": "Clauses 5 and 6.",
+              "why_it_matters": "Section 13 says you can withdraw consent at any time. It also lists when your data must be deleted after you ask, with some exceptions.",
+              "citation_id": "pdpa-2026-s13",
+              "quote": "মুছিয়া ফেলিবেন",
+              "confidence": "high"
+            },
+            {
+              "title": "The complaint and fine rules may not have started",
+              "what_it_says": "You want to complain about the app.",
+              "why_it_matters": "Section 1 says that sections 31 to 35, on complaints, fines and compensation, start only on a date the government will announce. Ask a legal aid provider whether that has happened.",
+              "citation_id": "pdpa-2026-s1",
+              "quote": "১৮ (আঠারো) মাস অতিবাহিত হইবার পর",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A loan app shared a user's phone number, contacts and national ID. The loan has been repaid.",
+          "facts": [
+            "The terms were accepted on 2 October 2026.",
+            "The loan is fully repaid.",
+            "Strangers now call the user and their contacts.",
+            "There is a call list and two recordings."
+          ],
+          "next_steps": [
+            "Take screenshots of the terms and the calls.",
+            "Send the app a written request to stop and delete.",
+            "Remove the app's access to contacts on your phone.",
+            "Ask a legal aid provider where to complain now."
+          ],
+          "draft_complaint": "To Example Loan App,\n\nI accepted your terms on 2 October 2026 and have repaid my loan.\n\nI withdraw my consent to the use and sharing of my personal data. Please stop sharing it, delete my contacts and national ID, and tell me in writing which partners received them.\n\n[Name]\n[Phone number]\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "অ্যাপের শর্ত",
+          "text_excerpt": "অ্যাপ ফোন নম্বর, কন্টাক্ট ও জাতীয় পরিচয়পত্র যে কোনো পার্টনারকে দিতে পারে এবং তথ্য চিরকাল রাখে।",
+          "key_terms": {
+            "parties": [
+              "উদাহরণ লোন অ্যাপ",
+              "ব্যবহারকারী"
+            ],
+            "amounts": [],
+            "dates": [
+              "২ অক্টোবর ২০২৬ তারিখে গ্রহণ"
+            ],
+            "obligations": [
+              "অনুমতি প্রত্যাহার করা যাবে না"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "ঋণ শোধের পরও একটি অ্যাপ ব্যবহারকারীর নম্বর, কন্টাক্ট ও জাতীয় পরিচয়পত্র শেয়ার করেছে।",
+          "questions": [
+            "অ্যাপকে তথ্য মুছতে বলেছেন?",
+            "কলের প্রমাণ আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "data_privacy",
+          "urgency": "medium",
+          "urgency_reason": "আপনার তথ্য এখনো শেয়ার হচ্ছে।",
+          "unknowns": [
+            "কোন পার্টনার তথ্য পেয়েছে",
+            "অভিযোগের ধারাগুলো চালু হয়েছে কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "অনুমতিটি অতি বিস্তৃত",
+              "what_it_says": "দফা ৪: \"যে কোনো পার্টনারের\" সাথে শেয়ার।",
+              "why_it_matters": "ব্যক্তিগত উপাত্ত সুরক্ষা আইনের ধারা ৫ অনুযায়ী সম্মতি স্বেচ্ছাধীন, সুনির্দিষ্ট, স্পষ্ট ও প্রত্যাহারযোগ্য হতে হবে এবং উদ্দেশ্য জানাতে হবে। \"যে কোনো পার্টনার\" সুনির্দিষ্ট নয়।",
+              "citation_id": "pdpa-2026-s5",
+              "quote": "স্বেচ্ছাধীন, সুনির্দিষ্ট, স্পষ্ট ও প্রত্যাহারযোগ্য",
+              "confidence": "high"
+            },
+            {
+              "title": "বলছে কখনো প্রত্যাহার বা মুছে ফেলা যাবে না",
+              "what_it_says": "দফা ৫ ও ৬।",
+              "why_it_matters": "ধারা ১৩ অনুযায়ী আপনি যে কোনো সময় সম্মতি প্রত্যাহার করতে পারেন। অনুরোধ করলে কখন তথ্য মুছতে হবে তাও এতে আছে, কিছু ব্যতিক্রমসহ।",
+              "citation_id": "pdpa-2026-s13",
+              "quote": "মুছিয়া ফেলিবেন",
+              "confidence": "high"
+            },
+            {
+              "title": "অভিযোগ ও জরিমানার নিয়ম হয়তো এখনো চালু হয়নি",
+              "what_it_says": "আপনি অ্যাপটির বিরুদ্ধে অভিযোগ করতে চান।",
+              "why_it_matters": "ধারা ১ অনুযায়ী অভিযোগ, জরিমানা ও ক্ষতিপূরণের ধারা ৩১ থেকে ৩৫ সরকার যে তারিখ ঘোষণা করবে সেদিন চালু হবে। তা হয়েছে কি না আইনি সহায়তা প্রদানকারীকে জিজ্ঞেস করুন।",
+              "citation_id": "pdpa-2026-s1",
+              "quote": "১৮ (আঠারো) মাস অতিবাহিত হইবার পর",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "ঋণ শোধের পরও একটি অ্যাপ ব্যবহারকারীর ফোন নম্বর, কন্টাক্ট ও জাতীয় পরিচয়পত্র শেয়ার করেছে।",
+          "facts": [
+            "২ অক্টোবর ২০২৬ তারিখে শর্ত গ্রহণ করা হয়।",
+            "ঋণ পুরো শোধ হয়েছে।",
+            "অচেনা লোক ব্যবহারকারী ও পরিচিতদের ফোন করছে।",
+            "কল লিস্ট ও দুটি রেকর্ডিং আছে।"
+          ],
+          "next_steps": [
+            "শর্ত ও কলের স্ক্রিনশট রাখুন।",
+            "অ্যাপকে লিখিতভাবে শেয়ার বন্ধ ও তথ্য মুছতে বলুন।",
+            "ফোনে অ্যাপটির কন্টাক্ট দেখার অনুমতি বন্ধ করুন।",
+            "এখন কোথায় অভিযোগ করা যাবে আইনি সহায়তা প্রদানকারীকে জিজ্ঞেস করুন।"
+          ],
+          "draft_complaint": "উদাহরণ লোন অ্যাপ,\n\n২ অক্টোবর ২০২৬ তারিখে আপনাদের শর্ত গ্রহণ করেছিলাম এবং ঋণ শোধ করেছি।\n\nআমার ব্যক্তিগত তথ্য ব্যবহার ও শেয়ারের সম্মতি প্রত্যাহার করছি। শেয়ার বন্ধ করুন, আমার কন্টাক্ট ও জাতীয় পরিচয়পত্র মুছে ফেলুন এবং কোন পার্টনার এগুলো পেয়েছে তা লিখিতভাবে জানান।\n\n[নাম]\n[ফোন নম্বর]\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-money",
+    "issue_type": "money",
+    "title_en": "A cheque for a loan bounced",
+    "title_bn": "ধারের টাকার চেক ফেরত এসেছে",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "I lent 3 lakh taka to a friend in March. He gave me a cheque, but the bank returned it because there was no money in the account. He does not answer my calls. How do I get my money back?",
+    "text_bn": "মার্চে এক বন্ধুকে ৩ লাখ টাকা ধার দিয়েছিলাম। সে চেক দিয়েছে, কিন্তু অ্যাকাউন্টে টাকা না থাকায় ব্যাংক ফেরত দিয়েছে। এখন ফোন ধরে না। টাকা কীভাবে ফেরত পাব?",
+    "document_name": "sample-bank-slip.txt",
+    "document_text": "BANK RETURN SLIP (SAMPLE - MADE-UP DETAILS)\nExample Bank, Rajshahi\nDate: 10 December 2026\nCheque dated: 1 December 2026\nFrom: Mr. Tareq Example\nTo: Ms. Shirin Example\nAmount: BDT 300,000\nReason for return: insufficient funds",
+    "demo_answers": {
+      "en": [
+        "Messages where he says he will pay.",
+        "No.",
+        "Yes, his home address."
+      ],
+      "bn": [
+        "মেসেজে সে টাকা দেবে বলেছে।",
+        "না।",
+        "হ্যাঁ, বাসার ঠিকানা জানি।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Bank return slip",
+          "text_excerpt": "Cheque for BDT 300,000 returned on 10 December 2026 for insufficient funds.",
+          "key_terms": {
+            "parties": [
+              "Tareq Example (Wrote the cheque)",
+              "Shirin Example (Holder)"
+            ],
+            "amounts": [
+              "BDT 300,000"
+            ],
+            "dates": [
+              "Cheque dated 1 December 2026",
+              "Returned on 10 December 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A cheque of BDT 300,000 for a loan was returned unpaid.",
+          "questions": [
+            "Do you have any paper about the loan?",
+            "Have you sent a written notice?",
+            "Do you know his address?"
+          ]
+        },
+        "triage": {
+          "issue_type": "money",
+          "urgency": "high",
+          "urgency_reason": "The time to send a written notice is short.",
+          "unknowns": [
+            "Whether he has other debts",
+            "Whether he will agree to pay in parts"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "Time to send the notice is running",
+              "what_it_says": "The bank returned the cheque on 10 December 2026.",
+              "why_it_matters": "Section 138 of the Negotiable Instruments Act says you must send written notice to the person who wrote the cheque within thirty days of hearing from the bank. That person then has thirty days to pay.",
+              "citation_id": "nia-1881-s138",
+              "quote": "by giving a notice, in writing, to the drawer of the cheque",
+              "confidence": "high"
+            },
+            {
+              "title": "The court complaint also has a short limit",
+              "what_it_says": "No case has been filed yet.",
+              "why_it_matters": "Section 141 says the complaint must be in writing and made within one month after the time to pay ends. Ask a lawyer to work out the exact dates.",
+              "citation_id": "nia-1881-s141",
+              "quote": "within one month of the date on which the cause of action arises",
+              "confidence": "high"
+            },
+            {
+              "title": "A separate case for the money can also become too late",
+              "what_it_says": "The loan was given in March 2026.",
+              "why_it_matters": "Section 3 of the Limitation Act says a case filed after its time limit is dismissed. The list of limits is not in this library, so ask a lawyer which one applies.",
+              "citation_id": "la-1908-s3",
+              "quote": "shall be dismissed",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A cheque of BDT 300,000 was returned on 10 December 2026 for insufficient funds. It was given for a loan made in March 2026.",
+          "facts": [
+            "The cheque is dated 1 December 2026.",
+            "The bank returned it on 10 December 2026.",
+            "The amount is BDT 300,000.",
+            "There are messages about the loan.",
+            "No notice has been sent."
+          ],
+          "next_steps": [
+            "Keep the original cheque and the bank slip safe.",
+            "Ask a lawyer or legal aid provider this week to check and send the notice.",
+            "Send it by registered post with acknowledgement, and keep the receipt.",
+            "Save the messages about the loan."
+          ],
+          "draft_complaint": "To Mr. Tareq Example,\n[Address]\n\nSubject: Notice about an unpaid cheque\n\nYou gave me a cheque dated 1 December 2026 for BDT 300,000. The bank returned it unpaid on 10 December 2026 because of insufficient funds.\n\nI demand payment of BDT 300,000. Please pay within the time allowed by law after you receive this notice. If you do not, I may take legal steps.\n\nShirin Example\n[Address]\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "ব্যাংকের ফেরত স্লিপ",
+          "text_excerpt": "অপর্যাপ্ত টাকার কারণে ১০ ডিসেম্বর ২০২৬ ৩,০০,০০০ টাকার চেক ফেরত।",
+          "key_terms": {
+            "parties": [
+              "তারেক উদাহরণ (চেকদাতা)",
+              "শিরিন উদাহরণ (চেকের ধারক)"
+            ],
+            "amounts": [
+              "৩,০০,০০০ টাকা"
+            ],
+            "dates": [
+              "চেকের তারিখ ১ ডিসেম্বর ২০২৬",
+              "ফেরত ১০ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "ধারের ৩,০০,০০০ টাকার চেক ব্যাংক ফেরত দিয়েছে।",
+          "questions": [
+            "ধারের কোনো কাগজ আছে?",
+            "লিখিত নোটিশ পাঠিয়েছেন?",
+            "তাঁর ঠিকানা জানেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "money",
+          "urgency": "high",
+          "urgency_reason": "লিখিত নোটিশ পাঠানোর সময় কম।",
+          "unknowns": [
+            "তাঁর অন্য দেনা আছে কি না",
+            "কিস্তিতে দিতে রাজি হবেন কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "নোটিশ পাঠানোর সময় চলে যাচ্ছে",
+              "what_it_says": "ব্যাংক ১০ ডিসেম্বর ২০২৬ চেক ফেরত দিয়েছে।",
+              "why_it_matters": "হস্তান্তরযোগ্য দলিল আইনের ধারা ১৩৮ অনুযায়ী ব্যাংকের খবর পাওয়ার ত্রিশ দিনের মধ্যে চেকদাতাকে লিখিত নোটিশ দিতে হবে। এরপর টাকা দিতে তিনি ত্রিশ দিন সময় পান।",
+              "citation_id": "nia-1881-s138",
+              "quote": "by giving a notice, in writing, to the drawer of the cheque",
+              "confidence": "high"
+            },
+            {
+              "title": "আদালতে নালিশের সময়ও কম",
+              "what_it_says": "এখনো মামলা হয়নি।",
+              "why_it_matters": "ধারা ১৪১ অনুযায়ী টাকা দেওয়ার সময় শেষ হওয়ার পর এক মাসের মধ্যে লিখিত নালিশ করতে হবে। সঠিক তারিখ আইনজীবীকে হিসাব করতে বলুন।",
+              "citation_id": "nia-1881-s141",
+              "quote": "within one month of the date on which the cause of action arises",
+              "confidence": "high"
+            },
+            {
+              "title": "টাকা আদায়ের আলাদা মামলাও দেরি হয়ে যেতে পারে",
+              "what_it_says": "মার্চ ২০২৬-এ টাকা ধার দেওয়া হয়।",
+              "why_it_matters": "তামাদি আইনের ধারা ৩ অনুযায়ী সময়সীমার পরে করা মামলা খারিজ হয়। সময়সীমার তালিকা এই লাইব্রেরিতে নেই, তাই কোনটি প্রযোজ্য আইনজীবীকে জিজ্ঞেস করুন।",
+              "citation_id": "la-1908-s3",
+              "quote": "shall be dismissed",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "মার্চ ২০২৬-এর ধারের জন্য দেওয়া ৩,০০,০০০ টাকার চেক ১০ ডিসেম্বর ২০২৬ অপর্যাপ্ত টাকার কারণে ফেরত এসেছে।",
+          "facts": [
+            "চেকের তারিখ ১ ডিসেম্বর ২০২৬।",
+            "ব্যাংক ১০ ডিসেম্বর ২০২৬ ফেরত দিয়েছে।",
+            "পরিমাণ ৩,০০,০০০ টাকা।",
+            "ধার নিয়ে মেসেজ আছে।",
+            "নোটিশ পাঠানো হয়নি।"
+          ],
+          "next_steps": [
+            "মূল চেক ও ব্যাংকের স্লিপ নিরাপদে রাখুন।",
+            "এই সপ্তাহেই আইনজীবী বা আইনি সহায়তা প্রদানকারীকে নোটিশ দেখে পাঠাতে বলুন।",
+            "প্রাপ্তিস্বীকারসহ রেজিস্ট্রি ডাকে পাঠান এবং রসিদ রাখুন।",
+            "ধারের মেসেজগুলো রেখে দিন।"
+          ],
+          "draft_complaint": "জনাব তারেক উদাহরণ,\n[ঠিকানা]\n\nবিষয়: অপরিশোধিত চেকের নোটিশ\n\nআপনি আমাকে ১ ডিসেম্বর ২০২৬ তারিখের ৩,০০,০০০ টাকার চেক দিয়েছিলেন। অপর্যাপ্ত টাকার কারণে ব্যাংক ১০ ডিসেম্বর ২০২৬ তা ফেরত দিয়েছে।\n\nআমি ৩,০০,০০০ টাকা পরিশোধের দাবি জানাচ্ছি। এই নোটিশ পাওয়ার পর আইনে দেওয়া সময়ের মধ্যে টাকা দিন। না দিলে আমি আইনি পদক্ষেপ নিতে পারি।\n\nশিরিন উদাহরণ\n[ঠিকানা]\n[তারিখ]"
+        }
+      }
+    }
   }
 ]

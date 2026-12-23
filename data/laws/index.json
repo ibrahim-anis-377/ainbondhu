@@ -580,5 +580,133 @@
     "topics": [
       "arrest"
     ]
+  },
+  {
+    "id": "26",
+    "code": "ca-1872",
+    "act_name": "Contract Act",
+    "act_name_bn": "চুক্তি আইন",
+    "year": 1872,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 195,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-26.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "money"
+    ]
+  },
+  {
+    "id": "46",
+    "code": "nia-1881",
+    "act_name": "Negotiable Instruments Act",
+    "act_name_bn": "হস্তান্তরযোগ্য দলিল আইন",
+    "year": 1881,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 171,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-46.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "money"
+    ]
+  },
+  {
+    "id": "86",
+    "code": "cpc-1908",
+    "act_name": "Code of Civil Procedure",
+    "act_name_bn": "দেওয়ানি কার্যবিধি",
+    "year": 1908,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 165,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-86.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "money"
+    ]
+  },
+  {
+    "id": "88",
+    "code": "la-1908",
+    "act_name": "Limitation Act",
+    "act_name_bn": "তামাদি আইন",
+    "year": 1908,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 29,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-88.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "money"
+    ]
+  },
+  {
+    "id": "901",
+    "code": "mlca-2003",
+    "act_name": "Money Loan Court Act",
+    "act_name_bn": "অর্থ ঋণ আদালত আইন",
+    "year": 2003,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 60,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-901.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "money"
+    ]
+  },
+  {
+    "id": "1091",
+    "code": "pca-2012",
+    "act_name": "Pornography Control Act",
+    "act_name_bn": "পর্নোগ্রাফি নিয়ন্ত্রণ আইন",
+    "year": 2012,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 15,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1091.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "online_abuse"
+    ]
+  },
+  {
+    "id": "1692",
+    "code": "pdpa-2026",
+    "act_name": "Personal Data Protection Act",
+    "act_name_bn": "ব্যক্তিগত উপাত্ত সুরক্ষা আইন",
+    "year": 2026,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 45,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1692.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "data_privacy"
+    ]
+  },
+  {
+    "id": "1710",
+    "code": "csa-2026",
+    "act_name": "Cyber Protection Act",
+    "act_name_bn": "সাইবার সুরক্ষা আইন",
+    "year": 2026,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 51,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1710.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "online_abuse"
+    ]
   }
 ]
