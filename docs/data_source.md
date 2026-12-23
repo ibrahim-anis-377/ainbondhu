@@ -2,25 +2,69 @@
 
 AinBondhu uses three kinds of data: the law (official text), app configuration and made-up sample cases. It stores no user data.
 
-## 1. The law: official text of seven laws
+## 1. The law: official text of 51 laws
 
-**Source:** Laws of Bangladesh, the official website of the Legislative and Parliamentary Affairs Division, Government of Bangladesh: [bdlaws.minlaw.gov.bd](http://bdlaws.minlaw.gov.bd). The text is the official Bangla text as published there, including amendments incorporated by the site.
+**Source:** Laws of Bangladesh, the official website of the Legislative and Parliamentary Affairs Division, Government of Bangladesh: [bdlaws.minlaw.gov.bd](http://bdlaws.minlaw.gov.bd). The text is the official Bangla or English text as published there, including amendments incorporated by the site.
 
 **Extracted:** 23 December 2026. Each file in `data/source/acts/` holds its own download time.
 
-| Law | Sections loaded | Topic |
+| Law | Sections loaded | Topics |
 |---|---|---|
-| [Premises Rent Control Act 1991](http://bdlaws.minlaw.gov.bd/act-details-748.html) | 36 | House rent |
+| [Premises Rent Control Act 1991](http://bdlaws.minlaw.gov.bd/act-details-748.html) | 36 | House rent dispute |
+| [Consumer Rights Protection Act 2009](http://bdlaws.minlaw.gov.bd/act-details-1014.html) | 82 | Consumer complaint |
+| [Bangladesh Labour Act 2006](http://bdlaws.minlaw.gov.bd/act-details-952.html) | 368 | Unpaid wages, Losing a job, Maternity leave and pay, Injury at work |
 | [Rent Receipt Ordinance 1959](http://bdlaws.minlaw.gov.bd/act-details-292.html) | 2 | None: in the library only |
-| [Bangladesh Labour Act 2006](http://bdlaws.minlaw.gov.bd/act-details-952.html) | 368 | Unpaid wages, losing a job, maternity, injury at work |
-| [Consumer Rights Protection Act 2009](http://bdlaws.minlaw.gov.bd/act-details-1014.html) | 82 | Consumer |
-| [Food Safety Act 2013](http://bdlaws.minlaw.gov.bd/act-details-1127.html) | 90 | Consumer |
-| [Legal Aid Services Act 2000](http://bdlaws.minlaw.gov.bd/act-details-834.html) | 40 | Free legal aid |
-| [Legal Aid Services (Amendment) Act 2026](http://bdlaws.minlaw.gov.bd/act-details-1674.html) | 2: sections 1 and 34 (commencement, mediation schedule) | Free legal aid; mediation notice for rent |
+| [Food Safety Act 2013](http://bdlaws.minlaw.gov.bd/act-details-1127.html) | 90 | Consumer complaint |
+| [Legal Aid Services Act 2000](http://bdlaws.minlaw.gov.bd/act-details-834.html) | 40 | Free legal aid and mediation |
+| [Legal Aid Services (Amendment) Act 2026](http://bdlaws.minlaw.gov.bd/act-details-1674.html) | 2 | Free legal aid and mediation |
+| [Divorce Act 1869](http://bdlaws.minlaw.gov.bd/act-details-20.html) | 63 | Marriage, divorce and maintenance |
+| [Special Marriage Act 1872](http://bdlaws.minlaw.gov.bd/act-details-25.html) | 27 | Marriage, divorce and maintenance |
+| [Christian Marriage Act 1872](http://bdlaws.minlaw.gov.bd/act-details-27.html) | 88 | Marriage, divorce and maintenance |
+| [Guardians and Wards Act 1890](http://bdlaws.minlaw.gov.bd/act-details-64.html) | 55 | Marriage, divorce and maintenance |
+| [Dissolution of Muslim Marriages Act 1939](http://bdlaws.minlaw.gov.bd/act-details-180.html) | 5 | Marriage, divorce and maintenance |
+| [Muslim Family Laws Ordinance 1961](http://bdlaws.minlaw.gov.bd/act-details-305.html) | 14 | Marriage, divorce and maintenance, Inheritance |
+| [Muslim Marriages and Divorces (Registration) Act 1974](http://bdlaws.minlaw.gov.bd/act-details-476.html) | 18 | Marriage, divorce and maintenance |
+| [Women and Children Repression Prevention Act 2000](http://bdlaws.minlaw.gov.bd/act-details-835.html) | 43 | Dowry, Violence and abuse |
+| [Acid Offences Prevention Act 2002](http://bdlaws.minlaw.gov.bd/act-details-883.html) | 30 | Violence and abuse |
+| [Domestic Violence (Prevention and Protection) Act 2010](http://bdlaws.minlaw.gov.bd/act-details-1063.html) | 37 | Violence and abuse |
+| [Hindu Marriage Registration Act 2012](http://bdlaws.minlaw.gov.bd/act-details-1105.html) | 15 | Marriage, divorce and maintenance |
+| [Children Act 2013](http://bdlaws.minlaw.gov.bd/act-details-1119.html) | 100 | Violence and abuse |
+| [Parents' Maintenance Act 2013](http://bdlaws.minlaw.gov.bd/act-details-1132.html) | 9 | Marriage, divorce and maintenance |
+| [Child Marriage Restraint Act 2017](http://bdlaws.minlaw.gov.bd/act-details-1207.html) | 22 | Child marriage |
+| [Dowry Prohibition Act 2018](http://bdlaws.minlaw.gov.bd/act-details-1256.html) | 11 | Dowry |
+| [Family Courts Act 2023](http://bdlaws.minlaw.gov.bd/act-details-1444.html) | 31 | Marriage, divorce and maintenance |
+| [Specific Relief Act 1877](http://bdlaws.minlaw.gov.bd/act-details-36.html) | 52 | Land taken or disputed, Buying or selling land or a flat |
+| [Transfer of Property Act 1882](http://bdlaws.minlaw.gov.bd/act-details-48.html) | 154 | Buying or selling land or a flat |
+| [Registration Act 1908](http://bdlaws.minlaw.gov.bd/act-details-90.html) | 115 | Buying or selling land or a flat |
+| [Succession Act 1925](http://bdlaws.minlaw.gov.bd/act-details-138.html) | 393 | Inheritance |
+| [Non-Agricultural Tenancy Act 1949](http://bdlaws.minlaw.gov.bd/act-details-232.html) | 58 | Land taken or disputed |
+| [State Acquisition and Tenancy Act 1950](http://bdlaws.minlaw.gov.bd/act-details-241.html) | 205 | Land taken or disputed, Inheritance |
+| [Real Estate Development and Management Act 2010](http://bdlaws.minlaw.gov.bd/act-details-1055.html) | 39 | Buying or selling land or a flat |
+| [Acquisition and Requisition of Immovable Property Act 2017](http://bdlaws.minlaw.gov.bd/act-details-1220.html) | 51 | Land taken or disputed |
+| [Land Crime Prevention and Remedy Act 2023](http://bdlaws.minlaw.gov.bd/act-details-1454.html) | 27 | Land taken or disputed |
+| [Penal Code 1860](http://bdlaws.minlaw.gov.bd/act-details-11.html) | 559 | Reporting a crime |
+| [Code of Criminal Procedure 1898](http://bdlaws.minlaw.gov.bd/act-details-75.html) | 511 | Arrest and rights of the accused, Reporting a crime |
+| [Constitution of the People's Republic of Bangladesh 1972](http://bdlaws.minlaw.gov.bd/act-details-957.html) | 167 | Arrest and rights of the accused |
+| [Narcotics Control Act 2018](http://bdlaws.minlaw.gov.bd/act-details-1276.html) | 78 | Arrest and rights of the accused |
+| [Contract Act 1872](http://bdlaws.minlaw.gov.bd/act-details-26.html) | 195 | Money, cheques and contracts |
+| [Negotiable Instruments Act 1881](http://bdlaws.minlaw.gov.bd/act-details-46.html) | 171 | Money, cheques and contracts |
+| [Code of Civil Procedure 1908](http://bdlaws.minlaw.gov.bd/act-details-86.html) | 165 | Money, cheques and contracts |
+| [Limitation Act 1908](http://bdlaws.minlaw.gov.bd/act-details-88.html) | 29 | Money, cheques and contracts |
+| [Money Loan Court Act 2003](http://bdlaws.minlaw.gov.bd/act-details-901.html) | 60 | Money, cheques and contracts |
+| [Pornography Control Act 2012](http://bdlaws.minlaw.gov.bd/act-details-1091.html) | 15 | Online abuse and blackmail |
+| [Personal Data Protection Act 2026](http://bdlaws.minlaw.gov.bd/act-details-1692.html) | 45 | Personal data and privacy |
+| [Cyber Protection Act 2026](http://bdlaws.minlaw.gov.bd/act-details-1710.html) | 51 | Online abuse and blackmail |
+| [Births and Deaths Registration Act 2004](http://bdlaws.minlaw.gov.bd/act-details-921.html) | 26 | Birth and death registration |
+| [Village Courts Act 2006](http://bdlaws.minlaw.gov.bd/act-details-938.html) | 26 | Village court |
+| [Right to Information Act 2009](http://bdlaws.minlaw.gov.bd/act-details-1011.html) | 37 | Right to information |
+| [Rights and Protection of Persons with Disabilities Act 2013](http://bdlaws.minlaw.gov.bd/act-details-1126.html) | 44 | Rights of people with disabilities |
+| [Overseas Employment and Migrants Act 2013](http://bdlaws.minlaw.gov.bd/act-details-1131.html) | 53 | Working abroad |
+| [Road Transport Act 2018](http://bdlaws.minlaw.gov.bd/act-details-1262.html) | 126 | Road accidents |
+| [Prevention and Suppression of Human Trafficking and Migrant Smuggling Act 2026](http://bdlaws.minlaw.gov.bd/act-details-1684.html) | 66 | Human trafficking |
 
-Total: **620 sections**. Choices that a person must approve are in [review-queue.md](review-queue.md).
+Total: **4706 sections** from 51 laws, for 26 topics. 0 have been checked by a person. Choices that a person must approve are in [review-queue.md](review-queue.md).
 
-All sections of a law are loaded, but only a few are key sections that the AI always gets for a topic. The schedules of the Labour Act are not on the official page, so they are not in the library.
+All sections of a law are loaded, but only a few are key sections that the AI always gets for a topic. Some parts are not on the official pages that were loaded, so they are not in the library: the schedules of the Labour Act, the Limitation Act (the list of time limits) and the Village Courts Act (the list of cases), and the Orders of the Code of Civil Procedure.
 
 ### How it was collected and processed
 
@@ -60,7 +104,7 @@ The website sends UTF-16 text and is slow. The tool waits at least 3 seconds bet
 | `source_url`, `source_type`, `source_note` | Where it came from and what processing was applied |
 | `verified_by`, `verified_on` | Filled in when a team member has checked the section against the official page |
 | `issue_types`, `core` | Which topics it serves; the topics for which Retrieval always includes it |
-| `time_limit_en`, `time_limit_bn` | A plain-language summary of a time limit in the section (10 sections) |
+| `time_limit_en`, `time_limit_bn` | A plain-language summary of a time limit in the section (40 sections) |
 | `time_limit_checked` | `false` until a person has checked the summary; the app says so |
 | `amended_by` | The law that changed something this section depends on, when the new text is not on the page |
 
@@ -70,16 +114,46 @@ These summaries were written for the app from the official text, and are marked 
 
 | Section | Time limit |
 |---|---|
-| Labour Act, section 123 | Wages within 7 working days after the wage period; within 30 working days after the job ends |
-| Labour Act, section 30 | Final dues within 30 working days after the job ends |
-| Labour Act, section 132 | Labour Court application within 12 months of the wages being due or deducted |
-| Consumer Act, section 60 | Complaint within 30 days of the cause of action |
-| Rent Act, section 29 | Complaints about offences under sections 23, 25, 26 or 27 within 6 months |
-| Labour Act, section 33 | Complaint to the employer within 30 days of learning of the cause, then the Labour Court within 30 days |
-| Labour Act, section 47 | Notice within 7 days after the birth; proof of the birth within 3 months |
-| Labour Act, section 157 | Injury claim within 2 years |
-| Food Safety Act, section 66 | Case in the Food Court within 30 days of the cause |
-| Legal Aid Services Act, section 16 | Appeal against a refusal within 60 days |
+| Premises Rent Control Act, section 29 | Complaints about offences under sections 23, 25, 26 or 27 cannot be brought more than six months after the offence (section 29). |
+| Consumer Rights Protection Act, section 60 | A complaint must be made to the Director General or an authorised officer within 30 days of the cause of action (section 60). |
+| Bangladesh Labour Act, section 30 | All final dues must be paid within thirty working days after the job ends (section 30). |
+| Bangladesh Labour Act, section 33 | A complaint about losing a job must be sent to the employer in writing within thirty days of learning of the cause. If the employer does not decide, or the worker disagrees, the complaint must go to the Labour Court within thirty days after that (section 33). |
+| Bangladesh Labour Act, section 47 | If the employer was not told before the birth, notice must be given within seven days after it. Where payment depends on proof of the birth, the proof must be given within three months of the birth (section 47). |
+| Bangladesh Labour Act, section 123 | Wages must be paid within seven working days after the end of the wage period, and within thirty working days after the job ends (section 123). |
+| Bangladesh Labour Act, section 132 | An application to the Labour Court for unpaid or deducted wages must be made within twelve months of the date the wages were due or deducted, unless the court accepts a reason for the delay (section 132). |
+| Bangladesh Labour Act, section 157 | Notice of a work accident must be given as soon as possible, and the claim must be made within two years of the accident or the death. The Labour Court can accept a late claim if there was a sufficient reason (section 157). |
+| Food Safety Act, section 66 | A person who files a case in the Food Court must do so within 30 days of the cause of action (section 66). |
+| Legal Aid Services Act, section 16 | If an application for legal aid is refused, an appeal to the Director General must be made within 60 days of the decision (section 16). |
+| Muslim Marriages and Divorces (Registration) Act, section 5 | If someone other than the Nikah Registrar performed the marriage, the bridegroom must report it to the Registrar within thirty days (section 5). |
+| Muslim Marriages and Divorces (Registration) Act, section 6 | If the Nikah Registrar refuses to register a divorce, an appeal to the Registrar can be made within thirty days of the refusal (section 6). |
+| Child Marriage Restraint Act, section 18 | A complaint about a child marriage offence must be made within two years of the offence (section 18). |
+| Registration Act, section 17A | A contract for the sale of land must be presented for registration within sixty days of signing (section 17A). |
+| Registration Act, section 23 | Most documents must be presented for registration within three months of signing (section 23). Sections 24 to 26 have exceptions. |
+| Registration Act, section 72 | An appeal to the Registrar against a refusal to register must be made within thirty days of the order (section 72). |
+| Registration Act, section 77 | If the Registrar also refuses, a suit can be filed in the Civil Court within thirty days of that order (section 77). |
+| State Acquisition and Tenancy Act, section 96 | A co-sharer who wants to buy a share sold to an outsider must apply to the Court within two months of the notice, or of learning about the sale if there was no notice (section 96). The section also has a final limit of three years. |
+| Acquisition and Requisition of Immovable Property Act, section 5 | An objection to the acquisition must reach the Deputy Commissioner within 15 working days of the section 4 notice (section 5). |
+| Acquisition and Requisition of Immovable Property Act, section 30 | Someone who does not accept the compensation award can apply to the Arbitrator within 45 working days of the notice of the award (section 30). |
+| Code of Criminal Procedure, section 61 | Police cannot hold a person arrested without a warrant for more than twenty-four hours without a Magistrate's order. Travel time to the court is not counted (section 61). |
+| Code of Criminal Procedure, section 173B | An investigation must be completed within sixty working days of the information about the offence. A Magistrate can extend this (section 173B). |
+| Negotiable Instruments Act, section 138 | After the bank returns a cheque unpaid, written notice must be given to the person who wrote it within thirty days of the bank's information. That person then has thirty days from receiving the notice to pay (section 138). |
+| Negotiable Instruments Act, section 141 | The complaint to the court must be made within one month of the date the time to pay ran out (section 141). |
+| Money Loan Court Act, section 19 | A borrower can ask to set aside a decree made in their absence within 30 days of the decree or of learning about it (section 19). A deposit is also needed. |
+| Money Loan Court Act, section 41 | An appeal must be made within 60 days to the High Court Division if the decree is above 50 lakh taka, or within 30 days to the District Judge if it is 50 lakh taka or less (section 41). |
+| Personal Data Protection Act, section 23 | Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 23 has started. |
+| Personal Data Protection Act, section 31 | Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 31 has started. |
+| Personal Data Protection Act, section 32 | Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 32 has started. |
+| Personal Data Protection Act, section 33 | Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 33 has started. |
+| Personal Data Protection Act, section 34 | Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 34 has started. |
+| Personal Data Protection Act, section 35 | Section 1 says this section starts only on a date that the government will announce, at least eighteen months after the law was published. Check whether section 35 has started. |
+| Births and Deaths Registration Act, section 8 | A birth or a death must be reported to the registrar within 45 days (section 8). Later registration is still possible under section 13. |
+| Births and Deaths Registration Act, section 20 | An appeal against the registrar's order must be made within 30 days of the order (section 20). |
+| Village Courts Act, section 6ক | Apply to the Union Parishad Chairman within 30 days of the offence for criminal matters, or within 60 days for civil matters. The 60 days do not apply to getting back possession of land (section 6A). |
+| Village Courts Act, section 8 | If the decision was made by three votes to two, an appeal can be made within thirty days (section 8). |
+| Right to Information Act, section 9 | The officer must give the information within 20 working days, or 30 working days if more than one office is involved (section 9). |
+| Right to Information Act, section 24 | An appeal must be made within 30 days after the time to answer runs out, or after the decision (section 24). |
+| Right to Information Act, section 25 | A complaint about an appeal goes to the Information Commission within 30 days of the decision or of the time for it running out (section 25). |
+| Overseas Employment and Migrants Act, section 41 | After a complaint, the investigation must be finished within 30 working days. If the complaint is proved, it can be settled within 3 months after that (section 41). |
 
 ### Verification status
 
@@ -93,7 +167,7 @@ The Acts are laws of Bangladesh published by the Government on its official webs
 
 | File | Content | Source |
 |---|---|---|
-| `data/issue-types.json` | The seven topics: English and Bangla labels, laws, core sections and evidence checklists. `draft_type` decides who the draft is addressed to, and `pre_case_mediation` lists the sections behind the mediation notice. `helplines` and `safety` are not used yet | Written by the team |
+| `data/issue-types.json` | The 26 topics: English and Bangla labels, laws, core sections and evidence checklists. `draft_type` decides who the draft is addressed to, and `pre_case_mediation` lists the sections behind the mediation notice. `safety` marks the topics where helplines come first and nothing is saved automatically, `helplines` lists the numbers, and `personal_laws` lists the laws that depend on religion | Written by the team |
 | `data/search-words/` (word lists) | English and Banglish words (for example "advance", "beton", "salami") and everyday Bangla words (for example বেতন, রসিদ) mapped to the terms used in the Acts (মজুরী, রশিদ) | Written by the team |
 
 ## 3. Sample cases

@@ -87,17 +87,9 @@ scripts/fetch-bdlaws.js   downloads laws from the official website (does not add
 
 ## The statute library
 
-`data/laws/` holds **620 sections of official law text from 7 laws** from the government's Laws of Bangladesh website (bdlaws.minlaw.gov.bd):
+`data/laws/` holds **4706 sections of official law text from 51 laws** from the government's Laws of Bangladesh website (bdlaws.minlaw.gov.bd):
 
-| Law | Sections loaded | Topic |
-|---|---|---|
-| Premises Rent Control Act 1991 | 36 | House rent |
-| Rent Receipt Ordinance 1959 | 2 | None: in the library only |
-| Bangladesh Labour Act 2006 | 368 | Unpaid wages, losing a job, maternity, injury at work |
-| Consumer Rights Protection Act 2009 | 82 | Consumer |
-| Food Safety Act 2013 | 90 | Consumer |
-| Legal Aid Services Act 2000 | 40 | Free legal aid |
-| Legal Aid Services (Amendment) Act 2026 | 2: sections 1 and 34 (commencement, mediation schedule) | Free legal aid; mediation notice for rent |
+They cover 26 topics. [docs/data_source.md](docs/data_source.md) lists every law with its topics. 0 sections have been checked by a person so far.
 
 How it was built:
 
@@ -108,7 +100,7 @@ Each section shows an amber **"Official text · team check pending"** badge unti
 
 The time-limit notes (`time_limit_en` / `time_limit_bn`) are short plain-language summaries written for the app, marked `time_limit_is_summary`. The app says that they are unchecked until `time_limit_checked` is `true`. [docs/review-queue.md](docs/review-queue.md) lists what a person must approve.
 
-Six of the laws are in Bangla, so their `text_en` is empty; the 1959 Ordinance is in English. The AI explains the law in English when the user chooses English. If you add an English translation to `text_en`, the app shows it in English mode.
+31 of the laws are published in Bangla, so their `text_en` is empty; 20 are published in English. The AI explains the law in English when the user chooses English. If you add an English translation to `text_en`, the app shows it in English mode.
 
 ## Download more laws
 
@@ -124,7 +116,7 @@ It downloads one page at a time with a pause between pages, skips laws it alread
 ## Add a new issue type
 
 1. Add an object to `data/issue-types.json` with the same fields as the existing topics, and add everyday words for it in `data/search-words/<id>.json`.
-2. Add the Act to `ACTS` in `scripts/import-bdlaws.js` after downloading it, then run the importer. List the Act's id in the topic's `laws`, and choose `draft_type`: `letter` (to the other party) or `authority` (to an office).
+2. Add the Act to `ACTS` in `scripts/import-bdlaws.js` after downloading it, then run the importer. List the Act's id in the topic's `laws`, and choose `draft_type`: `letter` (to the other party), `authority` (to an office), `helper_note` (private notes for a legal aid worker, for topics where writing to the other person could be dangerous) or `none` (no draft at all). Set `safety` to `sensitive` to show helplines first and never save the case automatically. If the law depends on religion, list those laws under `personal_laws`.
 3. Optionally add a sample case to `data/samples.json`.
 
 No code changes are needed.
@@ -143,7 +135,7 @@ No code changes are needed.
 npm test
 ```
 
-81 tests cover the official statute library, the download tool (with a made-up website), retrieval in English, Bangla and Banglish, the verifier, all sample cases in both languages, and the live-AI path with a simulated provider.
+212 tests cover the official statute library, the download tool (with a made-up website), retrieval in English, Bangla and Banglish, the verifier, false citations in every topic, the safety rules, all sample cases in both languages, and the live-AI path with a simulated provider.
 
 ## Tools used (for the Congress tooling disclosure)
 

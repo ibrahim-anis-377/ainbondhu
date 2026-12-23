@@ -62,7 +62,7 @@ Deploying to Vercel: push to GitHub, import the repository in Vercel (framework 
 
 23 automated tests, all passing on 18 November 2026:
 
-- **Statute library:** all seven laws present, every section official with a source link, ids unique, conversion errors and footnote markers cleaned.
+- **Statute library:** all 51 laws present, every section official with a source link, ids unique, conversion errors and footnote markers cleaned.
 - **Retrieval:** finds the right sections from English, Bangla and Banglish questions; excludes other issue types; always includes core sections; returns nothing for unrelated text.
 - **Verifier:** drops citations that do not exist or were not retrieved; removes invented section numbers and deadlines; keeps references that match, in English and Bangla; removes quotes not in the section; cleans memo text without changing its formatting.
 - **End to end:** all sample cases in both languages.
@@ -100,7 +100,7 @@ Manual checks: the app was opened in a headless browser at phone and desktop wid
 - **Impact numbers** are demo data.
 - **Voice input** depends on the browser (Chrome and Edge).
 - **Uploads** are limited to about 3 MB; a blurry photo or handwriting can be misread.
-- **Only seven topics and seven laws.**
+- **26 topics and 51 laws, not all of Bangladeshi law.** 0 sections have been checked by a person, and some schedules are missing. See [review-queue.md](review-queue.md).
 
 ## Tools used to build it
 
