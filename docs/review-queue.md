@@ -90,7 +90,7 @@ Of 37 test questions with a known right section, 35 found it. Two did not: a Ban
 1. **Special Marriage Act 1872, section 2** gives lower marriage ages (18 and 14) than the Child Marriage Restraint Act 2017 (21 and 18). The app should follow the 2017 Act. Can the section 2 ages mislead a reader?
 2. **Which law applies.** The app asks the user which law the marriage was made under, and never guesses. For "something else, or not sure" it uses only laws for everyone. Buddhist marriages are in that group. Is that right? The Divorce Act 1869 is used for both Christian and Special Marriage Act marriages. Is that right?
 3. **Hindu marriage.** The library has only the registration law, so the app cannot explain separation, maintenance or custody under Hindu law, apart from the Family Courts Act and the Guardians and Wards Act.
-4. **Amendments to the Women and Children Repression Prevention Act.** Almost all new wording of the 2020 and 2026 amendments (1351 and 1714) is on the page of the main Act. Two short passages, in the changes to sections 19 and 26, were not matched automatically. Please compare those two sections.
+4. **Amendments to the Women and Children Repression Prevention Act.** Almost all new wording of the 2020 and 2026 amendments (1351 and 1714) is on the page of the main Act. The two passages that were not matched, in sections 19 and 26, are the old wording that the amendment removed.
 5. **English names** of the Bangla laws, and Bangla names of the English laws, are our translations.
 
 ### Safety choices to approve
@@ -142,3 +142,35 @@ Four made-up cases were added (divorce and maintenance, dowry, child marriage, v
 ### Sample cases
 
 Three made-up cases were added (land fenced off by a neighbour, an unregistered contract to buy land, and a granddaughter refused a share).
+
+## Group D: police and arrest (23 December 2026)
+
+### Key sections
+
+| Topic | Section | Why it is a key section |
+|---|---|---|
+| Arrest | [Constitution, Article 33](https://bdlaws.minlaw.gov.bd/act-details-957.html) | Reasons for the arrest, a lawyer, and a Magistrate within twenty-four hours |
+| Arrest | [Code of Criminal Procedure 46A](https://bdlaws.minlaw.gov.bd/act-details-75.html) | How an arrest must be made, and telling the family |
+| Arrest | Code of Criminal Procedure 61 | No more than twenty-four hours without a Magistrate's order |
+| Reporting a crime | Code of Criminal Procedure 154 | The police station writes down the complaint |
+| Reporting a crime | Code of Criminal Procedure 190 and 200 | Complaint to a Magistrate |
+
+### Time limits
+
+| Section | Summary to check |
+|---|---|
+| Code of Criminal Procedure 61 | Twenty-four hours in police custody, not counting travel |
+| Code of Criminal Procedure 173B | Investigation: sixty working days, which a Magistrate can extend |
+
+### Questions for a lawyer
+
+1. **No draft for an accused person.** The app writes no statement for someone who is arrested or accused. This is fixed in the code, whatever the AI writes. The page tells them to speak to a lawyer first.
+2. **Drug cases.** The Narcotics Control Act is searched for the arrest topic. Its section 36 sets the punishments, and the app must not guess which one applies. Is it right to use this law here at all?
+3. **Preventive detention.** Article 33 has exceptions that the app does not explain. Should it warn about them?
+4. **Amendments.** The new wording of the 2026 amendments to the Code of Criminal Procedure (1640) and the Narcotics Control Act (1730) is on the pages of the main laws. The 2020 narcotics amendment (1355) could not be compared automatically, because it has no long quoted passage.
+5. **Penal Code.** The official page joins section 371 to a repeated heading, and writes section 171-I with a hyphen. Both are now read correctly, and section 171-I is shown as 171I.
+6. **Constitution.** Only the Bangla text (957) is loaded. The English page (367) is a translation.
+
+### Sample cases
+
+Two made-up cases were added (a brother arrested, and a theft that the police did not record).

@@ -1,0 +1,52 @@
+{
+  "to_bangla": {
+    "arrest": ["গ্রেপ্তার","গ্রেফতার"],
+    "greptar": ["গ্রেপ্তার","গ্রেফতার"],
+    "lawyer": ["আইনজীবী"],
+    "ukil": ["আইনজীবী"],
+    "torture": ["যন্ত্রণা"],
+    "drug": ["মাদকদ্রব্য"],
+    "yaba": ["মাদকদ্রব্য"],
+    "ganja": ["মাদকদ্রব্য"],
+    "madok": ["মাদকদ্রব্য"]
+  },
+  "everyday_bangla": {
+    "গ্রেফতার": ["গ্রেপ্তার"],
+    "উকিল": ["আইনজীবী"],
+    "ইয়াবা": ["মাদকদ্রব্য"],
+    "গাঁজা": ["মাদকদ্রব্য"],
+    "মাদক": ["মাদকদ্রব্য"]
+  },
+  "to_english": {
+    "arrest": ["arrested"],
+    "greptar": ["arrested","arrest"],
+    "dhore": ["arrested","arrest"],
+    "গ্রেপ্তার": ["arrested","arrest"],
+    "গ্রেফতার": ["arrested","arrest"],
+    "ধরে": ["arrested","arrest"],
+    "bail": ["bail"],
+    "jamin": ["bail"],
+    "জামিন": ["bail"],
+    "remand": ["detention","custody","investigation"],
+    "রিমান্ড": ["detention","custody","investigation"],
+    "warrant": ["warrant"],
+    "পরোয়ানা": ["warrant"],
+    "ওয়ারেন্ট": ["warrant"],
+    "search": ["search","witnesses"],
+    "tollashi": ["search","witnesses"],
+    "তল্লাশি": ["search","witnesses"],
+    "lawyer": ["pleader","defended"],
+    "ukil": ["pleader","defended"],
+    "উকিল": ["pleader","defended"],
+    "আইনজীবী": ["pleader","defended"],
+    "অসুস্থ": ["sick","medical"],
+    "sick": ["medical"],
+    "oshustho": ["sick","medical"],
+    "hours": ["twenty-four"],
+    "ghonta": ["twenty-four","hours"],
+    "ঘণ্টা": ["twenty-four","hours"],
+    "reason": ["reasons"],
+    "karon": ["reasons"],
+    "কারণ": ["reasons"]
+  }
+}

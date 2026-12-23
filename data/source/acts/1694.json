@@ -1,0 +1,40 @@
+{
+ "id": "1694",
+ "url": "https://bdlaws.minlaw.gov.bd/act-details-1694.html",
+ "title": "Negotiable Instruments (Amendment) Act, 2026",
+ "year": 2026,
+ "status": "in_force",
+ "amends_only": true,
+ "act_no": "( ২০২৬ সনের ৬৫ নং আইন )",
+ "published": "[ ১০ এপ্রিল, ২০২৬ ]",
+ "lang": "en",
+ "extracted_at": "2026-12-23T13:21:56.374Z",
+ "encoding": "utf-16be",
+ "sha256": "aebfd8778ab163e1f00a4e4aa04cd98f937ba46dd0139a641d6a9da45cbc1dc3",
+ "preamble": "Negotiable Instruments Act, 1881 এর অধিকতর সংশোধনকল্পে প্রণীত আইন\nযেহেতু নিম্নবর্ণিত উদ্দেশ্য পূরণকল্পে, Negotiable Instruments Act, 1881 (Act No. XXVI of 1881) এর অধিকতর সংশোধন করা সমীচীন ও প্রয়োজনীয়;\nসেহেতু এতদ্দ্বারা নিম্নরূপ আইন করা হইল:—",
+ "checks": {
+  "numbered": 3,
+  "gaps": [],
+  "repeated": [],
+  "unnumbered": 0,
+  "empty": 0,
+  "markup_left": 0
+ },
+ "sections": [
+  {
+   "head": "সংক্ষিপ্ত শিরোনাম ও প্রবর্তন",
+   "chapter": "",
+   "body": "১। (১) এই আইন Negotiable Instruments (Amendment) Act, 2026 নামে অভিহিত হইবে।\n(২) ইহা অবিলম্বে কার্যকর হইবে।"
+  },
+  {
+   "head": "Act No. XXVI of 1881 এর section 141 এর সংশোধন",
+   "chapter": "",
+   "body": "২। Negotiable Instruments Act, 1881 (Act No. XXVI of 1881) এর section 141 এর clause (c) এর পরিবর্তে নিম্নরূপ clause (c) প্রতিস্থাপিত হইবে, যথা:-\n“(c) no court inferior to that of a court of Metropoliton Joint Sessions Judge or of a court of Joint Sessions Judge, as the case may be, shall try any offence punishable under section 138 where the face value of the cheque exceeds Tk. 5 (five) lac; and every other offence punishable under section 138 shall be triable by a court of Metropolitan Magistrate or Magistrate of the first class.”।"
+  },
+  {
+   "head": "রহিতকরণ ও হেফাজত",
+   "chapter": "",
+   "body": "৩। (১) Negotiable Instruments (Amendment) Ordinance, 2026 (২০২৬ সনের ৩৪ নং অধ্যাদেশ) এতদ্দ্বারা রহিত করা হইল।\n(২) উপ-ধারা (১) এর অধীন রহিতকরণ সত্ত্বেও, রহিত অধ্যাদেশের অধীনকৃত কোনো কার্য বা গৃহীত কোনো ব্যবস্থা এই আইনের অধীনকৃত বা গৃহীত হইয়াছে বলিয়া গণ্য হইবে।"
+  }
+ ]
+}

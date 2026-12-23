@@ -2948,5 +2948,387 @@
         }
       }
     }
+  },
+  {
+    "id": "sample-arrest",
+    "issue_type": "arrest",
+    "title_en": "Brother arrested, family told nothing",
+    "title_bn": "ভাই গ্রেপ্তার, পরিবারকে কিছু জানায়নি",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "Police took my brother from a tea stall two days ago. They did not say why. The police station tells us to come back later. We have no money for a lawyer. What are his rights?",
+    "text_bn": "দুই দিন আগে পুলিশ চায়ের দোকান থেকে আমার ভাইকে নিয়ে গেছে। কারণ বলেনি। থানা বলছে পরে আসুন। উকিলের টাকা নেই। তার কী কী অধিকার আছে?",
+    "document_name": "sample-family-note.txt",
+    "document_text": "NOTE BY THE FAMILY (SAMPLE - MADE-UP DETAILS)\nName: Mr. Sumon Example, aged 24\nTaken by police: 21 December 2026, about 9 pm, from a tea stall in Example Bazar\nPolice station: Example Thana\n22 December, 11 am: the duty officer said, \"Come back later.\" No paper was given.\n23 December, 9 am: the family has still not been told where he is or why.",
+    "demo_answers": {
+      "en": [
+        "No, nobody tells us.",
+        "He has asthma and needs his inhaler.",
+        "No."
+      ],
+      "bn": [
+        "না, কেউ বলছে না।",
+        "হাঁপানি আছে, ইনহেলার লাগে।",
+        "না।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Family note",
+          "text_excerpt": "Taken by police on 21 December 2026 at about 9 pm. No paper or reason was given to the family.",
+          "key_terms": {
+            "parties": [
+              "Sumon Example (Arrested person)",
+              "Example Thana"
+            ],
+            "amounts": [],
+            "dates": [
+              "Taken on 21 December 2026, about 9 pm"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A man was taken by police two days ago and the family has been given no reason.",
+          "questions": [
+            "Do you know if he was taken to a court?",
+            "Is he sick or hurt?",
+            "Did you get any paper or case number?"
+          ]
+        },
+        "triage": {
+          "issue_type": "arrest",
+          "urgency": "high",
+          "urgency_reason": "A person is in custody and the family does not know where he is.",
+          "unknowns": [
+            "Whether he was taken before a Magistrate",
+            "Whether there is a case, and its number"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "He may have been held too long without a court",
+              "what_it_says": "He was taken on 21 December at about 9 pm. On 23 December the family still knew nothing.",
+              "why_it_matters": "Section 61 of the Code of Criminal Procedure says police cannot hold someone arrested without a warrant for more than twenty-four hours without a Magistrate's special order. Travel time is not counted. Ask today whether he was taken to court.",
+              "citation_id": "crpc-1898-s61",
+              "quote": "exceed twenty-four hours exclusive of the time necessary for the journey",
+              "confidence": "high"
+            },
+            {
+              "title": "He may not have been told the reason or seen a lawyer",
+              "what_it_says": "The note says that no reason was given.",
+              "why_it_matters": "Article 33 of the Constitution says an arrested person must be told the reason as soon as possible and must be able to consult a lawyer of their choice.",
+              "citation_id": "const-bd-s33",
+              "quote": "মনোনীত আইনজীবীর সহিত পরামর্শের",
+              "confidence": "high"
+            },
+            {
+              "title": "The family was not told",
+              "what_it_says": "The duty officer said only \"Come back later\".",
+              "why_it_matters": "Section 46A says that when a person is arrested away from home, the police must tell a relative or friend the time, the place of arrest and the place of custody within twenty-four hours. It also requires a written memorandum of arrest.",
+              "citation_id": "crpc-1898-s46A",
+              "quote": "not later than twenty four hours from the time of such arrest",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "Mr. Sumon Example, aged 24, was taken by police on 21 December 2026 at about 9 pm. The family has not been told the reason or where he is.",
+          "facts": [
+            "He was taken from a tea stall in Example Bazar on 21 December 2026.",
+            "The family asked at Example Thana on 22 December 2026.",
+            "No paper or case number was given.",
+            "He has asthma and needs his inhaler.",
+            "The family cannot pay for a lawyer."
+          ],
+          "next_steps": [
+            "Call the legal aid helpline today and ask for a lawyer.",
+            "Ask the police station for the case number, the memorandum of arrest and the place where he is held.",
+            "Ask at the Magistrate's court whether he has been brought there.",
+            "Tell the police and the lawyer in writing about his asthma.",
+            "He should speak to a lawyer before making or signing any statement."
+          ],
+          "draft_complaint": ""
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "পরিবারের নোট",
+          "text_excerpt": "২১ ডিসেম্বর ২০২৬ রাত ৯টার দিকে পুলিশ নিয়ে যায়। পরিবারকে কোনো কাগজ বা কারণ দেওয়া হয়নি।",
+          "key_terms": {
+            "parties": [
+              "সুমন উদাহরণ (গ্রেপ্তার ব্যক্তি)",
+              "উদাহরণ থানা"
+            ],
+            "amounts": [],
+            "dates": [
+              "২১ ডিসেম্বর ২০২৬, রাত প্রায় ৯টা"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "দুই দিন আগে পুলিশ একজনকে নিয়ে গেছে, পরিবারকে কারণ জানানো হয়নি।",
+          "questions": [
+            "তাঁকে আদালতে নেওয়া হয়েছে কি না জানেন?",
+            "তিনি কি অসুস্থ বা আহত?",
+            "কোনো কাগজ বা মামলা নম্বর পেয়েছেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "arrest",
+          "urgency": "high",
+          "urgency_reason": "একজন মানুষ আটক এবং পরিবার জানে না তিনি কোথায়।",
+          "unknowns": [
+            "ম্যাজিস্ট্রেটের সামনে নেওয়া হয়েছে কি না",
+            "মামলা আছে কি না, থাকলে নম্বর"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "আদালতে না নিয়ে বেশি সময় আটক রাখা হয়ে থাকতে পারে",
+              "what_it_says": "২১ ডিসেম্বর রাত ৯টার দিকে নেওয়া হয়। ২৩ ডিসেম্বরেও পরিবার কিছু জানে না।",
+              "why_it_matters": "ফৌজদারি কার্যবিধির ধারা ৬১ অনুযায়ী পরোয়ানা ছাড়া গ্রেপ্তার করা ব্যক্তিকে ম্যাজিস্ট্রেটের বিশেষ আদেশ ছাড়া চব্বিশ ঘণ্টার বেশি আটক রাখা যায় না। পথের সময় এর বাইরে। তাঁকে আদালতে নেওয়া হয়েছে কি না আজই জিজ্ঞেস করুন।",
+              "citation_id": "crpc-1898-s61",
+              "quote": "exceed twenty-four hours exclusive of the time necessary for the journey",
+              "confidence": "high"
+            },
+            {
+              "title": "কারণ জানানো বা আইনজীবীর সাথে কথা বলা হয়তো হয়নি",
+              "what_it_says": "নোটে লেখা, কোনো কারণ জানানো হয়নি।",
+              "why_it_matters": "সংবিধানের অনুচ্ছেদ ৩৩ অনুযায়ী গ্রেপ্তার করা ব্যক্তিকে যত দ্রুত সম্ভব কারণ জানাতে হবে এবং পছন্দের আইনজীবীর সাথে পরামর্শের সুযোগ দিতে হবে।",
+              "citation_id": "const-bd-s33",
+              "quote": "মনোনীত আইনজীবীর সহিত পরামর্শের",
+              "confidence": "high"
+            },
+            {
+              "title": "পরিবারকে জানানো হয়নি",
+              "what_it_says": "ডিউটি অফিসার শুধু বলেছেন \"পরে আসুন\"।",
+              "why_it_matters": "ধারা ৪৬ক অনুযায়ী বাসার বাইরে থেকে গ্রেপ্তার করলে চব্বিশ ঘণ্টার মধ্যে আত্মীয় বা বন্ধুকে গ্রেপ্তারের সময়, স্থান ও কোথায় রাখা হয়েছে তা জানাতে হবে। গ্রেপ্তারের একটি লিখিত স্মারকও লাগবে।",
+              "citation_id": "crpc-1898-s46A",
+              "quote": "not later than twenty four hours from the time of such arrest",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "সুমন উদাহরণ, বয়স ২৪, ২১ ডিসেম্বর ২০২৬ রাত ৯টার দিকে পুলিশ নিয়ে গেছে। কারণ বা অবস্থান পরিবারকে জানানো হয়নি।",
+          "facts": [
+            "২১ ডিসেম্বর ২০২৬ উদাহরণ বাজারের চায়ের দোকান থেকে নেওয়া হয়।",
+            "২২ ডিসেম্বর ২০২৬ পরিবার উদাহরণ থানায় খোঁজ নেয়।",
+            "কোনো কাগজ বা মামলা নম্বর দেওয়া হয়নি।",
+            "তাঁর হাঁপানি আছে, ইনহেলার লাগে।",
+            "পরিবার আইনজীবীর খরচ দিতে পারছে না।"
+          ],
+          "next_steps": [
+            "আজই আইনি সহায়তা হেল্পলাইনে ফোন করে আইনজীবী চান।",
+            "থানায় মামলা নম্বর, গ্রেপ্তারের স্মারক ও কোথায় রাখা হয়েছে জানতে চান।",
+            "ম্যাজিস্ট্রেট আদালতে খোঁজ নিন তাঁকে আনা হয়েছে কি না।",
+            "হাঁপানির কথা পুলিশ ও আইনজীবীকে লিখিতভাবে জানান।",
+            "কোনো জবানবন্দি দেওয়া বা সই করার আগে তাঁর আইনজীবীর সাথে কথা বলা উচিত।"
+          ],
+          "draft_complaint": ""
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-crime-report",
+    "issue_type": "crime_report",
+    "title_en": "Police will not take a theft case",
+    "title_bn": "থানা চুরির মামলা নিচ্ছে না",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "Six phones were stolen from my shop at night. I have CCTV. The police station told me to write a GD and said there will be no case. What can I do?",
+    "text_bn": "রাতে আমার দোকান থেকে ছয়টি ফোন চুরি হয়েছে। সিসিটিভি আছে। থানা বলছে জিডি করুন, মামলা হবে না। আমি কী করতে পারি?",
+    "document_name": "sample-shop-list.txt",
+    "document_text": "LIST OF STOLEN GOODS (SAMPLE - MADE-UP DETAILS)\nShop: Example Telecom, Mymensingh\nNight of 18 December 2026\n6 mobile phones, total BDT 90,000\nCCTV: one person breaking the lock at 2:40 am\n19 December: went to Example Thana. The officer said, \"Write a GD, no case.\" No copy was given.",
+    "demo_answers": {
+      "en": [
+        "No, I only told them.",
+        "Yes, on the purchase receipts.",
+        "Yes, on a pen drive."
+      ],
+      "bn": [
+        "না, শুধু মুখে বলেছি।",
+        "হ্যাঁ, কেনার রসিদে আছে।",
+        "হ্যাঁ, পেনড্রাইভে।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "List of stolen goods",
+          "text_excerpt": "Six phones worth BDT 90,000 stolen on the night of 18 December 2026. CCTV shows one person.",
+          "key_terms": {
+            "parties": [
+              "Example Telecom (Shop)",
+              "Example Thana"
+            ],
+            "amounts": [
+              "BDT 90,000"
+            ],
+            "dates": [
+              "Night of 18 December 2026",
+              "19 December 2026 at the police station"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A shop owner reported a theft and the police did not record a case.",
+          "questions": [
+            "Did you give a written complaint?",
+            "Do you have the IMEI numbers of the phones?",
+            "Is the CCTV recording saved?"
+          ]
+        },
+        "triage": {
+          "issue_type": "crime_report",
+          "urgency": "medium",
+          "urgency_reason": "Evidence can be lost and the phones can be sold.",
+          "unknowns": [
+            "The name of the officer",
+            "Whether a GD was entered"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "Your complaint was not recorded as a case",
+              "what_it_says": "The officer said \"Write a GD, no case\".",
+              "why_it_matters": "Section 154 of the Code of Criminal Procedure says information about a cognizable offence must be written down at the police station, read over to you and signed by you.",
+              "citation_id": "crpc-1898-s154",
+              "quote": "shall be reduced to writing by him or under his direction",
+              "confidence": "high"
+            },
+            {
+              "title": "What happened may be theft",
+              "what_it_says": "Six phones were taken at night. The CCTV shows someone breaking the lock.",
+              "why_it_matters": "Section 378 of the Penal Code says that taking someone's movable property dishonestly and without consent is theft. The police or the court decide which offence fits, because breaking in can be a separate offence.",
+              "citation_id": "pc-1860-s378",
+              "quote": "moves that property in order to such taking, is said to commit theft",
+              "confidence": "high"
+            },
+            {
+              "title": "You can also go to a Magistrate",
+              "what_it_says": "The police have not started a case.",
+              "why_it_matters": "Section 190 lets a Magistrate act on a complaint about an offence. This is another way if the police station still does not record your case.",
+              "citation_id": "crpc-1898-s190",
+              "quote": "upon receiving a complaint of facts which constitute such offence",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "Six phones worth BDT 90,000 were stolen from a shop on the night of 18 December 2026. The police station did not record a case.",
+          "facts": [
+            "The theft was on the night of 18 December 2026.",
+            "Six phones worth BDT 90,000 are missing.",
+            "The CCTV recording is saved.",
+            "The IMEI numbers are on the receipts.",
+            "The complaint on 19 December 2026 was only spoken."
+          ],
+          "next_steps": [
+            "Give the police station a written complaint and keep a copy marked as received.",
+            "Attach the IMEI numbers and a copy of the CCTV recording.",
+            "Write down the date, the time and the officer's name.",
+            "If it is still not recorded, ask a lawyer or legal aid provider about a complaint to the Magistrate."
+          ],
+          "draft_complaint": "To the Officer-in-Charge,\nExample Thana\n\nSubject: Theft from my shop\n\nOn the night of 18 December 2026, six mobile phones worth BDT 90,000 were stolen from my shop, Example Telecom. The CCTV shows one person breaking the lock at 2:40 am.\n\nPlease record this complaint, start a case and give me a copy with its number. The list of phones, the IMEI numbers and the CCTV recording are attached.\n\n[Name]\n[Phone number]\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "চুরি যাওয়া জিনিসের তালিকা",
+          "text_excerpt": "১৮ ডিসেম্বর ২০২৬ রাতে ৯০,০০০ টাকার ছয়টি ফোন চুরি। সিসিটিভিতে একজন।",
+          "key_terms": {
+            "parties": [
+              "উদাহরণ টেলিকম (দোকান)",
+              "উদাহরণ থানা"
+            ],
+            "amounts": [
+              "৯০,০০০ টাকা"
+            ],
+            "dates": [
+              "১৮ ডিসেম্বর ২০২৬ রাত",
+              "১৯ ডিসেম্বর ২০২৬ থানায়"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "দোকানদার চুরির কথা জানিয়েছেন, পুলিশ মামলা নেয়নি।",
+          "questions": [
+            "লিখিত অভিযোগ দিয়েছেন?",
+            "ফোনগুলোর আইএমইআই নম্বর আছে?",
+            "সিসিটিভির রেকর্ড রাখা আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "crime_report",
+          "urgency": "medium",
+          "urgency_reason": "প্রমাণ হারাতে পারে এবং ফোন বিক্রি হয়ে যেতে পারে।",
+          "unknowns": [
+            "কর্মকর্তার নাম",
+            "জিডি হয়েছে কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "আপনার অভিযোগ মামলা হিসেবে নেওয়া হয়নি",
+              "what_it_says": "কর্মকর্তা বলেছেন \"জিডি করুন, মামলা হবে না\"।",
+              "why_it_matters": "ফৌজদারি কার্যবিধির ধারা ১৫৪ অনুযায়ী আমলযোগ্য অপরাধের খবর থানায় লিখে নিতে হবে, আপনাকে পড়ে শোনাতে হবে এবং আপনার সই নিতে হবে।",
+              "citation_id": "crpc-1898-s154",
+              "quote": "shall be reduced to writing by him or under his direction",
+              "confidence": "high"
+            },
+            {
+              "title": "ঘটনাটি চুরি হতে পারে",
+              "what_it_says": "রাতে ছয়টি ফোন নেওয়া হয়। সিসিটিভিতে একজনকে তালা ভাঙতে দেখা যায়।",
+              "why_it_matters": "দণ্ডবিধির ধারা ৩৭৮ অনুযায়ী অসৎ উদ্দেশ্যে সম্মতি ছাড়া কারও অস্থাবর সম্পত্তি নেওয়া চুরি। কোন অপরাধ হয়েছে তা পুলিশ বা আদালত ঠিক করবে, কারণ তালা ভেঙে ঢোকা আলাদা অপরাধ হতে পারে।",
+              "citation_id": "pc-1860-s378",
+              "quote": "moves that property in order to such taking, is said to commit theft",
+              "confidence": "high"
+            },
+            {
+              "title": "ম্যাজিস্ট্রেটের কাছেও যাওয়া যায়",
+              "what_it_says": "পুলিশ মামলা শুরু করেনি।",
+              "why_it_matters": "ধারা ১৯০ অনুযায়ী অপরাধের নালিশ পেয়ে ম্যাজিস্ট্রেট ব্যবস্থা নিতে পারেন। থানা মামলা না নিলে এটি আরেকটি পথ।",
+              "citation_id": "crpc-1898-s190",
+              "quote": "upon receiving a complaint of facts which constitute such offence",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "১৮ ডিসেম্বর ২০২৬ রাতে দোকান থেকে ৯০,০০০ টাকার ছয়টি ফোন চুরি হয়। থানা মামলা নেয়নি।",
+          "facts": [
+            "চুরি হয় ১৮ ডিসেম্বর ২০২৬ রাতে।",
+            "৯০,০০০ টাকার ছয়টি ফোন নেই।",
+            "সিসিটিভির রেকর্ড রাখা আছে।",
+            "রসিদে আইএমইআই নম্বর আছে।",
+            "১৯ ডিসেম্বর ২০২৬ শুধু মুখে অভিযোগ করা হয়।"
+          ],
+          "next_steps": [
+            "থানায় লিখিত অভিযোগ দিন এবং গ্রহণের সিলসহ কপি রাখুন।",
+            "আইএমইআই নম্বর ও সিসিটিভির কপি সংযুক্ত করুন।",
+            "তারিখ, সময় ও কর্মকর্তার নাম লিখে রাখুন।",
+            "তবুও না নিলে ম্যাজিস্ট্রেটের কাছে নালিশ নিয়ে আইনজীবী বা আইনি সহায়তা প্রদানকারীর সাথে কথা বলুন।"
+          ],
+          "draft_complaint": "বরাবর ভারপ্রাপ্ত কর্মকর্তা,\nউদাহরণ থানা\n\nবিষয়: আমার দোকানে চুরি\n\n১৮ ডিসেম্বর ২০২৬ রাতে আমার দোকান উদাহরণ টেলিকম থেকে ৯০,০০০ টাকার ছয়টি মোবাইল ফোন চুরি হয়েছে। সিসিটিভিতে রাত ২টা ৪০ মিনিটে একজনকে তালা ভাঙতে দেখা যায়।\n\nঅনুগ্রহ করে অভিযোগটি নিন, মামলা করুন এবং নম্বরসহ কপি দিন। ফোনের তালিকা, আইএমইআই নম্বর ও সিসিটিভির রেকর্ড সংযুক্ত।\n\n[নাম]\n[ফোন নম্বর]\n[তারিখ]"
+        }
+      }
+    }
   }
 ]

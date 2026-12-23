@@ -225,5 +225,37 @@
     "draft_type": "letter",
     "evidence_en": ["Death certificate", "Warish certificate or list of heirs", "Birth certificates and national IDs of the heirs", "Deeds and khatian of the property", "Any will, gift deed or partition deed", "Bank and savings papers"],
     "evidence_bn": ["মৃত্যু সনদ", "ওয়ারিশ সনদ বা ওয়ারিশদের তালিকা", "ওয়ারিশদের জন্ম সনদ ও জাতীয় পরিচয়পত্র", "সম্পত্তির দলিল ও খতিয়ান", "উইল, হেবা বা বণ্টননামা থাকলে", "ব্যাংক ও সঞ্চয়ের কাগজ"]
+  },
+  {
+    "helplines": ["legal_aid"],
+    "safety": "standard",
+    "id": "arrest",
+    "group": "police",
+    "label_en": "Arrest and rights of the accused",
+    "label_bn": "গ্রেপ্তার ও অভিযুক্তের অধিকার",
+    "scope_en": "arrest and the rights of an accused person",
+    "scope_bn": "গ্রেপ্তার ও অভিযুক্ত ব্যক্তির অধিকার",
+    "triage_hint": "someone is arrested, held by police, wanted, searched, or accused in a criminal case, and questions about bail, remand, or a false case against the user",
+    "laws": ["957", "75", "1276"],
+    "core_sections": ["const-bd-s33", "crpc-1898-s46A", "crpc-1898-s61"],
+    "draft_type": "none",
+    "evidence_en": ["Date, time and place of the arrest", "Name of the police station and the officer", "Memorandum of arrest or any other paper", "Case or GD number", "Medical papers, if the person is sick or hurt", "National ID and any proof of age"],
+    "evidence_bn": ["গ্রেপ্তারের তারিখ, সময় ও স্থান", "থানা ও কর্মকর্তার নাম", "গ্রেপ্তারের স্মারক বা অন্য কাগজ", "মামলা বা জিডি নম্বর", "অসুস্থ বা আহত হলে চিকিৎসার কাগজ", "জাতীয় পরিচয়পত্র ও বয়সের প্রমাণ"]
+  },
+  {
+    "helplines": ["legal_aid"],
+    "safety": "standard",
+    "id": "crime_report",
+    "group": "police",
+    "label_en": "Reporting a crime",
+    "label_bn": "অপরাধের অভিযোগ",
+    "scope_en": "reporting a crime to the police or a court",
+    "scope_bn": "থানা বা আদালতে অপরাধের অভিযোগ",
+    "triage_hint": "the user is a victim or witness of theft, robbery, cheating, assault, threats or another crime, wants to file a GD or case, or the police will not take the complaint. Not for violence at home, sexual violence or online abuse",
+    "laws": ["75", "11"],
+    "core_sections": ["crpc-1898-s154", "crpc-1898-s190", "crpc-1898-s200"],
+    "draft_type": "authority",
+    "evidence_en": ["Date, time and place of what happened", "Photos, video or CCTV", "Receipts or serial numbers of stolen things", "Medical papers, if someone was hurt", "Names and phone numbers of witnesses", "GD number and the name of the officer you spoke to"],
+    "evidence_bn": ["ঘটনার তারিখ, সময় ও স্থান", "ছবি, ভিডিও বা সিসিটিভি", "চুরি যাওয়া জিনিসের রসিদ বা সিরিয়াল নম্বর", "কেউ আহত হলে চিকিৎসার কাগজ", "সাক্ষীদের নাম ও ফোন নম্বর", "জিডি নম্বর ও যে কর্মকর্তার সাথে কথা হয়েছে তাঁর নাম"]
   }
 ]

@@ -411,7 +411,7 @@
     "year": 1908,
     "lang": "en",
     "status": "in_force",
-    "section_count": 110,
+    "section_count": 115,
     "verified_count": 0,
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-90.html",
     "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
@@ -514,6 +514,71 @@
     "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
     "topics": [
       "land_dispute"
+    ]
+  },
+  {
+    "id": "11",
+    "code": "pc-1860",
+    "act_name": "Penal Code",
+    "act_name_bn": "দণ্ডবিধি",
+    "year": 1860,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 559,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-11.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "crime_report"
+    ]
+  },
+  {
+    "id": "75",
+    "code": "crpc-1898",
+    "act_name": "Code of Criminal Procedure",
+    "act_name_bn": "ফৌজদারি কার্যবিধি",
+    "year": 1898,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 511,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-75.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "arrest",
+      "crime_report"
+    ]
+  },
+  {
+    "id": "957",
+    "code": "const-bd",
+    "act_name": "Constitution of the People's Republic of Bangladesh",
+    "act_name_bn": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান",
+    "year": 1972,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 167,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-957.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "arrest"
+    ]
+  },
+  {
+    "id": "1276",
+    "code": "nca-2018",
+    "act_name": "Narcotics Control Act",
+    "act_name_bn": "মাদকদ্রব্য নিয়ন্ত্রণ আইন",
+    "year": 2018,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 78,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1276.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "arrest"
     ]
   }
 ]

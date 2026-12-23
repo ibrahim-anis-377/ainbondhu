@@ -179,3 +179,30 @@ test('thinking level is requested, and dropped if a model rejects it', async () 
     delete process.env.GEMINI_API_KEY; delete process.env.GEMINI_MODEL; delete process.env.GEMINI_FALLBACK_MODELS;
   }
 });
+
+test('safety rules hold whatever the AI writes', async () => {
+  process.env.GEMINI_API_KEY = 'test-key';
+  const realFetch = global.fetch;
+  let draft = '', prompt = '';
+  global.fetch = async (url, opts) => {
+    prompt = JSON.parse(opts.body).contents[0].parts[0].text;
+    const memo = { summary: 's', facts: [], next_steps: [], draft_complaint: draft };
+    return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(memo) }] } }] }) };
+  };
+  try {
+    const { runAgent } = require('../lib/agents');
+    const memo = issue_type => runAgent('memo', { text: 't', triage: { issue_type }, risks: [], lang: 'en' });
+    draft = 'I was at the market and I did take the phone.';
+    const arrest = await memo('arrest');
+    assert.strictEqual(arrest.memo.draft_complaint, '', 'no statement for someone who is accused');
+    assert.match(prompt, /before making or signing any statement/);
+    for (draft of ['Dear Karim, please stop hitting me.', 'To: Karim\nStop this.', 'প্রিয় করিম, আমাকে মেরো না।', 'বরাবর করিম\nথামুন।', 'Stop this now.\n\nYours sincerely,\nRina', 'এসব বন্ধ করুন।\n\nবিনীত\nরিনা']) {
+      const out = await memo('violence');
+      assert.strictEqual(out.memo.draft_complaint, '', draft);
+      assert.strictEqual(out.removed.length, 1);
+    }
+    for (draft of ['NOTES FOR MY LAWYER\n- He hit me on Monday.\n- Today I am at my sister\'s house.', 'To keep safe: my sister\'s house.', 'নোট\n- সোমবার মেরেছে।']) assert.strictEqual((await memo('violence')).memo.draft_complaint, draft);
+    draft = 'Dear seller, please refund.';
+    assert.strictEqual((await memo('consumer')).memo.draft_complaint, draft, 'letters stay for ordinary topics');
+  } finally { global.fetch = realFetch; delete process.env.GEMINI_API_KEY; }
+});

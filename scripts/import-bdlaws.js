@@ -157,11 +157,27 @@ const ACTS = {
   },
   1454: {
     code: 'lcpra-2023', act_name: 'Land Crime Prevention and Remedy Act', act_name_bn: 'ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন', year: 2023
+  },
+  11: {
+    code: 'pc-1860', act_name: 'Penal Code', act_name_bn: 'দণ্ডবিধি', year: 1860
+  },
+  75: {
+    code: 'crpc-1898', act_name: 'Code of Criminal Procedure', act_name_bn: 'ফৌজদারি কার্যবিধি', year: 1898,
+    time_limits: {
+      '61': { en: "Police cannot hold a person arrested without a warrant for more than twenty-four hours without a Magistrate's order. Travel time to the court is not counted (section 61).", bn: "পরোয়ানা ছাড়া গ্রেপ্তার করা ব্যক্তিকে ম্যাজিস্ট্রেটের আদেশ ছাড়া পুলিশ চব্বিশ ঘণ্টার বেশি আটক রাখতে পারে না। আদালতে নেওয়ার সময় এর বাইরে (ধারা ৬১)।" },
+      '173B': { en: "An investigation must be completed within sixty working days of the information about the offence. A Magistrate can extend this (section 173B).", bn: "অপরাধের খবর পাওয়ার ষাট কর্মদিবসের মধ্যে তদন্ত শেষ করতে হবে। ম্যাজিস্ট্রেট সময় বাড়াতে পারেন (ধারা ১৭৩খ)।" }
+    }
+  },
+  957: {
+    code: 'const-bd', act_name: 'Constitution of the People\'s Republic of Bangladesh', act_name_bn: 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান', year: 1972, unit: 'article'
+  },
+  1276: {
+    code: 'nca-2018', act_name: 'Narcotics Control Act', act_name_bn: 'মাদকদ্রব্য নিয়ন্ত্রণ আইন', year: 2018
   }
 };
 
 // Object keys that are numbers are always sorted, so the order is given here.
-const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674', '20', '25', '27', '64', '180', '305', '476', '835', '883', '1063', '1105', '1119', '1132', '1207', '1256', '1444', '36', '48', '90', '138', '232', '241', '1055', '1220', '1454'];
+const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674', '20', '25', '27', '64', '180', '305', '476', '835', '883', '1063', '1105', '1119', '1132', '1207', '1256', '1444', '36', '48', '90', '138', '232', '241', '1055', '1220', '1454', '11', '75', '957', '1276'];
 
 /* Known conversion errors in the source site's Bangla text (old font conversion).
    Only unambiguous ones are fixed; every fix is counted per section. */
@@ -190,8 +206,8 @@ const ascii = s => s.replace(/[০-৯]/g, d => String(BN.indexOf(d)));
 
 /* The number at the start of a section: 10, 10ক, 21খ, 10A, 120B. Footnote marks such as "3[" or "72[73[" may come first, or a stray full stop. */
 function sectionNumber(body) {
-  const m = ascii(String(body || '').slice(0, 60)).match(/^[\s.]*(?:\d+\s*\[\s*)*(\d+(?:[ক-হ]{1,2}|[A-Z]{1,2})?)\s*[।.৷]/);
-  return m ? m[1] : null;
+  const m = ascii(String(body || '').slice(0, 60)).match(/^[\s.]*(?:\d+\s*\[\s*)*(\d+(?:[ক-হ]{1,2}|-?[A-Z]{1,2})?)\s*[।.৷]/);
+  return m ? m[1].replace('-', '') : null; // "171-I" is section 171I
 }
 
 /* Rows without a number: the preamble and schedules, recognised by their heading. */
@@ -226,8 +242,14 @@ function clean(text, lang) {
    (for example section 115 of the Penal Code). Join them to their section, so no law text is lost. */
 function joinRows(rows) {
   const out = [], unread = [];
-  for (const row of rows) {
-    if (removed(row)) continue;
+  let before = '';
+  for (const source of rows) {
+    if (removed(source)) continue;
+    let row = source;
+    // A row may repeat the margin note of the row before it above its own number (section 371 of the Penal Code).
+    const lines = String(row.body || '').split('\n');
+    if (!sectionNumber(row.body) && before && lines.length > 1 && lines[0].trim() === before && sectionNumber(lines[1])) row = { ...row, body: lines.slice(1).join('\n') };
+    before = String(row.head || '').trim();
     if (sectionNumber(row.body) || unnumbered(row.head)) out.push({ ...row });
     else if (out.length) out[out.length - 1].body += '\n' + [row.head, row.body].map(x => String(x || '').trim()).filter(Boolean).join('\n');
     else unread.push(row);
