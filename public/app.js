@@ -1,4 +1,4 @@
-/* AinBondhu front end. No framework: a small hash router and render functions.
+/* AinBondhu front end. No framework: a small router with clean URLs (/case, /library) and render functions.
    All text from the AI model or the user is escaped before it is shown. */
 (function () {
   'use strict';
@@ -75,8 +75,8 @@
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
   function L(obj, base) { return obj[base + '_' + state.lang] || obj[base + '_en'] || ''; }
   function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
-  function route() { var r = location.hash.replace(/^#\/?/, '').split('?')[0]; if (r === 'home') r = ''; return ROUTES.indexOf(r) === -1 ? '' : r; }
-  function go(r) { if (route() === r) render(); else location.hash = '#' + (r || 'home'); }
+  function route() { var r = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0]; if (r === 'home' || r === 'index.html') r = ''; return ROUTES.indexOf(r) === -1 ? '' : r; }
+  function go(r) { if (route() === r) render(); else { history.pushState(null, '', '/' + (r || '')); onNavigate(); } }
   function issueLabel(id) { var it = (state.lib.issue_types || []).filter(function (x) { return x.id === id; })[0]; return it ? L(it, 'label') : id; }
   function entryById(id) { return state.sections[id]; }
   function topicById(id) { return (state.lib.issue_types || []).filter(function (x) { return x.id === id; })[0] || {}; }
@@ -267,11 +267,11 @@
     var links = [['', 'nav_home'], state.user ? ['cases', 'nav_cases'] : ['login', 'nav_login'], ['samples', 'nav_samples'], ['how', 'nav_arch'], ['library', 'nav_library'], ['help', 'nav_help'], ['impact', 'nav_impact'], ['partners', 'nav_partners'], ['about', 'nav_about']];
     return '<div class="notice" role="note">' + esc(t('disclaimer')) + '</div>' +
       '<header class="top"><div class="wrap wide"><div class="bar">' +
-      '<a class="brand" href="#home">' + LOGO + '<span>' + esc(t('brand')) + '<small>' + esc(t('tagline')) + '</small></span></a>' +
+      '<a class="brand" href="/">' + LOGO + '<span>' + esc(t('brand')) + '<small>' + esc(t('tagline')) + '</small></span></a>' +
       '<button class="btn ghost small" data-act="lang" lang="' + (state.lang === 'bn' ? 'en' : 'bn') + '">' + esc(t('lang_switch')) + '</button>' +
       '<button class="btn ghost small menu-btn" data-act="menu" aria-expanded="' + state.menuOpen + '" aria-controls="menu">' + esc(t('menu')) + '</button></div>' +
       '<nav id="menu" class="menu' + (state.menuOpen ? ' open' : '') + '" aria-label="' + esc(t('menu')) + '">' +
-      links.map(function (l) { return '<a href="#' + (l[0] || 'home') + '"' + (r === l[0] ? ' aria-current="page"' : '') + '>' + esc(t(l[1])) + '</a>'; }).join('') +
+      links.map(function (l) { return '<a href="/' + (l[0] || '') + '"' + (r === l[0] ? ' aria-current="page"' : '') + '>' + esc(t(l[1])) + '</a>'; }).join('') +
       '</nav></div></header>' +
       '<main id="main" tabindex="-1"><div class="wrap">' + content + '</div></main>' +
       '<footer><div class="wrap"><p>' + esc(t('footer')) + '</p><p>' + esc(t('disclaimer')) + '</p></div></footer>';
@@ -366,10 +366,10 @@
   /* ---------- pages ---------- */
   function pageHome() {
     return '<section class="hero"><h1>' + esc(t('hero_title')) + '</h1><p>' + esc(t('hero_text')) + '</p></section>' + modeBanner() +
-      '<div class="grid two"><a class="choice" href="#case" data-act="new" data-focus="text"><strong>' + esc(t('cta_describe')) + '</strong><span class="muted">' + esc(t('cta_describe_sub')) + '</span></a>' +
-      '<a class="choice" href="#case" data-act="new" data-focus="file"><strong>' + esc(t('cta_upload')) + '</strong><span class="muted">' + esc(t('cta_upload_sub')) + '</span></a></div>' +
+      '<div class="grid two"><a class="choice" href="/case" data-act="new" data-focus="text"><strong>' + esc(t('cta_describe')) + '</strong><span class="muted">' + esc(t('cta_describe_sub')) + '</span></a>' +
+      '<a class="choice" href="/case" data-act="new" data-focus="file"><strong>' + esc(t('cta_upload')) + '</strong><span class="muted">' + esc(t('cta_upload_sub')) + '</span></a></div>' +
       '<section style="margin-top:22px"><h2>' + esc(t('scope_title')) + '</h2><ul class="chips">' + state.lib.issue_types.map(function (it) { return '<li class="chip">' + esc(L(it, 'label')) + '</li>'; }).join('') + '</ul><p class="small muted">' + esc(t('scope_more')) + '</p></section>' +
-      '<section><h2>' + esc(t('try_samples')) + '</h2><p class="muted">' + esc(t('try_samples_sub')) + '</p>' + sampleCards() + '<p style="margin-top:12px"><a class="btn ghost" href="#samples">' + esc(t('all_samples')) + ' (' + state.lib.samples.length + ')</a></p></section>' +
+      '<section><h2>' + esc(t('try_samples')) + '</h2><p class="muted">' + esc(t('try_samples_sub')) + '</p>' + sampleCards() + '<p style="margin-top:12px"><a class="btn ghost" href="/samples">' + esc(t('all_samples')) + ' (' + state.lib.samples.length + ')</a></p></section>' +
       '<section class="grid three" style="margin-top:8px">' + [1, 2, 3].map(function (n) { return '<div class="card flat"><h3>' + esc(t('trust_' + n + '_t')) + '</h3><p class="small" style="margin:0">' + esc(t('trust_' + n + '_d')) + '</p></div>'; }).join('') + '</section>';
   }
 
@@ -413,7 +413,7 @@
         '<div class="card"><h2>' + esc(t('oos_' + topic + '_title')) + '</h2><p>' + esc(fill(t('oos_' + topic + '_text'))) + '</p>' +
         '<h3>' + esc(t('oos_steps')) + '</h3>' + list(t('oos_' + topic + '_steps').split('|')) +
         '<h3>' + esc(t('hl_title')) + '</h3>' + helplineList(TOPIC_LINES[topic] || TOPIC_LINES.other) +
-        '<p class="small muted">' + esc(t('hl_note')) + '</p><a class="btn" href="#help">' + esc(t('go_help')) + '</a></div>' + restart;
+        '<p class="small muted">' + esc(t('hl_note')) + '</p><a class="btn" href="/help">' + esc(t('go_help')) + '</a></div>' + restart;
     }
     if (c.stage === 'error') return head + '<div class="banner err" role="alert"><strong>' + esc(t('error_title')) + '</strong><br>' + esc(c.error) + '</div>' + trailCard() + '<p><button class="btn" data-act="analyse">' + esc(t('retry')) + '</button></p>' + restart;
     return pageResult(c) + restart;
@@ -459,7 +459,7 @@
       '<p style="margin-top:.8em">' + esc(tr.urgency_reason) + '</p>' + (tr.unknowns.length ? '<h3>' + esc(t('unknowns')) + '</h3>' + list(tr.unknowns) : '') + '</section>' +
       '<section class="card no-print"><h2>' + esc(t('deadline_title')) + '</h2>' + deadline + '</section>' + mediationCard(tr) +
       '<h2 class="no-print">' + esc(t('risks_title')) + '</h2><div class="no-print">' + risks + '</div>' + memo + saveCard(c) + how + fb +
-      '<p class="no-print"><a class="btn" href="#help">' + esc(t('go_help')) + '</a></p>';
+      '<p class="no-print"><a class="btn" href="/help">' + esc(t('go_help')) + '</a></p>';
   }
 
   function pageSamples() {
@@ -554,7 +554,7 @@
     return demo + err + body;
   }
   function pageLogin() {
-    if (state.user) return '<h1>' + esc(t('login_title')) + '</h1><div class="card"><p>' + esc(t('login_signed_in')) + ' <strong>' + esc(maskPhone(state.user.phone)) + '</strong></p><div class="row"><a class="btn" href="#cases">' + esc(t('nav_cases')) + '</a><button class="btn ghost" data-act="signout">' + esc(t('signout')) + '</button></div></div>';
+    if (state.user) return '<h1>' + esc(t('login_title')) + '</h1><div class="card"><p>' + esc(t('login_signed_in')) + ' <strong>' + esc(maskPhone(state.user.phone)) + '</strong></p><div class="row"><a class="btn" href="/cases">' + esc(t('nav_cases')) + '</a><button class="btn ghost" data-act="signout">' + esc(t('signout')) + '</button></div></div>';
     return '<h1>' + esc(t('login_title')) + '</h1><p>' + esc(t('login_intro')) + '</p><div class="card">' + loginForm() + '</div>' +
       '<div class="card flat"><h2>' + esc(t('login_privacy_t')) + '</h2><p class="small" style="margin:0">' + esc(t('login_privacy')) + '</p></div>';
   }
@@ -575,7 +575,7 @@
       '</section></div>';
   }
   function pageCases() {
-    if (!state.user) return '<h1>' + esc(t('nav_cases')) + '</h1><div class="card"><p>' + esc(t('cases_need_login')) + '</p><a class="btn" href="#login">' + esc(t('nav_login')) + '</a></div>';
+    if (!state.user) return '<h1>' + esc(t('nav_cases')) + '</h1><div class="card"><p>' + esc(t('cases_need_login')) + '</p><a class="btn" href="/login">' + esc(t('nav_login')) + '</a></div>';
     var list = savedCases();
     var fmt = function (iso) { try { return new Date(iso).toLocaleString(state.lang === 'bn' ? 'bn-BD' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } };
     return '<h1>' + esc(t('nav_cases')) + '</h1><p class="muted">' + esc(t('cases_intro')) + ' <strong>' + esc(maskPhone(state.user.phone)) + '</strong></p>' + (state.casesError ? '<div class="banner err" role="alert">' + esc(state.casesError) + '</div>' : '') +
@@ -585,13 +585,13 @@
           '<p style="margin-bottom:.4em">' + esc(x.memo ? x.memo.summary : '') + '</p><p class="small muted">' + esc(fmt(x.saved_at)) + ' · ' + (x.risks || []).length + ' ' + esc(t('cases_risks')) + '</p>' +
           '<div class="row"><button class="btn small" data-act="open-case" data-id="' + esc(x.id) + '">' + esc(t('cases_open')) + '</button><button class="btn ghost small" data-act="del-case" data-id="' + esc(x.id) + '">' + esc(t('cases_delete')) + '</button></div></div>';
       }).join('') : '<div class="card flat"><p style="margin:0">' + esc(t('cases_empty')) + '</p></div>') +
-      '<div class="row" style="margin-top:8px"><a class="btn" href="#case" data-act="new">' + esc(t('start_over')) + '</a>' + (list.length ? '<button class="btn ghost" data-act="del-all">' + esc(t('cases_delete_all')) + '</button>' : '') + '<button class="btn ghost" data-act="signout">' + esc(t('signout')) + '</button></div>';
+      '<div class="row" style="margin-top:8px"><a class="btn" href="/case" data-act="new">' + esc(t('start_over')) + '</a>' + (list.length ? '<button class="btn ghost" data-act="del-all">' + esc(t('cases_delete_all')) + '</button>' : '') + '<button class="btn ghost" data-act="signout">' + esc(t('signout')) + '</button></div>';
   }
   function saveCard(c) {
     if (!state.user) return '<section class="card flat no-print"><p style="margin-bottom:.6em">' + esc(t('save_need_login')) + '</p><button class="btn small" data-act="login-to-save">' + esc(t('nav_login')) + '</button></section>';
     if (sensitive(c) && !c.savedId) return '<section class="card flat no-print"><p style="margin-bottom:.6em">' + esc(t('save_sensitive')) + '</p><button class="btn ghost small" data-act="save-case">' + esc(t('save_anyway')) + '</button></section>';
     var msg = c.fromSaved ? t('save_opened') : (c.autoSaved === false ? t('save_failed') : t('save_done'));
-    return '<section class="card flat no-print"><p style="margin-bottom:.6em">' + esc(msg) + '</p><div class="row"><button class="btn small" data-act="save-case">' + esc(t('save_changes')) + '</button><a class="btn ghost small" href="#cases">' + esc(t('nav_cases')) + '</a></div></section>';
+    return '<section class="card flat no-print"><p style="margin-bottom:.6em">' + esc(msg) + '</p><div class="row"><button class="btn small" data-act="save-case">' + esc(t('save_changes')) + '</button><a class="btn ghost small" href="/cases">' + esc(t('nav_cases')) + '</a></div></section>';
   }
 
   /* ---------- render and events ---------- */
@@ -662,6 +662,20 @@
     var id = ev.target.getAttribute && ev.target.getAttribute('data-law'); if (!id) return;
     if (ev.target.open) { if (!state.openActs[id]) openAct(id); } else delete state.openActs[id];
   }, true);
-  window.addEventListener('hashchange', function () { state.menuOpen = false; state.casesError = null; render(); var m = document.getElementById('main'); if (m) m.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+  function onNavigate() { state.menuOpen = false; state.casesError = null; render(); var m = document.getElementById('main'); if (m) m.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  // Links to our own pages change the address without reloading the page.
+  document.addEventListener('click', function (ev) {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var a = ev.target.closest && ev.target.closest('a[href^="/"]'); if (!a || a.target) return;
+    var path = a.getAttribute('href').replace(/^\/+|\/+$/g, '');
+    if (ROUTES.indexOf(path) === -1) return;
+    ev.preventDefault();
+    if (route() !== path) history.pushState(null, '', '/' + path);
+    onNavigate();
+  });
+  window.addEventListener('popstate', onNavigate);
+  // Old links such as /#case still work: move them to the clean address.
+  var oldHash = location.hash.replace(/^#\/?/, '').split('?')[0];
+  if (oldHash && oldHash !== 'main') { if (oldHash === 'home') oldHash = ''; if (ROUTES.indexOf(oldHash) !== -1) history.replaceState(null, '', '/' + oldHash); }
   load();
 })();

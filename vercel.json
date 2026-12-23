@@ -1,4 +1,16 @@
 {
   "outputDirectory": "public",
-  "functions": { "api/*.js": { "maxDuration": 60, "includeFiles": "data/**", "excludeFiles": "data/source/**" } }
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60,
+      "includeFiles": "data/**",
+      "excludeFiles": "data/source/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/:page(home|case|cases|samples|library|help|impact|how|about|partners|login)",
+      "destination": "/index.html"
+    }
+  ]
 }

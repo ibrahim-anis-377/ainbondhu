@@ -34,7 +34,9 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
-  let file = path.normalize(path.join(PUBLIC, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname)));
+  // Page addresses such as /case or /library are all served by index.html; the front end picks the page.
+  const PAGES = /^\/(home|case|cases|samples|library|help|impact|how|about|partners|login)\/?$/;
+  let file = path.normalize(path.join(PUBLIC, url.pathname === '/' || PAGES.test(url.pathname) ? 'index.html' : decodeURIComponent(url.pathname)));
   if (!file.startsWith(PUBLIC)) { res.statusCode = 403; return res.end('Forbidden'); }
   fs.readFile(file, (err, data) => {
     if (err) { res.statusCode = 404; return res.end('Not found'); }

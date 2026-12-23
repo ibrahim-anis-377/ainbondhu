@@ -17,17 +17,17 @@ The router reads the part of the address after `#`.
 
 | Address | Page |
 |---|---|
-| `#home` | Introduction, "Describe your problem" and "Upload a document", issue types, sample cases |
-| `#case` | The case flow (below) |
-| `#samples` | The made-up sample cases, one per topic, each with its sample document |
-| `#how` | Diagram of the seven agents and the statute library |
-| `#library` | The statute library, grouped by Act, with official text, source links and check status |
-| `#help` | Find help: legal-aid placeholders marked "verify before use", and what to bring |
-| `#impact` | Impact dashboard, labelled "Demo data" |
-| `#partners` | For legal-aid partners, with the pricing outline |
-| `#about` | Limits, privacy, responsible-AI policy, data and model sources |
-| `#login` | Sign in with a Bangladeshi mobile number (demo mode, see below) |
-| `#cases` | My cases: cases saved on this device while signed in |
+| `/` | Introduction, "Describe your problem" and "Upload a document", issue types, sample cases |
+| `/case` | The case flow (below) |
+| `/samples` | The made-up sample cases, one per topic, each with its sample document |
+| `/how` | Diagram of the seven agents and the statute library |
+| `/library` | The statute library, grouped by Act, with official text, source links and check status |
+| `/help` | Find help: legal-aid placeholders marked "verify before use", and what to bring |
+| `/impact` | Impact dashboard, labelled "Demo data" |
+| `/partners` | For legal-aid partners, with the pricing outline |
+| `/about` | Limits, privacy, responsible-AI policy, data and model sources |
+| `/login` | Sign in with a Bangladeshi mobile number (demo mode, see below) |
+| `/cases` | My cases: cases saved on this device while signed in |
 
 ## The case flow
 
