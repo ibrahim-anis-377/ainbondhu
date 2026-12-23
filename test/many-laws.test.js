@@ -195,3 +195,23 @@ test('the AI model is given the official text of an English law, shortened if it
     assert.ok(prompt.length < 7000, 'length ' + prompt.length);
   } finally { store.byIds = realByIds; global.fetch = realFetch; console.log = realLog; delete process.env.GEMINI_API_KEY; }
 });
+
+test('section 54A of a law in English may be written as ধারা ৫৪ক, but no other letter or law passes', () => {
+  const list = store.byIds(['tpa-1882-s54A']);
+  const removed = text => verifyMemo({ summary: text }, list, ['tpa-1882-s54A'], store.laws).removed.length;
+  assert.strictEqual(removed('সম্পত্তি হস্তান্তর আইনের ধারা ৫৪ক অনুযায়ী চুক্তি নিবন্ধিত হতে হবে।'), 0);
+  assert.strictEqual(removed('সম্পত্তি হস্তান্তর আইনের ধারা ৫৪খ অনুযায়ী চুক্তি নিবন্ধিত হতে হবে।'), 1);
+  assert.strictEqual(removed('সম্পত্তি হস্তান্তর আইনের ধারা ৫৪ অনুযায়ী চুক্তি নিবন্ধিত হতে হবে।'), 1);
+  assert.strictEqual(removed('নিবন্ধন আইনের ধারা ৫৪ক অনুযায়ী চুক্তি নিবন্ধিত হতে হবে।'), 1);
+});
+
+test('religious law is used only when the user chose it', () => {
+  for (const t of store.topics.filter(t => t.personal_laws)) {
+    const limited = new Set(Object.values(t.personal_laws).flat());
+    for (const id of limited) assert.ok(t.laws.includes(id), t.id + ' ' + id);
+    for (const none of [undefined, 'unsure', 'constructor']) assert.ok(store.forTopic(t.id, none).every(e => !limited.has(e.act_id)), t.id);
+    for (const [choice, ids] of Object.entries(t.personal_laws)) {
+      assert.deepStrictEqual([...new Set(store.forTopic(t.id, choice).map(e => e.act_id))].filter(id => limited.has(id)).sort(), [...ids].sort());
+    }
+  }
+});

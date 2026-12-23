@@ -117,11 +117,51 @@ const ACTS = {
   },
   1444: {
     code: 'fca-2023', act_name: 'Family Courts Act', act_name_bn: 'পারিবারিক আদালত আইন', year: 2023
+  },
+  36: {
+    code: 'sra-1877', act_name: 'Specific Relief Act', act_name_bn: 'সুনির্দিষ্ট প্রতিকার আইন', year: 1877
+  },
+  48: {
+    code: 'tpa-1882', act_name: 'Transfer of Property Act', act_name_bn: 'সম্পত্তি হস্তান্তর আইন', year: 1882
+  },
+  90: {
+    code: 'ra-1908', act_name: 'Registration Act', act_name_bn: 'নিবন্ধন আইন', year: 1908,
+    time_limits: {
+      '23': { en: "Most documents must be presented for registration within three months of signing (section 23). Sections 24 to 26 have exceptions.", bn: "অধিকাংশ দলিল সম্পাদনের তিন মাসের মধ্যে নিবন্ধনের জন্য দাখিল করতে হবে (ধারা ২৩)। ধারা ২৪ থেকে ২৬-এ ব্যতিক্রম আছে।" },
+      '72': { en: "An appeal to the Registrar against a refusal to register must be made within thirty days of the order (section 72).", bn: "নিবন্ধনে অস্বীকৃতির বিরুদ্ধে আদেশের ত্রিশ দিনের মধ্যে রেজিস্ট্রারের কাছে আপীল করতে হবে (ধারা ৭২)।" },
+      '77': { en: "If the Registrar also refuses, a suit can be filed in the Civil Court within thirty days of that order (section 77).", bn: "রেজিস্ট্রারও অস্বীকার করলে সেই আদেশের ত্রিশ দিনের মধ্যে দেওয়ানি আদালতে মামলা করা যায় (ধারা ৭৭)।" },
+      '17A': { en: "A contract for the sale of land must be presented for registration within sixty days of signing (section 17A).", bn: "জমি বিক্রয়ের চুক্তি সম্পাদনের ষাট দিনের মধ্যে নিবন্ধনের জন্য দাখিল করতে হবে (ধারা ১৭ক)।" }
+    }
+  },
+  138: {
+    code: 'sa-1925', act_name: 'Succession Act', act_name_bn: 'উত্তরাধিকার আইন', year: 1925
+  },
+  232: {
+    code: 'nata-1949', act_name: 'Non-Agricultural Tenancy Act', act_name_bn: 'অকৃষি প্রজাস্বত্ব আইন', year: 1949
+  },
+  241: {
+    code: 'sata-1950', act_name: 'State Acquisition and Tenancy Act', act_name_bn: 'রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন', year: 1950,
+    time_limits: {
+      '96': { en: "A co-sharer who wants to buy a share sold to an outsider must apply to the Court within two months of the notice, or of learning about the sale if there was no notice (section 96). The section also has a final limit of three years.", bn: "বাইরের কারও কাছে বিক্রি হওয়া অংশ কিনতে চাইলে সহ-শরিককে নোটিশের, বা নোটিশ না থাকলে বিক্রির কথা জানার, দুই মাসের মধ্যে আদালতে আবেদন করতে হবে (ধারা ৯৬)। তিন বছরের একটি শেষ সময়সীমাও আছে।" }
+    }
+  },
+  1055: {
+    code: 'redma-2010', act_name: 'Real Estate Development and Management Act', act_name_bn: 'রিয়েল এস্টেট উন্নয়ন ও ব্যবস্থাপনা আইন', year: 2010
+  },
+  1220: {
+    code: 'aripa-2017', act_name: 'Acquisition and Requisition of Immovable Property Act', act_name_bn: 'স্থাবর সম্পত্তি অধিগ্রহণ ও হুকুমদখল আইন', year: 2017,
+    time_limits: {
+      '5': { en: "An objection to the acquisition must reach the Deputy Commissioner within 15 working days of the section 4 notice (section 5).", bn: "অধিগ্রহণের বিরুদ্ধে আপত্তি ধারা ৪-এর নোটিশ জারির ১৫ কার্যদিবসের মধ্যে জেলা প্রশাসকের কাছে দিতে হবে (ধারা ৫)।" },
+      '30': { en: "Someone who does not accept the compensation award can apply to the Arbitrator within 45 working days of the notice of the award (section 30).", bn: "ক্ষতিপূরণের রোয়েদাদ মানতে রাজি না হলে নোটিশ জারির ৪৫ কার্যদিবসের মধ্যে আরবিট্রেটরের কাছে আবেদন করা যায় (ধারা ৩০)।" }
+    }
+  },
+  1454: {
+    code: 'lcpra-2023', act_name: 'Land Crime Prevention and Remedy Act', act_name_bn: 'ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন', year: 2023
   }
 };
 
 // Object keys that are numbers are always sorted, so the order is given here.
-const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674', '20', '25', '27', '64', '180', '305', '476', '835', '883', '1063', '1105', '1119', '1132', '1207', '1256', '1444'];
+const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674', '20', '25', '27', '64', '180', '305', '476', '835', '883', '1063', '1105', '1119', '1132', '1207', '1256', '1444', '36', '48', '90', '138', '232', '241', '1055', '1220', '1454'];
 
 /* Known conversion errors in the source site's Bangla text (old font conversion).
    Only unambiguous ones are fixed; every fix is counted per section. */

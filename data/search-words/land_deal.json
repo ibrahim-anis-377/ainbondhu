@@ -1,0 +1,42 @@
+{
+  "to_bangla": {
+    "flat": ["রিয়েল এস্টেট"],
+    "apartment": ["রিয়েল এস্টেট"],
+    "developer": ["ডেভেলপার"],
+    "handover": ["হস্তান্তরে ব্যর্থতা","হস্তান্তর"],
+    "late": ["হস্তান্তরে ব্যর্থতা"],
+    "refund": ["অর্থ ফেরত"],
+    "ferot": ["অর্থ ফেরত"],
+    "cancel": ["বরাদ্দ বাতিল"],
+    "installment": ["কিস্তি"],
+    "instalment": ["কিস্তি"],
+    "kisti": ["কিস্তি"]
+  },
+  "everyday_bangla": {
+    "ফ্ল্যাট": ["রিয়েল এস্টেট"],
+    "টাকা ফেরত": ["অর্থ ফেরত"],
+    "বুঝিয়ে": ["হস্তান্তরে ব্যর্থতা","হস্তান্তর"],
+    "দেরি": ["হস্তান্তরে ব্যর্থতা"]
+  },
+  "to_english": {
+    "bayna": ["contract for sale"],
+    "বায়না": ["contract for sale"],
+    "registry": ["registration"],
+    "register": ["registration"],
+    "রেজিস্ট্রি": ["registration"],
+    "নিবন্ধন": ["registration"],
+    "dolil": ["instrument","deed"],
+    "দলিল": ["instrument","deed"],
+    "seller": ["seller","specific performance"],
+    "bikreta": ["seller"],
+    "বিক্রেতা": ["seller"],
+    "heba": ["gift","heba"],
+    "হেবা": ["gift","heba"],
+    "daan": ["gift"],
+    "দান": ["gift"],
+    "bondhok": ["mortgage"],
+    "বন্ধক": ["mortgage"],
+    "refuse": ["refusal"],
+    "খতিয়ান": ["khatian"]
+  }
+}

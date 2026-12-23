@@ -1,0 +1,51 @@
+{
+  "to_bangla": {
+    "grab": ["অবৈধ দখল","দখলচ্যুত"],
+    "occup": ["অবৈধ দখল","দখলচ্যুত"],
+    "dokhol": ["দখল","দখলচ্যুত"],
+    "evict": ["উচ্ছেদ","দখলচ্যুত"],
+    "forged": ["জালিয়াতি","মিথ্যা দলিল"],
+    "fake": ["জালিয়াতি","মিথ্যা দলিল"],
+    "jal": ["জালিয়াতি","মিথ্যা দলিল"],
+    "boundary": ["সীমানা"],
+    "shimana": ["সীমানা"],
+    "topsoil": ["মাটির উপরি-স্তর"],
+    "mati": ["মাটির উপরি-স্তর"],
+    "land": ["ভূমি"],
+    "jomi": ["ভূমি"],
+    "jomin": ["ভূমি"],
+    "acquisition": ["অধিগ্রহণ"],
+    "acquire": ["অধিগ্রহণ"],
+    "odhigrohon": ["অধিগ্রহণ"],
+    "government": ["জেলা প্রশাসক"],
+    "shorkar": ["অধিগ্রহণ","জেলা প্রশাসক"],
+    "compensation": ["ক্ষতিপূরণ","রোয়েদাদ"],
+    "khotipuron": ["ক্ষতিপূরণ","রোয়েদাদ"],
+    "object": ["আপত্তি"]
+  },
+  "everyday_bangla": {
+    "জমি": ["ভূমি"],
+    "জাল": ["জালিয়াতি","মিথ্যা দলিল"],
+    "সরকার": ["জেলা প্রশাসক"],
+    "ক্ষতিপূরণ": ["রোয়েদাদ"],
+    "মাটি": ["মাটির উপরি-স্তর"]
+  },
+  "to_english": {
+    "dokhol": ["dispossessed","possession"],
+    "দখল": ["dispossessed","possession"],
+    "grab": ["dispossessed"],
+    "khatian": ["record-of-rights"],
+    "খতিয়ান": ["record-of-rights","correction"],
+    "namjari": ["mutation"],
+    "নামজারি": ["mutation"],
+    "mutation": ["record-of-rights"],
+    "record": ["record-of-rights"],
+    "রেকর্ড": ["record-of-rights"],
+    "shorik": ["co-sharer","pre-emption"],
+    "শরিক": ["co-sharer","pre-emption"],
+    "অগ্রক্রয়": ["pre-emption"],
+    "survey": ["tribunal"],
+    "জরিপ": ["survey","tribunal"],
+    "title": ["declaration"]
+  }
+}

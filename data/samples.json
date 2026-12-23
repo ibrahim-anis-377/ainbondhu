@@ -2354,5 +2354,599 @@
         }
       }
     }
+  },
+  {
+    "id": "sample-land-dispute",
+    "issue_type": "land_dispute",
+    "title_en": "A neighbour fenced off our land",
+    "title_bn": "প্রতিবেশী আমাদের জমি ঘিরে ফেলেছে",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My neighbour put a fence on our 10 decimals of land and says it is his now. The khatian is in my father's name. He never showed any paper. What can we do?",
+    "text_bn": "প্রতিবেশী আমাদের ১০ শতক জমিতে বেড়া দিয়ে বলছে এটা এখন তার। খতিয়ান আমার বাবার নামে। সে কোনো কাগজ দেখায়নি। আমরা কী করতে পারি?",
+    "document_name": "sample-khatian.txt",
+    "document_text": "KHATIAN COPY (SAMPLE - MADE-UP DETAILS)\nMouza: Example Mouza, Cumilla\nPlot: 000\nOwner: Mr. Jamal Example\nLand: 10 decimals\nNote on the back: \"Fence put up by Mr. Babul Example on 10 December 2026.\"",
+    "demo_answers": {
+      "en": [
+        "My father. He grew vegetables there.",
+        "Yes, up to this year.",
+        "No."
+      ],
+      "bn": [
+        "আমার বাবা। সবজি চাষ করতেন।",
+        "হ্যাঁ, এই বছর পর্যন্ত।",
+        "না।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Khatian copy",
+          "text_excerpt": "Owner Jamal Example, 10 decimals. A note says a fence was put up on 10 December 2026.",
+          "key_terms": {
+            "parties": [
+              "Jamal Example (Owner)",
+              "Babul Example (Neighbour)"
+            ],
+            "amounts": [],
+            "dates": [
+              "Fence put up on 10 December 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A neighbour fenced off 10 decimals of land recorded in the father's name.",
+          "questions": [
+            "Who was using the land before the fence?",
+            "Do you have land tax receipts?",
+            "Is there any court case about this land?"
+          ]
+        },
+        "triage": {
+          "issue_type": "land_dispute",
+          "urgency": "high",
+          "urgency_reason": "The land was taken recently, and acting early matters.",
+          "unknowns": [
+            "Whether the neighbour has any deed",
+            "Whether the khatian copy is the latest one"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "You were put off the land without a court order",
+              "what_it_says": "The note says a fence was put up on 10 December 2026.",
+              "why_it_matters": "Section 8 of the Land Crime Prevention and Remedy Act lets a person who was removed from land without an order of a court or authority apply to the Executive Magistrate to get possession back.",
+              "citation_id": "lcpra-2023-s8",
+              "quote": "এক্সিকিউটিভ ম্যাজিস্ট্রেটের নিকট আবেদন করিতে পারিবেন",
+              "confidence": "high"
+            },
+            {
+              "title": "Taking the land may itself be an offence",
+              "what_it_says": "The other person has no paper that you have seen.",
+              "why_it_matters": "Section 7 says a person who lawfully holds land cannot be removed from it without an order of a court or authority. Breaking this rule is an offence.",
+              "citation_id": "lcpra-2023-s7",
+              "quote": "উচ্ছেদ বা দখলচ্যুত করা যাইবে না",
+              "confidence": "high"
+            },
+            {
+              "title": "Waiting can make it harder",
+              "what_it_says": "The fence has been there since 10 December.",
+              "why_it_matters": "Section 9 of the Specific Relief Act lets a person who was dispossessed without consent sue to get possession back. I could not check the time limit for this suit, so ask a lawyer about it soon.",
+              "citation_id": "sra-1877-s9",
+              "quote": "dispossessed without his consent",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A neighbour put a fence around 10 decimals of land that is recorded in the father's name.",
+          "facts": [
+            "The khatian names Jamal Example as owner.",
+            "The land is 10 decimals.",
+            "The fence was put up on 10 December 2026.",
+            "The father grew vegetables on the land before.",
+            "Land tax receipts are available."
+          ],
+          "next_steps": [
+            "Do not break the fence or fight over it.",
+            "Take dated photos and collect the khatian, deed and tax receipts.",
+            "Ask the upazila land office for the latest copy of the khatian.",
+            "Take these papers to a legal aid provider and check the time limits."
+          ],
+          "draft_complaint": "To the Executive Magistrate,\n[Office address]\n\nSubject: Application to get back possession of land\n\nI am Jamal Example. The khatian of 10 decimals of land in Example Mouza, Cumilla is in my name, and I grew vegetables there.\n\nOn 10 December 2026, Mr. Babul Example put a fence around the land without any order that I know of.\n\nPlease inquire and take steps to give me back possession. Copies of the khatian and tax receipts are attached.\n\nJamal Example\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "খতিয়ানের কপি",
+          "text_excerpt": "মালিক জামাল উদাহরণ, ১০ শতক। নোটে লেখা, ১০ ডিসেম্বর ২০২৬ বেড়া দেওয়া হয়েছে।",
+          "key_terms": {
+            "parties": [
+              "জামাল উদাহরণ (মালিক)",
+              "বাবুল উদাহরণ (প্রতিবেশী)"
+            ],
+            "amounts": [],
+            "dates": [
+              "বেড়া দেওয়া হয় ১০ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "বাবার নামে রেকর্ড করা ১০ শতক জমি প্রতিবেশী ঘিরে ফেলেছেন।",
+          "questions": [
+            "বেড়ার আগে জমি কে ব্যবহার করতেন?",
+            "ভূমি করের রসিদ আছে?",
+            "জমি নিয়ে কোনো মামলা আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "land_dispute",
+          "urgency": "high",
+          "urgency_reason": "সম্প্রতি জমি দখল হয়েছে, দ্রুত পদক্ষেপ দরকার।",
+          "unknowns": [
+            "প্রতিবেশীর কোনো দলিল আছে কি না",
+            "খতিয়ানের কপিটি সর্বশেষ কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "আদালতের আদেশ ছাড়াই দখলচ্যুত করা হয়েছে",
+              "what_it_says": "নোটে লেখা, ১০ ডিসেম্বর ২০২৬ বেড়া দেওয়া হয়েছে।",
+              "why_it_matters": "ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইনের ধারা ৮ অনুযায়ী আদালত বা কর্তৃপক্ষের আদেশ ছাড়া দখলচ্যুত হলে দখল ফিরে পেতে এক্সিকিউটিভ ম্যাজিস্ট্রেটের কাছে আবেদন করা যায়।",
+              "citation_id": "lcpra-2023-s8",
+              "quote": "এক্সিকিউটিভ ম্যাজিস্ট্রেটের নিকট আবেদন করিতে পারিবেন",
+              "confidence": "high"
+            },
+            {
+              "title": "জমি দখল করাটাই অপরাধ হতে পারে",
+              "what_it_says": "অন্য পক্ষের কোনো কাগজ আপনি দেখেননি।",
+              "why_it_matters": "ধারা ৭ অনুযায়ী আইনসম্মত দখলে থাকা ব্যক্তিকে আদালত বা কর্তৃপক্ষের আদেশ ছাড়া উচ্ছেদ করা যায় না। এই নিয়ম ভাঙা অপরাধ।",
+              "citation_id": "lcpra-2023-s7",
+              "quote": "উচ্ছেদ বা দখলচ্যুত করা যাইবে না",
+              "confidence": "high"
+            },
+            {
+              "title": "দেরি করলে কঠিন হতে পারে",
+              "what_it_says": "১০ ডিসেম্বর থেকে বেড়া আছে।",
+              "why_it_matters": "সুনির্দিষ্ট প্রতিকার আইনের ধারা ৯ অনুযায়ী সম্মতি ছাড়া দখলচ্যুত ব্যক্তি দখল ফিরে পেতে মামলা করতে পারেন। এই মামলার সময়সীমা আমি যাচাই করতে পারিনি, তাই শিগগির আইনজীবীকে জিজ্ঞেস করুন।",
+              "citation_id": "sra-1877-s9",
+              "quote": "dispossessed without his consent",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "বাবার নামে রেকর্ড করা ১০ শতক জমি প্রতিবেশী বেড়া দিয়ে ঘিরে ফেলেছেন।",
+          "facts": [
+            "খতিয়ানে মালিক জামাল উদাহরণ।",
+            "জমির পরিমাণ ১০ শতক।",
+            "১০ ডিসেম্বর ২০২৬ বেড়া দেওয়া হয়।",
+            "আগে বাবা সেখানে সবজি চাষ করতেন।",
+            "ভূমি করের রসিদ আছে।"
+          ],
+          "next_steps": [
+            "বেড়া ভাঙবেন না, মারামারিতে জড়াবেন না।",
+            "তারিখসহ ছবি তুলুন এবং খতিয়ান, দলিল ও করের রসিদ জোগাড় করুন।",
+            "উপজেলা ভূমি অফিস থেকে সর্বশেষ খতিয়ানের কপি নিন।",
+            "কাগজগুলো আইনি সহায়তা প্রদানকারীকে দেখান এবং সময়সীমা জেনে নিন।"
+          ],
+          "draft_complaint": "বরাবর এক্সিকিউটিভ ম্যাজিস্ট্রেট,\n[অফিসের ঠিকানা]\n\nবিষয়: জমির দখল ফিরে পাওয়ার আবেদন\n\nআমি জামাল উদাহরণ। কুমিল্লার উদাহরণ মৌজার ১০ শতক জমির খতিয়ান আমার নামে, এবং আমি সেখানে সবজি চাষ করতাম।\n\n১০ ডিসেম্বর ২০২৬ তারিখে জনাব বাবুল উদাহরণ আমার জানামতে কোনো আদেশ ছাড়াই জমিতে বেড়া দিয়েছেন।\n\nঅনুগ্রহ করে তদন্ত করে আমার দখল ফিরিয়ে দেওয়ার ব্যবস্থা নিন। খতিয়ান ও করের রসিদের কপি সংযুক্ত।\n\nজামাল উদাহরণ\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-land-deal",
+    "issue_type": "land_deal",
+    "title_en": "Paid an advance for land without registration",
+    "title_bn": "নিবন্ধন ছাড়া জমির অগ্রিম দিয়েছি",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "I paid 5 lakh taka in advance for land in Gazipur. The seller gave me this paper and now wants the rest of the money. He says registration is not needed. Is my money safe?",
+    "text_bn": "গাজীপুরে জমির জন্য ৫ লাখ টাকা অগ্রিম দিয়েছি। বিক্রেতা এই কাগজ দিয়েছে, এখন বাকি টাকা চাইছে। বলছে রেজিস্ট্রি লাগবে না। আমার টাকা কি নিরাপদ?",
+    "document_name": "sample-bayna.txt",
+    "document_text": "BAYNA (SAMPLE - MADE-UP DETAILS)\nDate: 1 November 2026\nSeller: Mr. Hanif Example\nBuyer: Ms. Nadia Example\nLand: 5 decimals, Example Mouza, Gazipur\nPrice: BDT 2,000,000. Advance paid: BDT 500,000.\n1. This paper is signed on plain paper and will not be registered.\n2. The khatian is in the name of the seller's cousin.\n3. If the buyer asks questions about the papers, the advance is lost.",
+    "demo_answers": {
+      "en": [
+        "By bank transfer. I have the slip.",
+        "No.",
+        "No."
+      ],
+      "bn": [
+        "ব্যাংকে। স্লিপ আছে।",
+        "না।",
+        "না।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Bayna (contract to buy land)",
+          "text_excerpt": "Price BDT 2,000,000, advance BDT 500,000. Not registered. The khatian is in a cousin's name.",
+          "key_terms": {
+            "parties": [
+              "Hanif Example (Seller)",
+              "Nadia Example (Buyer)"
+            ],
+            "amounts": [
+              "Price BDT 2,000,000",
+              "Advance BDT 500,000"
+            ],
+            "dates": [
+              "Signed on 1 November 2026"
+            ],
+            "obligations": [
+              "The advance is lost if the buyer asks about the papers"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A buyer paid an advance on an unregistered contract for land that is not in the seller's name.",
+          "questions": [
+            "How did you pay the advance?",
+            "Have you seen the original deed?",
+            "Did the seller give a date for the sale deed?"
+          ]
+        },
+        "triage": {
+          "issue_type": "land_deal",
+          "urgency": "high",
+          "urgency_reason": "The seller wants more money, and the time to register is running.",
+          "unknowns": [
+            "Whether the cousin agreed to the sale",
+            "Whether the land has a mortgage or a court case"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "The agreement is not registered",
+              "what_it_says": "Clause 1: it \"will not be registered\".",
+              "why_it_matters": "Section 54A of the Transfer of Property Act says a contract for the sale of land can be made only in writing and registered. An unregistered paper is a weak base for your claim to the land.",
+              "citation_id": "tpa-1882-s54A",
+              "quote": "can be made only by an instrument in writing and registered",
+              "confidence": "high"
+            },
+            {
+              "title": "The seller is not the recorded owner",
+              "what_it_says": "Clause 2: the khatian is in a cousin's name.",
+              "why_it_matters": "Section 53C says land can be sold only if the seller's name is in the latest khatian, or the name of the person the seller inherited from. A sale made otherwise is void.",
+              "citation_id": "tpa-1882-s53C",
+              "quote": "any sale made otherwise shall be void",
+              "confidence": "high"
+            },
+            {
+              "title": "Time to register is running",
+              "what_it_says": "The paper was signed on 1 November 2026.",
+              "why_it_matters": "Section 17A of the Registration Act says a contract for sale must be presented for registration within sixty days of signing.",
+              "citation_id": "ra-1908-s17A",
+              "quote": "shall be in writing, executed by the parties thereto and registered",
+              "confidence": "high"
+            },
+            {
+              "title": "You could lose the advance for asking questions",
+              "what_it_says": "Clause 3: the advance is lost if you ask about the papers.",
+              "why_it_matters": "I could not find a verified provision about this clause in the sections supplied, so treat it as a practical risk. Do not pay more until a lawyer has read the papers.",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A buyer paid BDT 500,000 on 1 November 2026 for land recorded in another person's name, on an unregistered paper.",
+          "facts": [
+            "The price is BDT 2,000,000 and BDT 500,000 has been paid.",
+            "The paper is not registered.",
+            "The khatian is in the name of the seller's cousin.",
+            "The buyer has the bank slip.",
+            "The buyer has not seen the original deed."
+          ],
+          "next_steps": [
+            "Do not pay more money now.",
+            "Ask to see the original deed, the latest khatian and the tax receipts.",
+            "Check the khatian at the land office and the deed at the Sub-Registrar's office.",
+            "Take the paper to a lawyer or legal aid provider before the time to register ends."
+          ],
+          "draft_complaint": "To Mr. Hanif Example,\n\nOn 1 November 2026 I paid BDT 500,000 as an advance for 5 decimals of land in Example Mouza, Gazipur.\n\nPlease show me the original deed, the latest khatian and the tax receipts, and explain in writing why the khatian is in another person's name.\n\nI will pay nothing more until I have seen these papers. If you cannot sell the land lawfully, please return my advance.\n\nNadia Example\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "বায়নাপত্র",
+          "text_excerpt": "দাম ২০,০০,০০০ টাকা, অগ্রিম ৫,০০,০০০ টাকা। নিবন্ধিত নয়। খতিয়ান চাচাতো ভাইয়ের নামে।",
+          "key_terms": {
+            "parties": [
+              "হানিফ উদাহরণ (বিক্রেতা)",
+              "নাদিয়া উদাহরণ (ক্রেতা)"
+            ],
+            "amounts": [
+              "দাম ২০,০০,০০০ টাকা",
+              "অগ্রিম ৫,০০,০০০ টাকা"
+            ],
+            "dates": [
+              "সই ১ নভেম্বর ২০২৬"
+            ],
+            "obligations": [
+              "কাগজ নিয়ে প্রশ্ন করলে অগ্রিম বাজেয়াপ্ত"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "ক্রেতা অনিবন্ধিত চুক্তিতে অগ্রিম দিয়েছেন, আর জমি বিক্রেতার নামে নয়।",
+          "questions": [
+            "অগ্রিম কীভাবে দিয়েছেন?",
+            "মূল দলিল দেখেছেন?",
+            "সাফ কবলা দলিলের তারিখ দিয়েছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "land_deal",
+          "urgency": "high",
+          "urgency_reason": "বিক্রেতা আরও টাকা চাইছেন এবং নিবন্ধনের সময় চলছে।",
+          "unknowns": [
+            "চাচাতো ভাই বিক্রিতে রাজি কি না",
+            "জমিতে বন্ধক বা মামলা আছে কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "চুক্তিটি নিবন্ধিত নয়",
+              "what_it_says": "দফা ১: \"নিবন্ধন করা হবে না\"।",
+              "why_it_matters": "সম্পত্তি হস্তান্তর আইনের ধারা ৫৪ক অনুযায়ী জমি বিক্রয়ের চুক্তি লিখিত ও নিবন্ধিত হতে হবে। অনিবন্ধিত কাগজে জমির দাবি দুর্বল হয়।",
+              "citation_id": "tpa-1882-s54A",
+              "quote": "can be made only by an instrument in writing and registered",
+              "confidence": "high"
+            },
+            {
+              "title": "বিক্রেতা রেকর্ডের মালিক নন",
+              "what_it_says": "দফা ২: খতিয়ান চাচাতো ভাইয়ের নামে।",
+              "why_it_matters": "ধারা ৫৩গ অনুযায়ী সর্বশেষ খতিয়ানে বিক্রেতার নাম, বা যাঁর কাছ থেকে তিনি উত্তরাধিকার পেয়েছেন তাঁর নাম, থাকতে হবে। তা না হলে বিক্রয় বাতিল।",
+              "citation_id": "tpa-1882-s53C",
+              "quote": "any sale made otherwise shall be void",
+              "confidence": "high"
+            },
+            {
+              "title": "নিবন্ধনের সময় চলে যাচ্ছে",
+              "what_it_says": "কাগজটি ১ নভেম্বর ২০২৬ সই করা।",
+              "why_it_matters": "নিবন্ধন আইনের ধারা ১৭ক অনুযায়ী বিক্রয় চুক্তি সম্পাদনের ষাট দিনের মধ্যে নিবন্ধনের জন্য দাখিল করতে হয়।",
+              "citation_id": "ra-1908-s17A",
+              "quote": "shall be in writing, executed by the parties thereto and registered",
+              "confidence": "high"
+            },
+            {
+              "title": "প্রশ্ন করলেই অগ্রিম হারাতে পারেন",
+              "what_it_says": "দফা ৩: কাগজ নিয়ে প্রশ্ন করলে অগ্রিম বাজেয়াপ্ত।",
+              "why_it_matters": "সরবরাহ করা ধারাগুলোতে এই দফা নিয়ে যাচাই করা বিধান পাইনি, তাই এটি ব্যবহারিক ঝুঁকি। আইনজীবী কাগজ দেখার আগে আর টাকা দেবেন না।",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "১ নভেম্বর ২০২৬ তারিখে অনিবন্ধিত কাগজে, অন্যের নামে রেকর্ড করা জমির জন্য ৫,০০,০০০ টাকা দেওয়া হয়েছে।",
+          "facts": [
+            "দাম ২০,০০,০০০ টাকা, দেওয়া হয়েছে ৫,০০,০০০ টাকা।",
+            "কাগজটি নিবন্ধিত নয়।",
+            "খতিয়ান বিক্রেতার চাচাতো ভাইয়ের নামে।",
+            "ব্যাংকের স্লিপ আছে।",
+            "মূল দলিল দেখা হয়নি।"
+          ],
+          "next_steps": [
+            "এখন আর টাকা দেবেন না।",
+            "মূল দলিল, সর্বশেষ খতিয়ান ও করের রসিদ দেখতে চান।",
+            "ভূমি অফিসে খতিয়ান ও সাব-রেজিস্ট্রারের অফিসে দলিল যাচাই করুন।",
+            "নিবন্ধনের সময় শেষ হওয়ার আগে কাগজটি আইনজীবী বা আইনি সহায়তা প্রদানকারীকে দেখান।"
+          ],
+          "draft_complaint": "জনাব হানিফ উদাহরণ,\n\nগাজীপুরের উদাহরণ মৌজার ৫ শতক জমির জন্য ১ নভেম্বর ২০২৬ তারিখে আমি ৫,০০,০০০ টাকা অগ্রিম দিয়েছি।\n\nমূল দলিল, সর্বশেষ খতিয়ান ও করের রসিদ দেখান এবং খতিয়ান অন্যের নামে কেন তা লিখিতভাবে জানান।\n\nকাগজগুলো দেখার আগে আর টাকা দেব না। আইনসম্মতভাবে জমি বিক্রি করতে না পারলে অগ্রিম ফেরত দিন।\n\nনাদিয়া উদাহরণ\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-inheritance",
+    "issue_type": "inheritance",
+    "personal_law": "muslim",
+    "title_en": "Uncle says a granddaughter gets nothing",
+    "title_bn": "চাচা বলছেন নাতনি কিছু পাবে না",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My grandfather died in October. My father died before him, in 2020. My uncle says I get no share of the land because my father died first. We are Muslim. Is that right?",
+    "text_bn": "অক্টোবরে দাদা মারা গেছেন। বাবা তাঁর আগে, ২০২০ সালে মারা যান। চাচা বলছেন বাবা আগে মারা যাওয়ায় আমি জমির ভাগ পাব না। আমরা মুসলিম। এটা কি ঠিক?",
+    "document_name": "sample-heirs-list.txt",
+    "document_text": "LIST OF HEIRS (SAMPLE - MADE-UP DETAILS)\nDeceased: Mr. Abdul Example, died 20 October 2026\nLiving son: Mr. Rafiq Example\nSon who died in 2020: Mr. Shafiq Example, who left one daughter, Ms. Tania Example\nLand: 30 decimals, Example Mouza, Jashore\nNote by Mr. Rafiq Example: \"Tania gets nothing, because her father died first.\"",
+    "demo_answers": {
+      "en": [
+        "My grandmother is alive too.",
+        "Not that I know of.",
+        "No, my uncle has them."
+      ],
+      "bn": [
+        "দাদি বেঁচে আছেন।",
+        "আমার জানামতে নেই।",
+        "না, চাচার কাছে।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "List of heirs",
+          "text_excerpt": "Abdul Example died on 20 October 2026. One son is living. Another son died in 2020 and left a daughter.",
+          "key_terms": {
+            "parties": [
+              "Abdul Example (Deceased)",
+              "Rafiq Example (Son)",
+              "Tania Example (Granddaughter)"
+            ],
+            "amounts": [],
+            "dates": [
+              "Died on 20 October 2026",
+              "Father died in 2020"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A granddaughter is refused a share because her father died before her grandfather.",
+          "questions": [
+            "Are there other heirs?",
+            "Is there a will or a gift deed?",
+            "Do you have the land papers?"
+          ]
+        },
+        "triage": {
+          "issue_type": "inheritance",
+          "urgency": "medium",
+          "urgency_reason": "The estate is not divided yet, but the papers are with your uncle.",
+          "unknowns": [
+            "Everyone who is an heir",
+            "Whether there is a will or gift deed"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "A grandchild is being left out",
+              "what_it_says": "The note says Tania gets nothing because her father died first.",
+              "why_it_matters": "Section 4 of the Muslim Family Laws Ordinance says that when a son or daughter dies before the succession opens, that person's living children receive the share their parent would have received if alive.",
+              "citation_id": "mflo-1961-s4",
+              "quote": "per stirpes receive a share",
+              "confidence": "high"
+            },
+            {
+              "title": "The land has not been divided in writing",
+              "what_it_says": "The list shows 30 decimals but no partition deed.",
+              "why_it_matters": "Section 143B of the State Acquisition and Tenancy Act says heirs divide the property by agreement, sign a partition deed and register it. The Revenue-officer then changes the khatian.",
+              "citation_id": "sata-1950-s143B",
+              "quote": "amicably effect partition of the property among them",
+              "confidence": "high"
+            },
+            {
+              "title": "The khatian could be changed without you",
+              "what_it_says": "Your uncle holds all the papers.",
+              "why_it_matters": "I could not find a verified provision about this exact situation in the sections supplied, so treat it as a practical risk. Ask the land office whether a mutation application has been made, and object in writing if one leaves you out.",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A granddaughter is refused a share of 30 decimals of land after her grandfather died on 20 October 2026. Her father died in 2020.",
+          "facts": [
+            "The grandfather died on 20 October 2026.",
+            "Her father died in 2020.",
+            "One son and the grandmother are living.",
+            "The land is 30 decimals in Jashore.",
+            "The uncle holds the papers."
+          ],
+          "next_steps": [
+            "Get both death certificates and your birth certificate.",
+            "Ask the Union Parishad for a certificate that lists every heir.",
+            "Ask the land office for the khatian and whether anyone has applied to change it.",
+            "Do not sign any paper that gives up your share before a lawyer has read it.",
+            "Ask a legal aid provider to work out the shares."
+          ],
+          "draft_complaint": "To Mr. Rafiq Example,\n\nMy grandfather, Mr. Abdul Example, died on 20 October 2026. My father, his son, died in 2020.\n\nI believe that I have a share in the 30 decimals of land in Example Mouza, Jashore. Please do not sell the land or change its records without me.\n\nI ask that all heirs sit together, agree on the division and register a partition deed. Please give me copies of the land papers.\n\nTania Example\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "ওয়ারিশদের তালিকা",
+          "text_excerpt": "আবদুল উদাহরণ ২০ অক্টোবর ২০২৬ মারা যান। এক ছেলে জীবিত। আরেক ছেলে ২০২০ সালে মারা যান, তাঁর এক মেয়ে আছে।",
+          "key_terms": {
+            "parties": [
+              "আবদুল উদাহরণ (মৃত)",
+              "রফিক উদাহরণ (ছেলে)",
+              "তানিয়া উদাহরণ (নাতনি)"
+            ],
+            "amounts": [],
+            "dates": [
+              "মৃত্যু ২০ অক্টোবর ২০২৬",
+              "বাবার মৃত্যু ২০২০"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "দাদার আগে বাবা মারা যাওয়ায় নাতনিকে ভাগ দেওয়া হচ্ছে না।",
+          "questions": [
+            "আর কোনো ওয়ারিশ আছেন?",
+            "উইল বা হেবা দলিল আছে?",
+            "জমির কাগজ কি আপনার কাছে আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "inheritance",
+          "urgency": "medium",
+          "urgency_reason": "সম্পত্তি এখনো ভাগ হয়নি, তবে কাগজ চাচার কাছে।",
+          "unknowns": [
+            "সব ওয়ারিশ কারা",
+            "উইল বা হেবা দলিল আছে কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "নাতনিকে বাদ দেওয়া হচ্ছে",
+              "what_it_says": "নোটে লেখা, বাবা আগে মারা যাওয়ায় তানিয়া কিছু পাবে না।",
+              "why_it_matters": "মুসলিম পারিবারিক আইন অধ্যাদেশের ধারা ৪ অনুযায়ী উত্তরাধিকার শুরুর আগে কোনো ছেলে বা মেয়ে মারা গেলে তাঁর জীবিত সন্তানেরা সেই অংশ পান, যা তিনি বেঁচে থাকলে পেতেন।",
+              "citation_id": "mflo-1961-s4",
+              "quote": "per stirpes receive a share",
+              "confidence": "high"
+            },
+            {
+              "title": "জমি লিখিতভাবে ভাগ হয়নি",
+              "what_it_says": "তালিকায় ৩০ শতক জমি আছে, বণ্টননামা নেই।",
+              "why_it_matters": "রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইনের ধারা ১৪৩খ অনুযায়ী ওয়ারিশরা আপোষে সম্পত্তি ভাগ করে বণ্টননামায় সই করবেন ও তা নিবন্ধন করবেন। এরপর রাজস্ব কর্মকর্তা খতিয়ান সংশোধন করেন।",
+              "citation_id": "sata-1950-s143B",
+              "quote": "amicably effect partition of the property among them",
+              "confidence": "high"
+            },
+            {
+              "title": "আপনাকে বাদ দিয়ে খতিয়ান বদল হতে পারে",
+              "what_it_says": "সব কাগজ চাচার কাছে।",
+              "why_it_matters": "সরবরাহ করা ধারাগুলোতে ঠিক এই পরিস্থিতি নিয়ে যাচাই করা বিধান পাইনি, তাই এটি ব্যবহারিক ঝুঁকি। নামজারির আবেদন হয়েছে কি না ভূমি অফিসে জিজ্ঞেস করুন, এবং আপনাকে বাদ দেওয়া হলে লিখিত আপত্তি দিন।",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "২০ অক্টোবর ২০২৬ দাদার মৃত্যুর পর নাতনিকে ৩০ শতক জমির ভাগ দিতে অস্বীকার করা হচ্ছে। তাঁর বাবা ২০২০ সালে মারা যান।",
+          "facts": [
+            "দাদা ২০ অক্টোবর ২০২৬ মারা যান।",
+            "বাবা ২০২০ সালে মারা যান।",
+            "এক ছেলে ও দাদি জীবিত।",
+            "যশোরে জমি ৩০ শতক।",
+            "কাগজ চাচার কাছে।"
+          ],
+          "next_steps": [
+            "দুটি মৃত্যু সনদ ও আপনার জন্ম সনদ জোগাড় করুন।",
+            "ইউনিয়ন পরিষদ থেকে সব ওয়ারিশের নামসহ সনদ নিন।",
+            "ভূমি অফিস থেকে খতিয়ান নিন এবং কেউ পরিবর্তনের আবেদন করেছেন কি না জিজ্ঞেস করুন।",
+            "আইনজীবী পড়ার আগে অংশ ছেড়ে দেওয়ার কোনো কাগজে সই করবেন না।",
+            "অংশের হিসাব আইনি সহায়তা প্রদানকারীকে করতে বলুন।"
+          ],
+          "draft_complaint": "জনাব রফিক উদাহরণ,\n\nআমার দাদা জনাব আবদুল উদাহরণ ২০ অক্টোবর ২০২৬ মারা গেছেন। আমার বাবা, তাঁর ছেলে, ২০২০ সালে মারা যান।\n\nআমার বিশ্বাস, যশোরের উদাহরণ মৌজার ৩০ শতক জমিতে আমার অংশ আছে। আমাকে ছাড়া জমি বিক্রি বা রেকর্ড পরিবর্তন করবেন না।\n\nসব ওয়ারিশ একসাথে বসে ভাগ ঠিক করে বণ্টননামা নিবন্ধন করার অনুরোধ করছি। জমির কাগজের কপি দিন।\n\nতানিয়া উদাহরণ\n[তারিখ]"
+        }
+      }
+    }
   }
 ]

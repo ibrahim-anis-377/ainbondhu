@@ -102,3 +102,43 @@ Of 37 test questions with a known right section, 35 found it. Two did not: a Ban
 ### Sample cases
 
 Four made-up cases were added (divorce and maintenance, dowry, child marriage, violence at home). Please have someone with experience of this work read them.
+
+## Group C: land and inheritance (23 December 2026)
+
+### Key sections
+
+| Topic | Section | Why it is a key section |
+|---|---|---|
+| Land taken or disputed | [Land Crime Prevention and Remedy Act 7](https://bdlaws.minlaw.gov.bd/act-details-1454.html) | Nobody can be removed from land without an order |
+| Land taken or disputed | Land Crime Prevention and Remedy Act 8 | Getting possession back through the Executive Magistrate |
+| Land taken or disputed | [Specific Relief Act 9](https://bdlaws.minlaw.gov.bd/act-details-36.html) | Suit by a dispossessed person |
+| Buying or selling land or a flat | [Transfer of Property Act 53C](https://bdlaws.minlaw.gov.bd/act-details-48.html) | The seller's name must be in the khatian |
+| Buying or selling land or a flat | Transfer of Property Act 54A | A contract for sale must be written and registered |
+| Buying or selling land or a flat | [Registration Act 17A](https://bdlaws.minlaw.gov.bd/act-details-90.html) | Registering the contract for sale |
+| Inheritance | [State Acquisition and Tenancy Act 143B](https://bdlaws.minlaw.gov.bd/act-details-241.html) | Partition deed and correction of the khatian |
+| Inheritance (Muslim law only) | [Muslim Family Laws Ordinance 4](https://bdlaws.minlaw.gov.bd/act-details-305.html) | Children of a son or daughter who died earlier |
+| Inheritance (Christian law only) | [Succession Act 33 and 37](https://bdlaws.minlaw.gov.bd/act-details-138.html) | Shares of a widow and of children |
+
+### Time limits
+
+| Section | Summary to check |
+|---|---|
+| Registration Act 17A | Contract for sale: presented for registration within sixty days of signing |
+| Registration Act 23 | Other documents: three months from signing, with exceptions in sections 24 to 26 |
+| Registration Act 72 | Appeal to the Registrar against a refusal: thirty days |
+| Registration Act 77 | Suit after the Registrar refuses: thirty days |
+| State Acquisition and Tenancy Act 96 | Pre-emption: two months from the notice or from learning of the sale, and a final limit of three years |
+| Acquisition Act 2017, section 5 | Objection to an acquisition: 15 working days from the notice |
+| Acquisition Act 2017, section 30 | Application to the Arbitrator: 45 working days from the notice of the award |
+
+### Questions for a lawyer
+
+1. **Section 9 suit.** The time limit is not in the Specific Relief Act. The app says it could not check it and sends the user to a lawyer. Should the Limitation Act be added to this topic?
+2. **Inheritance shares.** Most Muslim and Hindu shares are not written in the Acts in the library. The app says so on the page and does not calculate shares. Is that warning clear enough?
+3. **Succession Act.** The app uses it only when the user chooses Christian law. Sections 4 and 29 exclude Hindus, Muslims, Buddhists, Sikhs and Jains. Who else needs it?
+4. **Transfer of Property Act amendment 2026 (1735).** Its new sections 122A and 122B, on gifts that keep a lifetime right, are on the page of the main Act.
+5. **English names** of laws 1454, 1220 and 1055, and Bangla names of the English laws, are our translations.
+
+### Sample cases
+
+Three made-up cases were added (land fenced off by a neighbour, an unregistered contract to buy land, and a granddaughter refused a share).

@@ -205,7 +205,8 @@
     "source_url": "https://bdlaws.minlaw.gov.bd/act-details-305.html",
     "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
     "topics": [
-      "family"
+      "family",
+      "inheritance"
     ]
   },
   {
@@ -367,6 +368,152 @@
     "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
     "topics": [
       "family"
+    ]
+  },
+  {
+    "id": "36",
+    "code": "sra-1877",
+    "act_name": "Specific Relief Act",
+    "act_name_bn": "সুনির্দিষ্ট প্রতিকার আইন",
+    "year": 1877,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 52,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-36.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "land_dispute",
+      "land_deal"
+    ]
+  },
+  {
+    "id": "48",
+    "code": "tpa-1882",
+    "act_name": "Transfer of Property Act",
+    "act_name_bn": "সম্পত্তি হস্তান্তর আইন",
+    "year": 1882,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 154,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-48.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "land_deal"
+    ]
+  },
+  {
+    "id": "90",
+    "code": "ra-1908",
+    "act_name": "Registration Act",
+    "act_name_bn": "নিবন্ধন আইন",
+    "year": 1908,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 110,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-90.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "land_deal"
+    ]
+  },
+  {
+    "id": "138",
+    "code": "sa-1925",
+    "act_name": "Succession Act",
+    "act_name_bn": "উত্তরাধিকার আইন",
+    "year": 1925,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 393,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-138.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "inheritance"
+    ]
+  },
+  {
+    "id": "232",
+    "code": "nata-1949",
+    "act_name": "Non-Agricultural Tenancy Act",
+    "act_name_bn": "অকৃষি প্রজাস্বত্ব আইন",
+    "year": 1949,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 58,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-232.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "land_dispute"
+    ]
+  },
+  {
+    "id": "241",
+    "code": "sata-1950",
+    "act_name": "State Acquisition and Tenancy Act",
+    "act_name_bn": "রাষ্ট্রীয় অধিগ্রহণ ও প্রজাস্বত্ব আইন",
+    "year": 1950,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 205,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-241.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "land_dispute",
+      "inheritance"
+    ]
+  },
+  {
+    "id": "1055",
+    "code": "redma-2010",
+    "act_name": "Real Estate Development and Management Act",
+    "act_name_bn": "রিয়েল এস্টেট উন্নয়ন ও ব্যবস্থাপনা আইন",
+    "year": 2010,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 39,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1055.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "land_deal"
+    ]
+  },
+  {
+    "id": "1220",
+    "code": "aripa-2017",
+    "act_name": "Acquisition and Requisition of Immovable Property Act",
+    "act_name_bn": "স্থাবর সম্পত্তি অধিগ্রহণ ও হুকুমদখল আইন",
+    "year": 2017,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 51,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1220.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "land_dispute"
+    ]
+  },
+  {
+    "id": "1454",
+    "code": "lcpra-2023",
+    "act_name": "Land Crime Prevention and Remedy Act",
+    "act_name_bn": "ভূমি অপরাধ প্রতিরোধ ও প্রতিকার আইন",
+    "year": 2023,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 27,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1454.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "land_dispute"
     ]
   }
 ]
