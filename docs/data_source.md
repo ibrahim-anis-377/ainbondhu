@@ -21,7 +21,7 @@ The rest of the Labour Act (369 sections: factories, safety, trade unions and so
 ### How it was collected and processed
 
 1. The three official pages were opened in a browser, and each section's heading, chapter and text were saved exactly as displayed to `data/source/bdlaws-official-bangla.json`.
-2. `scripts/import-bdlaws.js` turns that file into `data/statutes.json`. Anyone can re-run it and get the same result. It:
+2. `scripts/import-bdlaws.js` turns that file into one file per law in `data/laws/`, plus an index. Anyone can re-run it and get the same result. It:
    - selects the sections listed above;
    - removes footnote reference numbers that the website places before amended text (for example `158[`), keeping the brackets that mark amendments;
    - corrects a fixed list of known font-conversion errors that appear on the website itself, for example `ৰ` written for `ক্ষ` (`ৰতি` for `ক্ষতি`), `বিরম্নদ্ধে` for `বিরুদ্ধে` and `দরখাসত্দ` for `দরখাস্ত`. Each section records how many corrections were made;
@@ -34,7 +34,9 @@ The rest of the Labour Act (369 sections: factories, safety, trade unions and so
 | `id` | For example `prca-1991-s10` (Act code, year, section) |
 | `act_name`, `act_name_bn`, `year`, `section`, `heading`, `chapter` | Identification |
 | `text_bn` | The official Bangla text of the section |
-| `text_en` | Empty. No official English translation is loaded; the AI explains the law in English |
+| `text_en` | The official text when a law is published in English. Empty for the three Bangla Acts loaded now; the AI explains them in English |
+| `lang`, `act_id` | The language of the official text (`bn` or `en`), and the law's number on the official website |
+| `unit` | Only when the entry is not a section: `article`, `preamble` or `schedule` |
 | `source_url`, `source_type`, `source_note` | Where it came from and what processing was applied |
 | `verified_by`, `verified_on` | Filled in when a team member has checked the section against the official page |
 | `issue_types`, `core` | Which issue type it serves; whether Retrieval always includes it |
@@ -64,8 +66,8 @@ The Acts are laws of Bangladesh published by the Government on its official webs
 
 | File | Content | Source |
 |---|---|---|
-| `data/issue-types.json` | The three issue types, their English and Bangla labels, and evidence checklists | Written by the team |
-| `lib/retrieval.js` (word lists) | English and Banglish words (for example "advance", "beton", "salami") and everyday Bangla words (for example বেতন, রসিদ) mapped to the terms used in the Acts (মজুরী, রশিদ) | Written by the team |
+| `data/issue-types.json` | The three topics: English and Bangla labels, laws, core sections and evidence checklists. `helplines`, `draft_type` and `safety` are recorded for later topics and are not used by the app yet | Written by the team |
+| `data/search-words/` (word lists) | English and Banglish words (for example "advance", "beton", "salami") and everyday Bangla words (for example বেতন, রসিদ) mapped to the terms used in the Acts (মজুরী, রশিদ) | Written by the team |
 
 ## 3. Sample cases
 

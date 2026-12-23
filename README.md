@@ -57,7 +57,7 @@ Open the link in a private browser window to confirm it works without login.
 | 1 | Intake | Reads the user's words (Bangla, English or Banglish) and asks up to 5 questions | AI model |
 | 2 | Document | Extracts parties, amounts, dates and obligations from a photo or PDF | AI model |
 | 3 | Triage | Classifies the issue type and urgency; refuses fraud, harassment, forgery, evidence tampering | AI model |
-| 4 | Retrieval | Searches `data/statutes.json` | Plain code |
+| 4 | Retrieval | Searches the statute library in `data/laws/` | Plain code |
 | 5 | Risk | Flags 3 to 6 risks, each tied to a library entry or marked as a practical risk | AI model |
 | 6 | Verifier | Checks every citation and quote against the library; removes invented sections, Acts, courts and deadlines | Plain code |
 | 7 | Memo | Writes facts, next steps and an editable draft complaint; its text is verified before it is shown | AI model |
@@ -70,11 +70,13 @@ Retrieval and Verifier are ordinary code on purpose: the AI model cannot talk it
 api/agent.js        POST /api/agent   runs one agent
 api/library.js      GET  /api/library statute library, issue types, samples
 lib/agents.js       the seven agents and their prompts
+lib/store.js        reads the statute library, one law at a time
 lib/retrieval.js    Retrieval agent
 lib/verifier.js     Verifier agent
 lib/llm.js          Gemini API wrapper (server side only)
-data/statutes.json  the statute library
-data/issue-types.json  issue types and evidence checklists
+data/laws/          the statute library: index.json, and one file of sections per law
+data/search-words/  everyday words mapped to the terms the laws use, one file per topic
+data/issue-types.json  topics: labels, laws, core sections, evidence checklists
 data/samples.json   three made-up sample cases with prepared demo output
 public/             the web app (HTML, CSS, JavaScript; no framework)
 server.js           local development server
@@ -84,7 +86,7 @@ scripts/build-preview.js  builds one self-contained preview file
 
 ## The statute library
 
-`data/statutes.json` holds **106 sections of official Bangla law text** from the government's Laws of Bangladesh website (bdlaws.minlaw.gov.bd):
+`data/laws/` holds **106 sections of official Bangla law text** from the government's Laws of Bangladesh website (bdlaws.minlaw.gov.bd):
 
 | Act | Sections loaded | Issue type |
 |---|---|---|
@@ -95,9 +97,9 @@ scripts/build-preview.js  builds one self-contained preview file
 How it was built:
 
 1. The browser saved the Acts' official pages to `data/source/bdlaws-official-bangla.json`.
-2. `node scripts/import-bdlaws.js` selects the sections above, corrects a few known font-conversion errors on the source site (for example `ৰ` for `ক্ষ`), removes footnote numbers, and writes `data/statutes.json`. The script lists every correction it makes.
+2. `node scripts/import-bdlaws.js` selects the sections above, corrects a few known font-conversion errors on the source site (for example `ৰ` for `ক্ষ`), removes footnote numbers, and writes one file per law to `data/laws/`, plus `data/laws/index.json`. The script lists every correction it makes.
 
-Each section shows an amber **"Official text · team check pending"** badge until a team member checks it. To mark a section checked, compare it with the official page, then fill `verified_by` (name) and `verified_on` (date) in `data/statutes.json`. Re-running the importer keeps these fields.
+Each section shows an amber **"Official text · team check pending"** badge until a team member checks it. To mark a section checked, compare it with the official page, then fill `verified_by` (name) and `verified_on` (date) in that law's file in `data/laws/`. Then run `node scripts/import-bdlaws.js` again: it keeps these fields and updates the counts in the index.
 
 The time-limit notes (`time_limit_en` / `time_limit_bn`) are short plain-language summaries written for the app, marked `time_limit_is_summary`. Check them too.
 
@@ -105,8 +107,8 @@ The official text is in Bangla; `text_en` is empty. The AI explains the law in E
 
 ## Add a new issue type
 
-1. Add an object to `data/issue-types.json` with an `id`, labels and evidence lists.
-2. Add the Act to `ACTS` in `scripts/import-bdlaws.js` (or add entries to `data/statutes.json` by hand) with that `issue_types` value.
+1. Add an object to `data/issue-types.json` with the same fields as the existing topics, and add everyday words for it in `data/search-words/<id>.json`.
+2. Add the Act to `ACTS` in `scripts/import-bdlaws.js` and its official text to the source file, then run the importer. List the Act's id in the topic's `laws`.
 3. Optionally add a sample case to `data/samples.json`.
 
 No code changes are needed.

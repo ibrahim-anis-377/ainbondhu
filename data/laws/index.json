@@ -1,0 +1,50 @@
+[
+  {
+    "id": "748",
+    "code": "prca-1991",
+    "act_name": "Premises Rent Control Act",
+    "act_name_bn": "বাড়ী ভাড়া নিয়ন্ত্রণ আইন",
+    "year": 1991,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 32,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-748.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17.",
+    "topics": [
+      "rent"
+    ]
+  },
+  {
+    "id": "1014",
+    "code": "crpa-2009",
+    "act_name": "Consumer Rights Protection Act",
+    "act_name_bn": "ভোক্তা-অধিকার সংরক্ষণ আইন",
+    "year": 2009,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 35,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1014.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17.",
+    "topics": [
+      "consumer"
+    ]
+  },
+  {
+    "id": "952",
+    "code": "bla-2006",
+    "act_name": "Bangladesh Labour Act",
+    "act_name_bn": "বাংলাদেশ শ্রম আইন",
+    "year": 2006,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 39,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-952.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-11-17.",
+    "topics": [
+      "wages"
+    ]
+  }
+]

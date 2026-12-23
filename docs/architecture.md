@@ -14,7 +14,7 @@ flowchart LR
   A --> V[Verifier<br/>lib/verifier.js]
   A --> L[AI wrapper<br/>lib/llm.js]
   L -- HTTPS, key stays on server --> G[Google Gemini API]
-  R --> D[(data/statutes.json<br/>106 official sections)]
+  R --> D[(data/laws/<br/>106 official sections)]
   V --> D
   A --> SM[(data/samples.json<br/>3 made-up cases)]
 ```

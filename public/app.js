@@ -6,7 +6,7 @@
   var AGENTS = ['intake', 'document', 'triage', 'retrieval', 'risk', 'verifier', 'memo'];
   var ROUTES = ['', 'case', 'samples', 'library', 'help', 'about', 'impact', 'partners', 'how', 'login', 'cases'];
   var MAX_FILE = 3 * 1024 * 1024;
-  var state = { lang: 'en', lib: null, loadError: null, menuOpen: false, c: null, ratings: [] };
+  var state = { lang: 'en', lib: null, sections: {}, acts: {}, loadError: null, menuOpen: false, c: null, ratings: [] };
   var app = document.getElementById('app');
 
   try { var saved = localStorage.getItem('ab_lang'); if (saved === 'bn' || saved === 'en') state.lang = saved; } catch (e) { /* storage unavailable */ }
@@ -62,6 +62,13 @@
     c.savedId = rec.id; c.stage = 'result'; c.fromSaved = true;
     state.c = c; go('case');
   }
+  /* A saved case holds only section ids, so the laws they belong to are fetched before it is opened. */
+  function openSavedCase(id) {
+    var rec = savedCases().filter(function (x) { return x.id === id; })[0]; if (!rec) return;
+    var need = (rec.entryIds || []).map(function (x) { return lawOfSection(x.id); }).filter(Boolean).map(function (l) { return l.id; });
+    state.casesError = null;
+    Promise.all(need.filter(function (x, i) { return need.indexOf(x) === i; }).map(loadAct)).then(function () { if (route() === 'cases') openSaved(id); }, function () { state.casesError = t('law_load_error'); if (route() === 'cases') render(); });
+  }
 
   /* ---------- helpers ---------- */
   function t(key) { var s = window.AB_STRINGS[state.lang]; return (s && s[key]) || window.AB_STRINGS.en[key] || key; }
@@ -71,29 +78,52 @@
   function route() { var r = location.hash.replace(/^#\/?/, '').split('?')[0]; if (r === 'home') r = ''; return ROUTES.indexOf(r) === -1 ? '' : r; }
   function go(r) { if (route() === r) render(); else location.hash = '#' + (r || 'home'); }
   function issueLabel(id) { var it = (state.lib.issue_types || []).filter(function (x) { return x.id === id; })[0]; return it ? L(it, 'label') : id; }
-  function entryById(id) { return (state.lib.statutes || []).filter(function (e) { return e.id === id; })[0]; }
+  function entryById(id) { return state.sections[id]; }
+  function lawOfSection(id) { return state.lib.laws.filter(function (l) { return String(id).indexOf(l.code + '-s') === 0; })[0]; }
+  function keepSections(list) { (list || []).forEach(function (e) { if (!state.sections[e.id]) state.sections[e.id] = e; }); }
+  /* Text with {topics} or {laws} is filled in from the library, so it stays true when topics are added. */
+  function joinList(items) { return items.length < 2 ? items.join('') : items.slice(0, -1).join(', ') + (state.lang === 'bn' ? ' ও ' : ' and ') + items[items.length - 1]; }
+  function fill(text) {
+    return text.replace('{topics}', function () { return joinList(state.lib.issue_types.map(function (x) { return L(x, 'scope'); })); })
+      .replace('{laws}', function () {
+        var laws = state.lib.laws;
+        return laws.length > 6 ? laws.length + ' ' + t('laws_count') : joinList(laws.map(function (l) { return (state.lang === 'en' ? 'the ' : '') + actName(l) + ' ' + (state.lang === 'bn' ? bnDigits(l.year) : l.year); }));
+      });
+  }
+  function bnDigits(n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); }
   function list(items) { return '<ul>' + (items || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
 
   /* ---------- API layer (server, or bundled offline preview) ---------- */
   var OFF = window.AB_OFFLINE || null;
   function apiLibrary() {
-    if (OFF) return Promise.resolve({ live: false, model: null, statutes: OFF.statutes, issue_types: OFF.issue_types, samples: OFF.samples.map(function (s) { var c = Object.assign({}, s); delete c.outputs; return c; }) });
+    if (OFF) return Promise.resolve({ live: false, model: null, laws: OFF.laws, issue_types: OFF.issue_types, samples: OFF.samples.map(function (s) { var c = Object.assign({}, s); delete c.outputs; return c; }) });
     return fetch('api/library').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
+  /* Fetches the sections of one law, once. */
+  function loadAct(id) {
+    if (!state.acts[id]) {
+      state.acts[id] = OFF ? Promise.resolve(OFF.acts[id] || []) : fetch('api/library?act=' + encodeURIComponent(id)).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) { return d.sections; });
+      state.acts[id] = state.acts[id].then(function (list) { keepSections(list); return list; });
+      state.acts[id].catch(function () { delete state.acts[id]; }); // so that it can be tried again
+    }
+    return state.acts[id];
+  }
+  function offlineSections() { return Object.keys(OFF.acts).reduce(function (all, id) { return all.concat(OFF.acts[id]); }, []); }
   function offlineAgent(agent, input) {
+    var statutes = offlineSections();
     var lang = input.lang === 'bn' ? 'bn' : 'en';
     if (agent === 'retrieval') {
-      var hits = window.ABLib.retrieve({ issue_type: input.issue_type, text: input.text }, OFF.statutes, 5);
-      return { entries: hits.map(function (h) { return Object.assign({ score: h.score, matched: h.matched }, OFF.statutes.filter(function (e) { return e.id === h.id; })[0]); }), library_size: OFF.statutes.length };
+      var hits = window.ABLib.retrieve({ issue_type: input.issue_type, text: input.text }, statutes, 5);
+      return { entries: hits.map(function (h) { return Object.assign({ score: h.score, matched: h.matched }, statutes.filter(function (e) { return e.id === h.id; })[0]); }), library_size: statutes.length };
     }
-    if (agent === 'verifier') return window.ABLib.verifyRisks(input.risks, OFF.statutes, input.retrieved_ids);
+    if (agent === 'verifier') return window.ABLib.verifyRisks(input.risks, statutes, input.retrieved_ids, OFF.laws);
     var sample = OFF.samples.filter(function (s) { return s.id === input.sample_id; })[0];
     if (!sample) { var err = new Error(t('need_live')); throw err; }
     var out = JSON.parse(JSON.stringify(sample.outputs[lang][agent]));
     if (agent === 'intake') out.reply_lang = lang;
     if (agent === 'memo') {
       var cited = (input.risks || []).filter(function (r) { return r.verified_citation; }).map(function (r) { return r.citation_id; });
-      var v = window.ABLib.verifyMemo(out, OFF.statutes, cited);
+      var v = window.ABLib.verifyMemo(out, statutes, cited, OFF.laws);
       return { memo: v.memo, removed: v.removed, cited_ids: cited };
     }
     return out;
@@ -164,7 +194,7 @@
       var searchText = [c.text, qa().map(function (p) { return p.a; }).join(' '), c.document ? JSON.stringify(c.document) : ''].join(' ');
       return run('retrieval', { issue_type: triage.issue_type, text: searchText });
     }).then(function (found) {
-      c.entries = found.entries;
+      c.entries = found.entries; keepSections(found.entries);
       return run('risk', Object.assign(base(), { triage: c.triage, retrieved_ids: c.entries.map(function (e) { return e.id; }) }));
     }).then(function (risk) {
       c.rawRiskCount = risk.risks.length;
@@ -240,15 +270,20 @@
     return '<span class="chip red">' + esc(t('unverified')) + '</span>';
   }
   function actName(e) { return state.lang === 'bn' && e.act_name_bn ? e.act_name_bn : e.act_name; }
-  function sectionText(e) { // English text if the team has added one, otherwise the official Bangla text
+  function sectionText(e) { // the official text; in English mode, the team's English text of a Bangla law if there is one
+    if (e.lang === 'en') return '<div class="lawtext" lang="en">' + esc(e.text_en) + '</div>' + (state.lang === 'bn' ? '<p class="small muted" style="margin:.3em 0 0">' + esc(t('official_en_note')) + '</p>' : '');
     var en = state.lang === 'en' && e.text_en;
     return '<div class="lawtext" lang="' + (en ? 'en' : 'bn') + '">' + esc(en ? e.text_en : (e.text_bn || e.text_en)) + '</div>' +
       (state.lang === 'en' && !e.text_en && e.text_bn ? '<p class="small muted" style="margin:.3em 0 0">' + esc(t('official_bn_note')) + '</p>' : '');
   }
+  function sectionLabel(e) {
+    if (e.unit === 'preamble' || e.unit === 'schedule') return t(e.unit) + String(e.section).replace(/^\D+/, ' ').replace(/\s+$/, '');
+    return t(e.unit === 'article' ? 'article' : 'section') + ' ' + e.section;
+  }
   function entryCard(e, extra) {
     var url = safeUrl(e.source_url);
-    return '<div class="cite"><div class="row"><strong>' + esc(actName(e)) + ', ' + esc(e.year) + ' · ' + esc(t('section')) + ' ' + esc(e.section) + '</strong> ' + badge(e) + '</div>' +
-      '<div lang="bn">' + esc(e.heading) + '</div>' + (extra || '') +
+    return '<div class="cite"><div class="row"><strong>' + esc(actName(e)) + ', ' + esc(e.year) + ' · ' + esc(sectionLabel(e)) + '</strong> ' + badge(e) + '</div>' +
+      '<div lang="' + (e.lang === 'en' ? 'en' : 'bn') + '">' + esc(e.heading) + '</div>' + (extra || '') +
       '<div class="small muted">' + (e.verified_by ? esc(t('verified_by')) + ': ' + esc(e.verified_by) + (e.verified_on ? ' (' + esc(e.verified_on) + ')' : '') + ' · ' : '') +
       (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('source')) + '</a>' : '') + '</div></div>';
   }
@@ -274,7 +309,7 @@
 
   /* Official national helplines (checked 19 November 2026). */
   var HELPLINES = [
-    { num: '999', key: 'hl_999' }, { num: '109', key: 'hl_109' }, { num: '1098', key: 'hl_1098' }, { num: '16430', key: 'hl_16430' }
+    { num: '999', key: 'hl_999' }, { num: '109', key: 'hl_109' }, { num: '1098', key: 'hl_1098' }, { id: 'legal_aid', num: '16430', key: 'hl_16430' }
   ];
   var TOPIC_LINES = { violence: ['999', '109', '1098', '16430'], family: ['16430', '109'], land: ['16430'], police: ['16430', '999'], other: ['16430'] };
   function helplineList(nums) {
@@ -328,7 +363,7 @@
     if (c.stage === 'oos') {
       var topic = (c.triage && c.triage.topic) || 'other';
       return head + (c.triage && c.triage.danger ? dangerBanner() : '') +
-        '<div class="card"><h2>' + esc(t('oos_' + topic + '_title')) + '</h2><p>' + esc(t('oos_' + topic + '_text')) + '</p>' +
+        '<div class="card"><h2>' + esc(t('oos_' + topic + '_title')) + '</h2><p>' + esc(fill(t('oos_' + topic + '_text'))) + '</p>' +
         '<h3>' + esc(t('oos_steps')) + '</h3>' + list(t('oos_' + topic + '_steps').split('|')) +
         '<h3>' + esc(t('hl_title')) + '</h3>' + helplineList(TOPIC_LINES[topic] || TOPIC_LINES.other) +
         '<p class="small muted">' + esc(t('hl_note')) + '</p><a class="btn" href="#help">' + esc(t('go_help')) + '</a></div>' + restart;
@@ -387,21 +422,31 @@
         '<button class="btn" data-act="sample" data-id="' + esc(s.id) + '">' + esc(t('run_sample')) + '</button></div>';
     }).join('');
   }
+  /* The Library page lists the laws; the sections of a law are loaded when it is opened. */
+  state.openActs = {}; state.actErrors = {}; state.actSections = {};
+  function openAct(id) {
+    state.openActs[id] = true;
+    if (!state.actSections[id]) { fillAct(id); loadAct(id).then(function (list) { state.actSections[id] = list; fillAct(id); }, function () { state.actErrors[id] = true; fillAct(id); }); }
+  }
+  function fillAct(id) { var el = document.querySelector('[data-law="' + id + '"] .inner'); if (el) el.innerHTML = actBody(id); }
+  function actBody(id) {
+    var law = state.lib.laws.filter(function (l) { return l.id === id; })[0], list = state.actSections[id];
+    var note = law.source_note ? '<p class="small muted">' + esc(law.source_note) + '</p>' : '';
+    if (list) return note + list.map(function (e) {
+      return '<div class="card flat">' + entryCard(e, '<div style="margin:.6em 0">' + sectionText(e) + '</div>' + (L(e, 'time_limit') ? '<p class="small"><strong>' + esc(t('deadline_title')) + ':</strong> ' + esc(L(e, 'time_limit')) + '</p>' : '')) + '</div>';
+    }).join('');
+    if (state.actErrors[id]) return note + '<div class="banner err" role="alert">' + esc(t('law_load_error')) + '</div><button class="btn small" data-act="retry-act" data-id="' + esc(id) + '">' + esc(t('retry')) + '</button>';
+    return note + '<p class="muted" role="status">' + esc(t('law_loading')) + '</p>';
+  }
   function pageLibrary() {
-    var all = state.lib.statutes || [];
-    var checked = all.filter(function (e) { return e.verified_by; }).length;
-    var acts = [];
-    all.forEach(function (e) { var a = acts.filter(function (x) { return x.name === e.act_name; })[0]; if (!a) acts.push(a = { name: e.act_name, list: [] }); a.list.push(e); });
+    var laws = state.lib.laws, sum = function (key) { return laws.reduce(function (n, l) { return n + l[key]; }, 0); };
+    var all = sum('section_count'), checked = sum('verified_count');
     return '<h1>' + esc(t('library_title')) + '</h1><p>' + esc(t('library_intro')) + '</p>' +
-      '<p><span class="chip">' + all.length + ' ' + esc(t('library_count')) + '</span> <span class="chip green">' + esc(t('verified')) + ': ' + checked + '</span> <span class="chip amber">' + esc(t('official_pending')) + ': ' + (all.length - checked) + '</span></p>' +
-      (checked < all.length ? '<div class="banner demo">' + esc(t('library_unverified_warn')) + '</div>' : '') +
-      acts.map(function (a) {
-        var first = a.list[0];
-        return '<details class="act"><summary>' + esc(actName(first)) + ', ' + esc(first.year) + ' <span class="chip grey">' + a.list.length + ' ' + esc(t('library_count')) + '</span> <span class="chip">' + (first.issue_types || []).map(issueLabel).map(esc).join(', ') + '</span></summary><div class="inner">' +
-          (first.source_note ? '<p class="small muted">' + esc(first.source_note.replace(/ \d+ known.*$/, '')) + '</p>' : '') +
-          a.list.map(function (e) {
-            return '<div class="card flat">' + entryCard(e, '<div style="margin:.6em 0">' + sectionText(e) + '</div>' + (L(e, 'time_limit') ? '<p class="small"><strong>' + esc(t('deadline_title')) + ':</strong> ' + esc(L(e, 'time_limit')) + '</p>' : '')) + '</div>';
-          }).join('') + '</div></details>';
+      '<p><span class="chip">' + all + ' ' + esc(t('library_count')) + '</span> <span class="chip green">' + esc(t('verified')) + ': ' + checked + '</span> <span class="chip amber">' + esc(t('official_pending')) + ': ' + (all - checked) + '</span></p>' +
+      (checked < all ? '<div class="banner demo">' + esc(t('library_unverified_warn')) + '</div>' : '') +
+      laws.map(function (l) {
+        return '<details class="act" data-law="' + esc(l.id) + '"' + (state.openActs[l.id] ? ' open' : '') + '><summary>' + esc(actName(l)) + ', ' + esc(l.year) + ' <span class="chip grey">' + l.section_count + ' ' + esc(t('library_count')) + '</span> <span class="chip">' + (l.topics || []).map(issueLabel).map(esc).join(', ') + '</span></summary><div class="inner">' +
+          (state.openActs[l.id] ? actBody(l.id) : '') + '</div></details>';
       }).join('');
   }
   function pageHelp() {
@@ -409,7 +454,7 @@
       return '<div class="card"><p><span class="chip amber">' + esc(t('help_verify')) + '</span></p><h2>' + esc(t('help_' + n)) + '</h2><p style="margin:0">' + esc(t('help_' + n + 'd')) + '</p></div>';
     }).join('') + '<div class="card flat"><h2>' + esc(t('help_bring')) + '</h2><p style="margin:0">' + esc(t('help_bring_d')) + '</p></div>';
   }
-  function pageStatic(key, titleKey) { return '<h1>' + esc(t(titleKey)) + '</h1><div class="card">' + (window.AB_PAGES[key][state.lang] || window.AB_PAGES[key].en) + '</div>'; }
+  function pageStatic(key, titleKey) { return '<h1>' + esc(t(titleKey)) + '</h1><div class="card">' + fill(window.AB_PAGES[key][state.lang] || window.AB_PAGES[key].en) + '</div>'; }
   function pageImpact() {
     var demo = { cases: 128, rating: '4.3 / 5', by: { rent: 52, wages: 41, consumer: 35 } }; // sample numbers, labelled as demo data
     var max = Math.max.apply(null, Object.keys(demo.by).map(function (k) { return demo.by[k]; }));
@@ -476,7 +521,7 @@
     if (!state.user) return '<h1>' + esc(t('nav_cases')) + '</h1><div class="card"><p>' + esc(t('cases_need_login')) + '</p><a class="btn" href="#login">' + esc(t('nav_login')) + '</a></div>';
     var list = savedCases();
     var fmt = function (iso) { try { return new Date(iso).toLocaleString(state.lang === 'bn' ? 'bn-BD' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso; } };
-    return '<h1>' + esc(t('nav_cases')) + '</h1><p class="muted">' + esc(t('cases_intro')) + ' <strong>' + esc(maskPhone(state.user.phone)) + '</strong></p>' +
+    return '<h1>' + esc(t('nav_cases')) + '</h1><p class="muted">' + esc(t('cases_intro')) + ' <strong>' + esc(maskPhone(state.user.phone)) + '</strong></p>' + (state.casesError ? '<div class="banner err" role="alert">' + esc(state.casesError) + '</div>' : '') +
       (list.length ? list.map(function (x) {
         var urg = x.triage ? { low: 'green', medium: 'amber', high: 'red' }[x.triage.urgency] : 'grey';
         return '<div class="card"><p><span class="chip">' + esc(issueLabel(x.triage ? x.triage.issue_type : '')) + '</span> <span class="chip ' + urg + '">' + esc(t('urgency')) + ': ' + esc(t('u_' + (x.triage ? x.triage.urgency : 'medium'))) + '</span></p>' +
@@ -540,7 +585,8 @@
     else if (act === 'guest') { setGuest(true); render(); window.scrollTo(0, 0); }
     else if (act === 'login-to-save') { var dd = document.getElementById('draft'); if (dd && state.c.memo) state.c.memo.draft_complaint = dd.innerText; state.pendingSave = state.c; go('login'); }
     else if (act === 'save-case') { var ok = saveCase(state.c); state.c.autoSaved = ok; state.c.fromSaved = false; render(); }
-    else if (act === 'open-case') openSaved(el.getAttribute('data-id'));
+    else if (act === 'open-case') openSavedCase(el.getAttribute('data-id'));
+    else if (act === 'retry-act') { delete state.actErrors[el.getAttribute('data-id')]; openAct(el.getAttribute('data-id')); }
     else if (act === 'del-case') { var id = el.getAttribute('data-id'); store.set(casesKey(), savedCases().filter(function (x) { return x.id !== id; })); render(); }
     else if (act === 'del-all') { store.del(casesKey()); render(); }
     else if (act === 'rate') { var v = Number(el.getAttribute('data-v')); state.c.rated = v; state.ratings.push(v); if (state.user && state.c.savedId) saveCase(state.c); var d = document.getElementById('draft'); if (d) state.c.memo.draft_complaint = d.innerText; render(); }
@@ -552,6 +598,11 @@
   });
   app.addEventListener('change', function (ev) { if (ev.target.id === 'file' && ev.target.files[0]) readFile(ev.target.files[0]); });
   app.addEventListener('input', function (ev) { if (ev.target.id === 'case-text' && state.c && state.c.sample_id && ev.target.value.trim() !== (L(sampleById(state.c.sample_id) || {}, 'text') || '').trim() && state.lib.live) state.c.sample_id = null; });
-  window.addEventListener('hashchange', function () { state.menuOpen = false; render(); var m = document.getElementById('main'); if (m) m.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+  // The sections of a law are fetched when it is opened on the Library page. "toggle" does not bubble, so listen on the way down.
+  app.addEventListener('toggle', function (ev) {
+    var id = ev.target.getAttribute && ev.target.getAttribute('data-law'); if (!id) return;
+    if (ev.target.open) { if (!state.openActs[id]) openAct(id); } else delete state.openActs[id];
+  }, true);
+  window.addEventListener('hashchange', function () { state.menuOpen = false; state.casesError = null; render(); var m = document.getElementById('main'); if (m) m.focus({ preventScroll: true }); window.scrollTo(0, 0); });
   load();
 })();

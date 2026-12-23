@@ -4,7 +4,7 @@ delete process.env.GEMINI_API_KEY; // tests run in demo mode
 const { retrieve } = require('../lib/retrieval');
 const { verifyRisks, verifyMemo } = require('../lib/verifier');
 const { runAgent, library } = require('../lib/agents');
-const statutes = require('../data/statutes.json');
+const statutes = require('../lib/store').all();
 const samples = require('../data/samples.json');
 
 test('retrieval finds the right official sections from English, Bangla and Banglish', () => {

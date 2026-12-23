@@ -8,7 +8,8 @@ The backend is plain Node.js (version 18 or newer) with **no npm dependencies**.
 |---|---|
 | `server.js` | Local development server: serves `public/`, routes the API, loads `.env`. Not used on Vercel |
 | `api/agent.js` | `POST /api/agent`: runs one agent |
-| `api/library.js` | `GET /api/library`: statute library, issue types, sample cases, live-AI status |
+| `api/library.js` | `GET /api/library`: list of laws, topics, sample cases, live-AI status. With `?act=<id>`: the sections of one law |
+| `lib/store.js` | Reads the statute library from `data/laws/`, one law at a time |
 | `lib/agents.js` | The seven agents, their prompts, input checks and output clean-up |
 | `lib/llm.js` | Gemini API wrapper: model order, retries, time limits, JSON parsing |
 | `lib/retrieval.js` | Retrieval agent (plain code). Also runs in the browser for the offline preview |
@@ -24,13 +25,17 @@ Returns everything the browser needs to draw the pages:
 {
   "live": true,
   "model": "gemini-3.5-flash-lite",
-  "statutes": [ { "id": "prca-1991-s10", "act_name": "Premises Rent Control Act", "section": "10", "text_bn": "...", "...": "..." } ],
+  "laws": [ { "id": "748", "code": "prca-1991", "act_name": "Premises Rent Control Act", "lang": "bn", "section_count": 32, "topics": ["rent"], "...": "..." } ],
   "issue_types": [ { "id": "rent", "label_en": "House rent dispute", "label_bn": "...", "evidence_en": ["..."] } ],
   "samples": [ { "id": "sample-rent", "title_en": "...", "document_text": "...", "demo_answers": { "en": ["..."], "bn": ["..."] } } ]
 }
 ```
 
 The prepared outputs of the sample cases are not sent; only the server uses them.
+
+### `GET /api/library?act=748`
+
+Returns the sections of one law: `{ "id": "748", "sections": [ ... ] }`. Only ids in `data/laws/index.json` are accepted; anything else gets a 404.
 
 ### `POST /api/agent`
 
