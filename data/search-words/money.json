@@ -49,10 +49,11 @@
     "জরিমানা": ["penalty"],
     "admit": ["acknowledgement"],
     "স্বীকার": ["acknowledgement"],
-    "where": ["instituted","jurisdiction"],
+    "where": ["instituted","jurisdiction","reside"],
     "কোথায়": ["instituted","jurisdiction"],
     "court": ["suits"],
     "mamla": ["suit"],
-    "মামলা": ["suit"]
+    "মামলা": ["suit"],
+    "file": ["reside","instituted"]
   }
 }

@@ -174,3 +174,106 @@ Three made-up cases were added (land fenced off by a neighbour, an unregistered 
 ### Sample cases
 
 Two made-up cases were added (a brother arrested, and a theft that the police did not record).
+
+## Group E: online harm (23 December 2026)
+
+### Key sections
+
+| Topic | Section | Why it is a key section |
+|---|---|---|
+| Online abuse | [Cyber Protection Act 25](https://bdlaws.minlaw.gov.bd/act-details-1710.html) | Blackmail, sexual harassment and threats to publish private pictures |
+| Online abuse | Cyber Protection Act 40 | Who can complain, and what to do if the police station refuses |
+| Online abuse | [Pornography Control Act 8](https://bdlaws.minlaw.gov.bd/act-details-1091.html) | Punishments, including for blackmail with private pictures |
+| Personal data | [Personal Data Protection Act 1](https://bdlaws.minlaw.gov.bd/act-details-1692.html) | Which sections have not started yet |
+| Personal data | Personal Data Protection Act 5 | What makes consent valid |
+| Personal data | Personal Data Protection Act 13 | Taking back consent and asking for deletion |
+
+### Time limits
+
+| Section | Summary to check |
+|---|---|
+| Personal Data Protection Act 23 and 31 to 35 | A note that these sections start only on a date the government will announce |
+
+### Questions for a lawyer
+
+1. **Data protection complaints.** Section 1 says that sections 23 and 31 to 35 (complaints, fines and compensation) start later, at least eighteen months after publication. Have they started? Until then the app writes a letter to the company, not a complaint to an authority.
+2. **Two laws on private pictures.** The Cyber Protection Act and the Pornography Control Act can both apply. Is the app right to show both?
+3. **Section 20 of the Cyber Protection Act** was removed by a 2026 amendment (1728). It is already gone from the page of the main law.
+4. **Users under 18.** Is the advice to tell one trusted person, and to call the child helpline, right for a child who is being blackmailed?
+
+### Sample cases
+
+Two made-up cases were added (a threat to post private photos, and a loan app that shared phone contacts).
+
+## Group F: money (23 December 2026)
+
+### Key sections
+
+| Topic | Section | Why it is a key section |
+|---|---|---|
+| Money | [Negotiable Instruments Act 138](https://bdlaws.minlaw.gov.bd/act-details-46.html) | Bounced cheques and the written notice |
+| Money | Negotiable Instruments Act 141 | The complaint to the court |
+| Money | [Contract Act 73](https://bdlaws.minlaw.gov.bd/act-details-26.html) | Compensation when a contract is broken |
+| Money | [Limitation Act 3](https://bdlaws.minlaw.gov.bd/act-details-88.html) | A case filed too late is dismissed |
+
+### Time limits
+
+| Section | Summary to check |
+|---|---|
+| Negotiable Instruments Act 138 | Notice within thirty days of the bank's information, then thirty days to pay |
+| Negotiable Instruments Act 141 | Complaint within one month after the time to pay ends |
+| [Money Loan Court Act 19](https://bdlaws.minlaw.gov.bd/act-details-901.html) | 30 days to ask to set aside a decree made in the borrower's absence |
+| Money Loan Court Act 41 | Appeal within 60 days above 50 lakh taka, or 30 days at 50 lakh taka or less |
+
+### Questions for a lawyer
+
+1. **The list of time limits is missing.** The loaded page of the Limitation Act does not include its schedule, which holds the actual periods. The app cannot tell a user how long they have for a money case. Please add the schedule from an official copy.
+2. **The Orders of the Code of Civil Procedure are missing.** The loaded [page](https://bdlaws.minlaw.gov.bd/act-details-86.html) has the sections only. Nine changes made by a 2026 amendment (1665) are in the Orders, so they are not in the app.
+3. **Bounced cheques.** The 2026 amendment (1694) is already on the page of the main law. Please confirm the 5 lakh taka line between the Magistrate and the Joint Sessions Judge in section 141.
+4. **Informal lenders.** The app has no law on high interest charged by private lenders. Which law should be added?
+
+### Sample case
+
+One made-up case was added (a bounced cheque for a loan to a friend).
+
+## Group G: everyday rights (23 December 2026)
+
+### Key sections
+
+| Topic | Section | Why it is a key section |
+|---|---|---|
+| Working abroad | [Overseas Employment and Migrants Act 28, 31 and 41](https://bdlaws.minlaw.gov.bd/act-details-1131.html) | Civil case, false promises and kept passports, complaint to the government |
+| Trafficking | [Human Trafficking and Migrant Smuggling Act 5, 28 and 50](https://bdlaws.minlaw.gov.bd/act-details-1684.html) | What trafficking is, who can complain, bringing a victim home |
+| Road accidents | [Road Transport Act 52, 59 and 105](https://bdlaws.minlaw.gov.bd/act-details-1262.html) | The assistance fund, how to apply, careless driving |
+| Village court | [Village Courts Act 3, 4 and 6ক](https://bdlaws.minlaw.gov.bd/act-details-938.html) | Which cases it hears, how to apply, how long you have |
+| Right to information | [Right to Information Act 8, 9, 24 and 25](https://bdlaws.minlaw.gov.bd/act-details-1011.html) | Request, time to answer, appeal, complaint |
+| Birth registration | [Births and Deaths Registration Act 8, 13, 15 and 20](https://bdlaws.minlaw.gov.bd/act-details-921.html) | Reporting, late registration, corrections, appeal |
+| Disability | [Rights of Persons with Disabilities Act 16, 31 and 36](https://bdlaws.minlaw.gov.bd/act-details-1126.html) | Rights, ID card, discrimination and compensation |
+
+### Time limits
+
+| Section | Summary to check |
+|---|---|
+| Overseas Employment and Migrants Act 41 | Investigation within 30 working days, settlement within 3 months after that |
+| Village Courts Act 6ক | 30 days for criminal matters, 60 days for civil ones, except possession of land |
+| Village Courts Act 8 | Appeal within thirty days when the vote was three to two |
+| Right to Information Act 9 | 20 working days, or 30 if more than one office is involved |
+| Right to Information Act 24 and 25 | 30 days to appeal, and 30 days to complain to the Commission |
+| Births and Deaths Registration Act 8 | 45 days to report a birth or a death |
+| Births and Deaths Registration Act 20 | 30 days to appeal |
+
+### Questions for a lawyer
+
+1. **Village court schedule.** The list of cases the court hears is in a schedule that is not on the loaded page. A 2024 amendment (1488) changed it and raised the limit to 3 lakh taka. The app shows the 3 lakh taka limit from section 7, but not the list. Please add the schedule.
+2. **Road accident fund.** Section 59 says there is a time limit, but the limit is in the rules, not in the Act. The app tells users to ask BRTA. What is the limit?
+3. **Trafficking.** The 2026 Act replaced the 2012 one. Are its tribunals working yet?
+4. **Working abroad.** The changes made by the 2023 and 2026 amendments (1459 and 1671) are already on the page of the main law.
+5. **Laws with an announced start date.** Some laws say that the government will announce when they start: 232, 305, 834, 1063, 1105, 1119, 1127, 1276 and 1692. Please confirm that each one is in force.
+
+### Safety choices to approve
+
+For trafficking, the app shows helplines first, writes private notes and never a message to the person who may have done it. It does not save the case on the device unless the user chooses to.
+
+### Sample cases
+
+Seven made-up cases were added, one for each topic.

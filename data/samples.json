@@ -3903,5 +3903,1304 @@
         }
       }
     }
+  },
+  {
+    "id": "sample-migration",
+    "issue_type": "migration",
+    "title_en": "Agent took money for a job abroad",
+    "title_bn": "বিদেশে চাকরির নামে টাকা নিয়েছে",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "An agent took 4 lakh taka and my passport for a factory job abroad. He said I would fly in two months. It has been four months and he keeps giving new dates. How do I get my money and passport back?",
+    "text_bn": "এক এজেন্ট বিদেশে কারখানায় চাকরির জন্য ৪ লাখ টাকা ও আমার পাসপোর্ট নিয়েছে। বলেছিল দুই মাসে ফ্লাইট। চার মাস হলো, শুধু নতুন তারিখ দেয়। টাকা আর পাসপোর্ট কীভাবে ফেরত পাব?",
+    "document_name": "sample-money-receipt.txt",
+    "document_text": "MONEY RECEIPT (SAMPLE - MADE-UP DETAILS)\nExample Overseas, Cumilla\nDate: 5 August 2026\nReceived from: Mr. Rashed Example\nAmount: BDT 400,000\nFor: factory job and visa, monthly pay 60,000 taka\nPassport kept by office until travel.\nFlight: within 60 days.",
+    "demo_answers": {
+      "en": [
+        "I do not know.",
+        "No, only the receipt."
+      ],
+      "bn": [
+        "জানি না।",
+        "না, শুধু রসিদ।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Money receipt",
+          "text_excerpt": "BDT 400,000 received for a factory job and visa. Flight promised within 60 days.",
+          "key_terms": {
+            "parties": [
+              "Example Overseas (Agent)",
+              "Rashed Example (Worker)"
+            ],
+            "amounts": [
+              "BDT 400,000",
+              "60,000 taka per month promised"
+            ],
+            "dates": [
+              "5 August 2026"
+            ],
+            "obligations": [
+              "Flight within 60 days",
+              "Office keeps the passport"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "An agent took BDT 400,000 and a passport for a job abroad, but the flight never came.",
+          "questions": [
+            "Does the agent have a licence?",
+            "Do you have a job contract?"
+          ]
+        },
+        "triage": {
+          "issue_type": "migration",
+          "urgency": "high",
+          "urgency_reason": "The agent still has your passport.",
+          "unknowns": [
+            "Whether the agent has a licence",
+            "Whether a visa was ever issued"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "Money taken on a false promise",
+              "what_it_says": "The receipt promised a flight within 60 days of 5 August 2026.",
+              "why_it_matters": "Section 31 of the Overseas Employment and Migrants Act makes it an offence to take money by falsely promising a job abroad. Whether the promise was false has to be proved.",
+              "citation_id": "oema-2013-s31",
+              "quote": "মিথ্যা আশ্বাস প্রদান করিয়া কোন অর্থ",
+              "confidence": "high"
+            },
+            {
+              "title": "They are keeping your passport",
+              "what_it_says": "The receipt says the office keeps the passport.",
+              "why_it_matters": "Section 31 also covers keeping a worker's passport without a lawful reason.",
+              "citation_id": "oema-2013-s31",
+              "quote": "পাসপোর্ট, ভিসা বা অভিবাসন সংক্রান্ত কাগজপত্র বৈধ কারণ ব্যতীত আটকাইয়া",
+              "confidence": "high"
+            },
+            {
+              "title": "You can complain to the government",
+              "what_it_says": "No complaint has been made yet.",
+              "why_it_matters": "Section 41 lets you complain about fraud or money taken unlawfully. The investigation must finish within 30 working days. You keep the right to file a case.",
+              "citation_id": "oema-2013-s41",
+              "quote": "অনধিক ৩০ (ত্রিশ) কার্য দিবসের মধ্যে",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A worker paid BDT 400,000 on 5 August 2026 for a job abroad. The promised flight did not come and the office holds the passport.",
+          "facts": [
+            "BDT 400,000 was paid on 5 August 2026.",
+            "The promised flight date has passed.",
+            "No flight or contract was given.",
+            "The office has the passport."
+          ],
+          "next_steps": [
+            "Do not pay any more money.",
+            "Ask the manpower bureau (BMET) whether the agent has a licence.",
+            "Send a written complaint with the receipt.",
+            "Ask a legal aid provider about a case."
+          ],
+          "draft_complaint": "To: The government office that handles overseas employment complaints\n\nSubject: Complaint against Example Overseas\n\nOn 5 August 2026, Example Overseas, Cumilla, took BDT 400,000 from me for a factory job abroad and kept my passport. The flight date promised in the receipt has passed. I have received no flight, visa or contract.\n\nPlease investigate and help me get back my money and passport. A copy of the receipt is attached.\n\nRashed Example\n[Address and phone number]\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "টাকার রসিদ",
+          "text_excerpt": "কারখানার চাকরি ও ভিসার জন্য ৪,০০,০০০ টাকা গ্রহণ। ৬০ দিনের মধ্যে ফ্লাইটের কথা।",
+          "key_terms": {
+            "parties": [
+              "উদাহরণ ওভারসিজ (এজেন্ট)",
+              "রাশেদ উদাহরণ (কর্মী)"
+            ],
+            "amounts": [
+              "৪,০০,০০০ টাকা",
+              "মাসে ৬০,০০০ টাকার প্রতিশ্রুতি"
+            ],
+            "dates": [
+              "৫ আগস্ট ২০২৬"
+            ],
+            "obligations": [
+              "৬০ দিনের মধ্যে ফ্লাইট",
+              "অফিস পাসপোর্ট রাখবে"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "এজেন্ট বিদেশে চাকরির জন্য ৪,০০,০০০ টাকা ও পাসপোর্ট নিয়েছে, কিন্তু ফ্লাইট হয়নি।",
+          "questions": [
+            "এজেন্টের লাইসেন্স আছে?",
+            "চাকরির চুক্তি আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "migration",
+          "urgency": "high",
+          "urgency_reason": "এজেন্টের কাছে এখনো আপনার পাসপোর্ট।",
+          "unknowns": [
+            "এজেন্টের লাইসেন্স আছে কি না",
+            "আদৌ ভিসা হয়েছিল কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "মিথ্যা আশ্বাসে টাকা নেওয়া",
+              "what_it_says": "রসিদে ৫ আগস্ট ২০২৬ থেকে ৬০ দিনের মধ্যে ফ্লাইটের কথা ছিল।",
+              "why_it_matters": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইনের ধারা ৩১ অনুযায়ী বিদেশে চাকরির মিথ্যা আশ্বাস দিয়ে টাকা নেওয়া অপরাধ। আশ্বাস মিথ্যা ছিল কি না তা প্রমাণ করতে হবে।",
+              "citation_id": "oema-2013-s31",
+              "quote": "মিথ্যা আশ্বাস প্রদান করিয়া কোন অর্থ",
+              "confidence": "high"
+            },
+            {
+              "title": "তারা পাসপোর্ট আটকে রেখেছে",
+              "what_it_says": "রসিদে লেখা অফিস পাসপোর্ট রাখবে।",
+              "why_it_matters": "বৈধ কারণ ছাড়া কর্মীর পাসপোর্ট আটকে রাখাও ধারা ৩১-এ পড়ে।",
+              "citation_id": "oema-2013-s31",
+              "quote": "পাসপোর্ট, ভিসা বা অভিবাসন সংক্রান্ত কাগজপত্র বৈধ কারণ ব্যতীত আটকাইয়া",
+              "confidence": "high"
+            },
+            {
+              "title": "সরকারের কাছে অভিযোগ করা যায়",
+              "what_it_says": "এখনো অভিযোগ করা হয়নি।",
+              "why_it_matters": "ধারা ৪১ অনুযায়ী প্রতারণা বা অবৈধভাবে টাকা নেওয়ার অভিযোগ করা যায়। ৩০ কার্যদিবসের মধ্যে তদন্ত শেষ করতে হবে। মামলা করার অধিকারও থাকে।",
+              "citation_id": "oema-2013-s41",
+              "quote": "অনধিক ৩০ (ত্রিশ) কার্য দিবসের মধ্যে",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "একজন কর্মী ৫ আগস্ট ২০২৬ বিদেশে চাকরির জন্য ৪,০০,০০০ টাকা দেন। ফ্লাইট হয়নি এবং পাসপোর্ট অফিসের কাছে।",
+          "facts": [
+            "৫ আগস্ট ২০২৬ ৪,০০,০০০ টাকা দেওয়া হয়।",
+            "ফ্লাইটের প্রতিশ্রুত সময় পার হয়েছে।",
+            "ফ্লাইট বা চুক্তি কিছুই দেওয়া হয়নি।",
+            "পাসপোর্ট অফিসের কাছে।"
+          ],
+          "next_steps": [
+            "আর কোনো টাকা দেবেন না।",
+            "জনশক্তি ব্যুরোতে (বিএমইটি) জিজ্ঞেস করুন এজেন্টের লাইসেন্স আছে কি না।",
+            "রসিদসহ লিখিত অভিযোগ দিন।",
+            "মামলার বিষয়ে আইনি সহায়তা প্রদানকারীকে জিজ্ঞেস করুন।"
+          ],
+          "draft_complaint": "বরাবর: বৈদেশিক কর্মসংস্থানের অভিযোগ দেখেন এমন সরকারি দপ্তর\n\nবিষয়: উদাহরণ ওভারসিজের বিরুদ্ধে অভিযোগ\n\n৫ আগস্ট ২০২৬ কুমিল্লার উদাহরণ ওভারসিজ বিদেশে কারখানার চাকরির জন্য আমার কাছ থেকে ৪,০০,০০০ টাকা নেয় এবং পাসপোর্ট রেখে দেয়। রসিদে লেখা ফ্লাইটের সময় পার হয়ে গেছে। আমি ফ্লাইট, ভিসা বা চুক্তি পাইনি।\n\nতদন্ত করে টাকা ও পাসপোর্ট ফেরত পেতে সাহায্য করুন। রসিদের কপি সংযুক্ত।\n\nরাশেদ উদাহরণ\n[ঠিকানা ও ফোন নম্বর]\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-trafficking",
+    "issue_type": "trafficking",
+    "title_en": "Sister locked in a house abroad",
+    "title_bn": "বিদেশে বোনকে ঘরে আটকে রেখেছে",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My sister went abroad for housework. She sent a voice note that she was sold to a house, they locked her in and took her passport. She gets no pay. The man who sent her lives in our village and we are afraid of him. How can we bring her back?",
+    "text_bn": "আমার বোন গৃহকর্মীর কাজে বিদেশে গেছে। ভয়েস নোটে বলেছে তাকে এক বাড়িতে বিক্রি করা হয়েছে, তালা দিয়ে রাখে, পাসপোর্ট নিয়ে গেছে। বেতন দেয় না। যে লোক পাঠিয়েছে সে আমাদের গ্রামে থাকে, আমরা ভয় পাই। কীভাবে ফিরিয়ে আনব?",
+    "document_name": "sample-voice-note.txt",
+    "document_text": "VOICE NOTE, WRITTEN DOWN (SAMPLE - MADE-UP DETAILS)\nReceived: 18 December 2026\n\"They took my passport. The man who brought us sold us to this house. They lock the door and I work all day without pay. They hit another girl. Please get me out.\"",
+    "demo_answers": {
+      "en": [
+        "We know the city and have a map location she sent.",
+        "Yes, they hit another girl.",
+        "Only at night."
+      ],
+      "bn": [
+        "শহর জানি, ম্যাপের লোকেশনও পাঠিয়েছে।",
+        "হ্যাঁ, আরেক মেয়েকে মেরেছে।",
+        "শুধু রাতে।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Voice note, written down",
+          "text_excerpt": "The speaker says she was sold, is locked in, works without pay and has no passport.",
+          "key_terms": {
+            "parties": [
+              "Speaker (sister)",
+              "The man who brought them"
+            ],
+            "amounts": [],
+            "dates": [
+              "18 December 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A woman abroad says she was sold, locked in and made to work without pay.",
+          "questions": [
+            "Do you know where she is?",
+            "Is she in danger now?",
+            "Can you safely message her?"
+          ]
+        },
+        "triage": {
+          "issue_type": "trafficking",
+          "urgency": "high",
+          "urgency_reason": "She is locked in and another person was hit.",
+          "unknowns": [
+            "The name of the house owner",
+            "Whether the embassy knows about her"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "This may be human trafficking",
+              "what_it_says": "The voice note: \"sold us to this house\" and \"they lock the door\".",
+              "why_it_matters": "Section 5 of the 2026 trafficking law covers tricking, selling or holding a person to exploit their work, inside or outside Bangladesh.",
+              "citation_id": "htms-2026-s5",
+              "quote": "প্রতারণা করিয়া",
+              "confidence": "high"
+            },
+            {
+              "title": "She needs help to come home",
+              "what_it_says": "She is abroad and her passport was taken.",
+              "why_it_matters": "Section 50 says the government starts the process to bring back a Bangladeshi identified as a trafficking victim, with the help of the embassy.",
+              "citation_id": "htms-2026-s50",
+              "quote": "বাংলাদেশে ফেরত আনিবার প্রক্রিয়ার",
+              "confidence": "high"
+            },
+            {
+              "title": "Anyone can report it, and names are protected",
+              "what_it_says": "You are afraid of the man who sent her.",
+              "why_it_matters": "Section 28 lets any person complain at a police station or the Tribunal. The police must give the needed protection and normally keep the name secret.",
+              "citation_id": "htms-2026-s28",
+              "quote": "থানায় অথবা ট্রাইব্যুনালে",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A woman working abroad reports being sold to a house, locked in and unpaid. Her passport was taken.",
+          "facts": [
+            "The voice note came on 18 December 2026.",
+            "She says she was sold and is locked in.",
+            "Her passport was taken.",
+            "The family has a map location.",
+            "The man who sent her lives in their village."
+          ],
+          "next_steps": [
+            "Contact the Bangladesh embassy in that country and give her location.",
+            "Do not warn or argue with the man who sent her.",
+            "Message her only when she says it is safe.",
+            "Call 999 if you are in danger now, or 109 for support.",
+            "Contact a legal aid provider and check any time limit with them."
+          ],
+          "draft_complaint": "NOTES FOR THE EMBASSY AND MY LEGAL AID WORKER\n- Who: my sister, [name and age]\n- Where: [city and map location]\n- What she said on 18 December 2026: sold to a house, locked in, no pay, passport taken.\n- Danger: another girl was hit.\n- Who sent her: [name and address]\n- Safe time to message her: at night only\n- Papers we have: [passport copy, visa, ticket]\n- Safe way to reach me: [number and time]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "ভয়েস নোটের লেখা",
+          "text_excerpt": "বক্তা বলছেন তাঁকে বিক্রি করা হয়েছে, আটকে রাখে, বেতন ছাড়া কাজ করায় এবং পাসপোর্ট নেই।",
+          "key_terms": {
+            "parties": [
+              "বক্তা (বোন)",
+              "যে লোক নিয়ে গেছে"
+            ],
+            "amounts": [],
+            "dates": [
+              "১৮ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "বিদেশে একজন নারী বলছেন তাঁকে বিক্রি করে আটকে রেখে বেতন ছাড়া কাজ করানো হচ্ছে।",
+          "questions": [
+            "তিনি কোথায় জানেন?",
+            "এখন কি বিপদে আছেন?",
+            "নিরাপদে মেসেজ দিতে পারেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "trafficking",
+          "urgency": "high",
+          "urgency_reason": "তাঁকে আটকে রাখা হয়েছে এবং আরেকজনকে মারা হয়েছে।",
+          "unknowns": [
+            "বাড়ির মালিকের নাম",
+            "দূতাবাস বিষয়টি জানে কি না"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "এটি মানব পাচার হতে পারে",
+              "what_it_says": "ভয়েস নোট: \"এই বাড়িতে বিক্রি করেছে\", \"দরজা তালা দিয়ে রাখে\"।",
+              "why_it_matters": "২০২৬ সালের মানব পাচার আইনের ধারা ৫ দেশে বা বিদেশে শ্রম শোষণের জন্য প্রতারণা, বিক্রি বা আটকে রাখা নিয়ে।",
+              "citation_id": "htms-2026-s5",
+              "quote": "প্রতারণা করিয়া",
+              "confidence": "high"
+            },
+            {
+              "title": "দেশে ফিরতে সাহায্য দরকার",
+              "what_it_says": "তিনি বিদেশে এবং পাসপোর্ট নিয়ে নেওয়া হয়েছে।",
+              "why_it_matters": "ধারা ৫০ অনুযায়ী পাচারের শিকার হিসেবে চিহ্নিত বাংলাদেশিকে দূতাবাসের সহযোগিতায় ফেরত আনার প্রক্রিয়া সরকার শুরু করবে।",
+              "citation_id": "htms-2026-s50",
+              "quote": "বাংলাদেশে ফেরত আনিবার প্রক্রিয়ার",
+              "confidence": "high"
+            },
+            {
+              "title": "যে কেউ অভিযোগ করতে পারেন, নাম গোপন থাকে",
+              "what_it_says": "যে পাঠিয়েছে তাকে আপনি ভয় পাচ্ছেন।",
+              "why_it_matters": "ধারা ২৮ অনুযায়ী যে কেউ থানায় বা ট্রাইব্যুনালে অভিযোগ করতে পারেন। পুলিশকে প্রয়োজনীয় নিরাপত্তা দিতে হবে এবং সাধারণত নাম গোপন রাখতে হবে।",
+              "citation_id": "htms-2026-s28",
+              "quote": "থানায় অথবা ট্রাইব্যুনালে",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "বিদেশে কর্মরত একজন নারী জানিয়েছেন তাঁকে এক বাড়িতে বিক্রি করে আটকে রাখা হয়েছে, বেতন দেয় না। পাসপোর্টও নিয়ে গেছে।",
+          "facts": [
+            "ভয়েস নোট এসেছে ১৮ ডিসেম্বর ২০২৬।",
+            "তিনি বলেছেন তাঁকে বিক্রি করে আটকে রেখেছে।",
+            "পাসপোর্ট নিয়ে নেওয়া হয়েছে।",
+            "পরিবারের কাছে ম্যাপের লোকেশন আছে।",
+            "যে পাঠিয়েছে সে তাঁদের গ্রামে থাকে।"
+          ],
+          "next_steps": [
+            "ওই দেশের বাংলাদেশ দূতাবাসে যোগাযোগ করে তাঁর লোকেশন দিন।",
+            "যে পাঠিয়েছে তাকে সতর্ক বা তার সাথে তর্ক করবেন না।",
+            "তিনি নিরাপদ বললে তবেই মেসেজ দিন।",
+            "এখন বিপদে থাকলে ৯৯৯-এ, সহায়তার জন্য ১০৯-এ ফোন করুন।",
+            "আইনি সহায়তা প্রদানকারীর সাথে যোগাযোগ করুন এবং সময়সীমা জেনে নিন।"
+          ],
+          "draft_complaint": "দূতাবাস ও আমার আইনি সহায়তা কর্মীর জন্য নোট\n- কে: আমার বোন, [নাম ও বয়স]\n- কোথায়: [শহর ও ম্যাপের লোকেশন]\n- ১৮ ডিসেম্বর ২০২৬ যা বলেছে: এক বাড়িতে বিক্রি, তালাবদ্ধ, বেতন নেই, পাসপোর্ট নিয়ে গেছে।\n- বিপদ: আরেক মেয়েকে মেরেছে।\n- কে পাঠিয়েছে: [নাম ও ঠিকানা]\n- মেসেজের নিরাপদ সময়: শুধু রাতে\n- যে কাগজ আছে: [পাসপোর্টের কপি, ভিসা, টিকিট]\n- আমার সাথে নিরাপদে যোগাযোগ: [নম্বর ও সময়]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-road-accident",
+    "issue_type": "road_accident",
+    "title_en": "Father hit by a bus",
+    "title_bn": "বাবাকে বাস ধাক্কা দিয়েছে",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "A bus hit my father two weeks ago and broke his leg. He is still in hospital and we have spent 95,000 taka. The bus owner does not answer. Can we get help with the cost?",
+    "text_bn": "দুই সপ্তাহ আগে বাসের ধাক্কায় আমার বাবার পা ভেঙে গেছে। এখনো হাসপাতালে, ৯৫,০০০ টাকা খরচ হয়েছে। বাসের মালিক ফোন ধরে না। খরচের জন্য কোনো সাহায্য পাব?",
+    "document_name": "sample-hospital-paper.txt",
+    "document_text": "HOSPITAL PAPER (SAMPLE - MADE-UP DETAILS)\nExample Hospital, Bogura\nPatient: Mr. Habib Example\nAdmitted: 8 December 2026\nInjury: broken leg, hit by a bus\nTreatment cost so far: BDT 95,000\nBus number: EXAMPLE-11-0000",
+    "demo_answers": {
+      "en": [
+        "We made a GD.",
+        "Yes, a shopkeeper wrote it down."
+      ],
+      "bn": [
+        "জিডি করেছি।",
+        "হ্যাঁ, এক দোকানদার লিখে রেখেছেন।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Hospital paper",
+          "text_excerpt": "Patient with a broken leg after being hit by a bus.",
+          "key_terms": {
+            "parties": [
+              "Habib Example (Patient)",
+              "Example Hospital"
+            ],
+            "amounts": [
+              "BDT 95,000"
+            ],
+            "dates": [
+              "Admitted on 8 December 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A man was hit by a bus and his family cannot pay for the treatment.",
+          "questions": [
+            "Did you tell the police?",
+            "Do you know the bus number?"
+          ]
+        },
+        "triage": {
+          "issue_type": "road_accident",
+          "urgency": "high",
+          "urgency_reason": "Treatment is still going on and money is short.",
+          "unknowns": [
+            "Who was driving",
+            "The last date to apply to the fund"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "There is a fund for injured people",
+              "what_it_says": "Treatment has cost BDT 95,000 so far.",
+              "why_it_matters": "Section 52 of the Road Transport Act says a person hurt in a vehicle accident can get compensation or treatment costs from the financial assistance fund. The Trustee Board decides the amount.",
+              "citation_id": "rta-2018-s52",
+              "quote": "আর্থিক সহায়তা তহবিল হইতে",
+              "confidence": "high"
+            },
+            {
+              "title": "You must apply, and there is a time limit",
+              "what_it_says": "No application has been made since 8 December 2026.",
+              "why_it_matters": "Section 59 says to apply to the Chairman of the Trustee Board on the set form and within the set time. The time is written in the rules, not in this section, so ask BRTA about it soon.",
+              "citation_id": "rta-2018-s59",
+              "quote": "নির্দিষ্ট সময়ের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "Careless driving can be a crime",
+              "what_it_says": "A bus hit him and broke his leg.",
+              "why_it_matters": "Section 105 sets a punishment when reckless or careless driving seriously injures someone. The police must look at how the crash happened.",
+              "citation_id": "rta-2018-s105",
+              "quote": "গুরুতরভাবে আহত হইলে",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A man was hit by a bus and admitted to hospital on 8 December 2026 with a broken leg. Treatment has cost BDT 95,000 so far.",
+          "facts": [
+            "He was admitted on 8 December 2026.",
+            "His leg is broken.",
+            "BDT 95,000 has been spent.",
+            "A GD was made.",
+            "The bus number is known."
+          ],
+          "next_steps": [
+            "Keep every hospital paper and bill.",
+            "Ask BRTA for the form and the last date for the assistance fund.",
+            "Send the application with the GD copy.",
+            "Ask a legal aid provider about a case."
+          ],
+          "draft_complaint": "To: The Chairman, Trustee Board, Financial Assistance Fund\n\nSubject: Application for help after a road accident\n\nMy father, Habib Example, was hit by a bus (EXAMPLE-11-0000) and admitted to Example Hospital, Bogura, on 8 December 2026 with a broken leg. Treatment has cost BDT 95,000 so far.\n\nPlease consider support from the fund and tell me which form to use. Copies of the hospital papers, bills and GD are attached.\n\n[Name and relation]\n[Address and phone number]\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "হাসপাতালের কাগজ",
+          "text_excerpt": "বাসের ধাক্কায় পা ভাঙা রোগী।",
+          "key_terms": {
+            "parties": [
+              "হাবিব উদাহরণ (রোগী)",
+              "উদাহরণ হাসপাতাল"
+            ],
+            "amounts": [
+              "৯৫,০০০ টাকা"
+            ],
+            "dates": [
+              "ভর্তি ৮ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "বাসের ধাক্কায় একজন আহত, পরিবার চিকিৎসার খরচ দিতে পারছে না।",
+          "questions": [
+            "পুলিশকে জানিয়েছেন?",
+            "বাসের নম্বর জানেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "road_accident",
+          "urgency": "high",
+          "urgency_reason": "চিকিৎসা চলছে এবং টাকা কম।",
+          "unknowns": [
+            "কে চালাচ্ছিলেন",
+            "তহবিলে আবেদনের শেষ তারিখ"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "আহতদের জন্য তহবিল আছে",
+              "what_it_says": "চিকিৎসায় এ পর্যন্ত ৯৫,০০০ টাকা খরচ হয়েছে।",
+              "why_it_matters": "সড়ক পরিবহণ আইনের ধারা ৫২ অনুযায়ী দুর্ঘটনায় আহত ব্যক্তি আর্থিক সহায়তা তহবিল থেকে ক্ষতিপূরণ বা চিকিৎসার খরচ পেতে পারেন। পরিমাণ ঠিক করে ট্রাস্টি বোর্ড।",
+              "citation_id": "rta-2018-s52",
+              "quote": "আর্থিক সহায়তা তহবিল হইতে",
+              "confidence": "high"
+            },
+            {
+              "title": "আবেদন করতে হবে এবং সময়সীমা আছে",
+              "what_it_says": "৮ ডিসেম্বর ২০২৬-এর পর আবেদন করা হয়নি।",
+              "why_it_matters": "ধারা ৫৯ অনুযায়ী নির্ধারিত ফরমে নির্দিষ্ট সময়ের মধ্যে ট্রাস্টি বোর্ডের চেয়ারম্যানের কাছে আবেদন করতে হয়। সময়টি বিধিতে আছে, এই ধারায় নেই, তাই দ্রুত বিআরটিএ-তে জিজ্ঞেস করুন।",
+              "citation_id": "rta-2018-s59",
+              "quote": "নির্দিষ্ট সময়ের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "অবহেলা করে গাড়ি চালানো অপরাধ হতে পারে",
+              "what_it_says": "বাসের ধাক্কায় পা ভেঙেছে।",
+              "why_it_matters": "বেপরোয়া বা অবহেলায় চালানোর কারণে কেউ গুরুতর আহত হলে ধারা ১০৫-এ দণ্ড আছে। দুর্ঘটনা কীভাবে হলো তা পুলিশকে দেখতে হবে।",
+              "citation_id": "rta-2018-s105",
+              "quote": "গুরুতরভাবে আহত হইলে",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "বাসের ধাক্কায় পা ভেঙে একজন ৮ ডিসেম্বর ২০২৬ হাসপাতালে ভর্তি হন। এ পর্যন্ত খরচ ৯৫,০০০ টাকা।",
+          "facts": [
+            "৮ ডিসেম্বর ২০২৬ ভর্তি হন।",
+            "পা ভেঙেছে।",
+            "৯৫,০০০ টাকা খরচ হয়েছে।",
+            "জিডি করা হয়েছে।",
+            "বাসের নম্বর জানা আছে।"
+          ],
+          "next_steps": [
+            "হাসপাতালের সব কাগজ ও বিল রাখুন।",
+            "বিআরটিএ-তে তহবিলের ফরম ও শেষ তারিখ জিজ্ঞেস করুন।",
+            "জিডির কপিসহ আবেদন পাঠান।",
+            "মামলার বিষয়ে আইনি সহায়তা প্রদানকারীকে জিজ্ঞেস করুন।"
+          ],
+          "draft_complaint": "বরাবর: চেয়ারম্যান, ট্রাস্টি বোর্ড, আর্থিক সহায়তা তহবিল\n\nবিষয়: সড়ক দুর্ঘটনার পর সহায়তার আবেদন\n\nআমার বাবা হাবিব উদাহরণ বাসের (EXAMPLE-11-0000) ধাক্কায় পা ভেঙে ৮ ডিসেম্বর ২০২৬ বগুড়ার উদাহরণ হাসপাতালে ভর্তি হন। এ পর্যন্ত চিকিৎসায় ৯৫,০০০ টাকা খরচ হয়েছে।\n\nতহবিল থেকে সহায়তা বিবেচনা করুন এবং কোন ফরম লাগবে জানান। হাসপাতালের কাগজ, বিল ও জিডির কপি সংযুক্ত।\n\n[নাম ও সম্পর্ক]\n[ঠিকানা ও ফোন নম্বর]\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-village-court",
+    "issue_type": "village_court",
+    "title_en": "Cows destroyed a vegetable field",
+    "title_bn": "গরু সবজির খেত নষ্ট করেছে",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My neighbour's cows ate and crushed my vegetables. I lost about 40,000 taka. He refuses to pay. People say I can go to the village court. How does it work and do I need a lawyer?",
+    "text_bn": "প্রতিবেশীর গরু আমার সবজি খেয়ে ও মাড়িয়ে নষ্ট করেছে। প্রায় ৪০,০০০ টাকা ক্ষতি। সে টাকা দিতে চায় না। লোকে বলে গ্রাম আদালতে যাওয়া যায়। কীভাবে যাব, উকিল কি লাগবে?",
+    "document_name": "sample-loss-list.txt",
+    "document_text": "LIST OF LOSS (SAMPLE - MADE-UP DETAILS)\nExample Union, Naogaon\nDate: 1 December 2026\nMr. Karim Example's two cows entered the field of Mr. Salam Example.\nWinter vegetables eaten and crushed.\nLoss: BDT 40,000\nWitnesses: two neighbours",
+    "demo_answers": {
+      "en": [
+        "Yes.",
+        "Two neighbours saw it."
+      ],
+      "bn": [
+        "হ্যাঁ।",
+        "দুই প্রতিবেশী দেখেছেন।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "List of loss",
+          "text_excerpt": "Two cows damaged a vegetable field.",
+          "key_terms": {
+            "parties": [
+              "Salam Example (Field owner)",
+              "Karim Example (Cow owner)"
+            ],
+            "amounts": [
+              "BDT 40,000"
+            ],
+            "dates": [
+              "1 December 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A neighbour's cows destroyed vegetables worth about BDT 40,000.",
+          "questions": [
+            "Do you both live in the same union?",
+            "Are there witnesses?"
+          ]
+        },
+        "triage": {
+          "issue_type": "village_court",
+          "urgency": "high",
+          "urgency_reason": "The time to apply is counted in days.",
+          "unknowns": [
+            "Whether the neighbour agrees on the amount"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "There is a short time to apply",
+              "what_it_says": "The cows entered the field on 1 December 2026.",
+              "why_it_matters": "Section 6A of the Village Courts Act gives 60 days for most civil matters and 30 days for criminal ones. Apply early so that the type of case does not matter.",
+              "citation_id": "vca-2006-s6ক",
+              "quote": "৬০(ষাট) দিনের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "You apply to the Union Parishad Chairman",
+              "what_it_says": "You asked where to go.",
+              "why_it_matters": "Section 4 says either side can apply to the Chairman to form a village court. If the Chairman refuses, the reason must be in writing.",
+              "citation_id": "vca-2006-s4",
+              "quote": "ইউনিয়ন পরিষদের চেয়ারম্যানের নিকট",
+              "confidence": "high"
+            },
+            {
+              "title": "No lawyer can speak for you there",
+              "what_it_says": "You asked if you need a lawyer.",
+              "why_it_matters": "Section 14 says neither side can use a lawyer to run a village court case. You can still get advice before you go.",
+              "citation_id": "vca-2006-s14",
+              "quote": "আইনজীবী নিয়োগ করিতে পারিবেন না",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "Two cows entered a field on 1 December 2026 and destroyed vegetables. The owner puts the loss at BDT 40,000.",
+          "facts": [
+            "It happened on 1 December 2026.",
+            "The loss is about BDT 40,000.",
+            "Both people live in the same union.",
+            "Two neighbours saw it."
+          ],
+          "next_steps": [
+            "Take photos of the field and write down the loss.",
+            "Apply to the Union Parishad Chairman now.",
+            "Ask your witnesses to come.",
+            "Keep a stamped copy of your application."
+          ],
+          "draft_complaint": "To: The Chairman, Example Union Parishad, Naogaon\n\nSubject: Application to form a village court\n\nOn 1 December 2026, two cows of Karim Example entered my field and destroyed my winter vegetables. My loss is about BDT 40,000. He has refused to pay. Two neighbours saw it.\n\nPlease form a village court to settle this matter.\n\nSalam Example\n[Address and phone number]\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "ক্ষতির তালিকা",
+          "text_excerpt": "দুটি গরু সবজির খেত নষ্ট করেছে।",
+          "key_terms": {
+            "parties": [
+              "সালাম উদাহরণ (জমির মালিক)",
+              "করিম উদাহরণ (গরুর মালিক)"
+            ],
+            "amounts": [
+              "৪০,০০০ টাকা"
+            ],
+            "dates": [
+              "১ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "প্রতিবেশীর গরু প্রায় ৪০,০০০ টাকার সবজি নষ্ট করেছে।",
+          "questions": [
+            "দুজনই কি একই ইউনিয়নে থাকেন?",
+            "সাক্ষী আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "village_court",
+          "urgency": "high",
+          "urgency_reason": "আবেদনের সময় দিন ধরে গোনা হয়।",
+          "unknowns": [
+            "প্রতিবেশী ক্ষতির পরিমাণ মানেন কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "আবেদনের সময় কম",
+              "what_it_says": "১ ডিসেম্বর ২০২৬ গরু জমিতে ঢোকে।",
+              "why_it_matters": "গ্রাম আদালত আইনের ধারা ৬ক অনুযায়ী বেশির ভাগ দেওয়ানি বিষয়ে ৬০ দিন এবং ফৌজদারি বিষয়ে ৩০ দিন সময়। আগেভাগে আবেদন করলে মামলার ধরন নিয়ে সমস্যা হবে না।",
+              "citation_id": "vca-2006-s6ক",
+              "quote": "৬০(ষাট) দিনের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "ইউনিয়ন পরিষদের চেয়ারম্যানের কাছে আবেদন",
+              "what_it_says": "আপনি জানতে চেয়েছেন কোথায় যাবেন।",
+              "why_it_matters": "ধারা ৪ অনুযায়ী যে কোনো পক্ষ গ্রাম আদালত গঠনের জন্য চেয়ারম্যানের কাছে আবেদন করতে পারেন। নাকচ করলে লিখিত কারণ দিতে হবে।",
+              "citation_id": "vca-2006-s4",
+              "quote": "ইউনিয়ন পরিষদের চেয়ারম্যানের নিকট",
+              "confidence": "high"
+            },
+            {
+              "title": "সেখানে আইনজীবী আপনার হয়ে লড়তে পারবেন না",
+              "what_it_says": "আইনজীবী লাগবে কি না জানতে চেয়েছেন।",
+              "why_it_matters": "ধারা ১৪ অনুযায়ী গ্রাম আদালতের মামলায় কোনো পক্ষ আইনজীবী নিয়োগ করতে পারেন না। যাওয়ার আগে পরামর্শ নিতে পারেন।",
+              "citation_id": "vca-2006-s14",
+              "quote": "আইনজীবী নিয়োগ করিতে পারিবেন না",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "১ ডিসেম্বর ২০২৬ দুটি গরু জমিতে ঢুকে সবজি নষ্ট করে। মালিকের হিসাবে ক্ষতি ৪০,০০০ টাকা।",
+          "facts": [
+            "ঘটনা ১ ডিসেম্বর ২০২৬।",
+            "ক্ষতি প্রায় ৪০,০০০ টাকা।",
+            "দুজন একই ইউনিয়নে থাকেন।",
+            "দুই প্রতিবেশী দেখেছেন।"
+          ],
+          "next_steps": [
+            "খেতের ছবি তুলুন এবং ক্ষতি লিখে রাখুন।",
+            "এখনই ইউনিয়ন পরিষদের চেয়ারম্যানের কাছে আবেদন করুন।",
+            "সাক্ষীদের আসতে বলুন।",
+            "আবেদনের সিলসহ কপি রাখুন।"
+          ],
+          "draft_complaint": "বরাবর: চেয়ারম্যান, উদাহরণ ইউনিয়ন পরিষদ, নওগাঁ\n\nবিষয়: গ্রাম আদালত গঠনের আবেদন\n\n১ ডিসেম্বর ২০২৬ করিম উদাহরণের দুটি গরু আমার জমিতে ঢুকে শীতের সবজি নষ্ট করে। আমার ক্ষতি প্রায় ৪০,০০০ টাকা। তিনি টাকা দিতে রাজি নন। দুই প্রতিবেশী দেখেছেন।\n\nবিষয়টি নিষ্পত্তির জন্য গ্রাম আদালত গঠন করুন।\n\nসালাম উদাহরণ\n[ঠিকানা ও ফোন নম্বর]\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-rti",
+    "issue_type": "rti",
+    "title_en": "Office did not answer my request",
+    "title_bn": "দপ্তর তথ্যের আবেদনের উত্তর দেয়নি",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "I asked the upazila office for the list of people who get the widow allowance in our ward. It has been more than six weeks and they do not answer. What can I do next?",
+    "text_bn": "আমাদের ওয়ার্ডে কারা বিধবা ভাতা পায় সেই তালিকা উপজেলা অফিসে চেয়েছি। ছয় সপ্তাহের বেশি হলো, উত্তর দেয় না। এখন কী করব?",
+    "document_name": "sample-request.txt",
+    "document_text": "INFORMATION REQUEST (SAMPLE - MADE-UP DETAILS)\nTo: Information Officer, Example Upazila Office\nFrom: Ms. Nasima Example\nDate received by office: 8 November 2026\nInformation asked for: the list of people chosen for the widow allowance in Ward 3, and how they were chosen.\nFormat: photocopy",
+    "demo_answers": {
+      "en": [
+        "Yes, a stamped copy.",
+        "No."
+      ],
+      "bn": [
+        "হ্যাঁ, সিল দেওয়া কপি আছে।",
+        "না।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Information request",
+          "text_excerpt": "A request for the widow allowance list of Ward 3.",
+          "key_terms": {
+            "parties": [
+              "Nasima Example (Applicant)",
+              "Example Upazila Office"
+            ],
+            "amounts": [],
+            "dates": [
+              "Received on 8 November 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A public office has not answered a request for information.",
+          "questions": [
+            "Do you have proof they received it?",
+            "Did they say why they are late?"
+          ]
+        },
+        "triage": {
+          "issue_type": "rti",
+          "urgency": "medium",
+          "urgency_reason": "The time to appeal has probably started.",
+          "unknowns": [
+            "Whether another office is involved",
+            "Who hears the appeal"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "The office may be late",
+              "what_it_says": "The office received the request on 8 November 2026 and has not answered.",
+              "why_it_matters": "Section 9 of the Right to Information Act gives the officer 20 working days, or 30 if more than one office is involved. No answer in time counts as a refusal.",
+              "citation_id": "rti-2009-s9",
+              "quote": "২০ (বিশ) কার্য দিবসের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "The time to appeal is limited",
+              "what_it_says": "The answer was due in early December 2026.",
+              "why_it_matters": "Section 24 says to appeal within 30 days after the time to answer runs out. Count the working days carefully, because holidays are left out.",
+              "citation_id": "rti-2009-s24",
+              "quote": "৩০ (ত্রিশ) দিনের মধ্যে আপীল",
+              "confidence": "high"
+            },
+            {
+              "title": "There is one more step after the appeal",
+              "what_it_says": "You asked what to do if they still stay silent.",
+              "why_it_matters": "Section 25 lets you complain to the Information Commission if the appeal also fails or gets no answer.",
+              "citation_id": "rti-2009-s25",
+              "quote": "তথ্য কমিশনে অভিযোগ",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A request for a widow allowance list was received by an upazila office on 8 November 2026. No answer has come.",
+          "facts": [
+            "The office received the request on 8 November 2026.",
+            "There is a stamped copy.",
+            "No answer or reason was given."
+          ],
+          "next_steps": [
+            "Keep the stamped copy safe.",
+            "Ask the office who its appeal authority is.",
+            "Send the appeal now, and keep proof of the date.",
+            "If that fails, complain to the Information Commission."
+          ],
+          "draft_complaint": "To: The Appeal Authority, [office name and address]\n\nSubject: Appeal about an unanswered information request\n\nOn 8 November 2026, Example Upazila Office received my request for the list of people chosen for the widow allowance in Ward 3 and how they were chosen. I have received no answer.\n\nPlease direct the officer to give me this information. A stamped copy of my request is attached.\n\nNasima Example\n[Address and phone number]\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "তথ্যের আবেদন",
+          "text_excerpt": "৩ নম্বর ওয়ার্ডের বিধবা ভাতার তালিকা চেয়ে আবেদন।",
+          "key_terms": {
+            "parties": [
+              "নাসিমা উদাহরণ (আবেদনকারী)",
+              "উদাহরণ উপজেলা অফিস"
+            ],
+            "amounts": [],
+            "dates": [
+              "গ্রহণ ৮ নভেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "সরকারি দপ্তর তথ্যের আবেদনের উত্তর দেয়নি।",
+          "questions": [
+            "তারা পেয়েছে তার প্রমাণ আছে?",
+            "দেরির কারণ বলেছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "rti",
+          "urgency": "medium",
+          "urgency_reason": "আপীলের সময় সম্ভবত শুরু হয়ে গেছে।",
+          "unknowns": [
+            "অন্য দপ্তর জড়িত কি না",
+            "আপীল কে শুনবেন"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "দপ্তর হয়তো দেরি করেছে",
+              "what_it_says": "৮ নভেম্বর ২০২৬ আবেদন পেয়ে দপ্তর উত্তর দেয়নি।",
+              "why_it_matters": "তথ্য অধিকার আইনের ধারা ৯ অনুযায়ী কর্মকর্তার সময় ২০ কার্যদিবস, একাধিক দপ্তর হলে ৩০। সময়মতো উত্তর না দিলে তা প্রত্যাখ্যান বলে ধরা হয়।",
+              "citation_id": "rti-2009-s9",
+              "quote": "২০ (বিশ) কার্য দিবসের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "আপীলের সময় সীমিত",
+              "what_it_says": "ডিসেম্বর ২০২৬-এর শুরুতে উত্তর দেওয়ার কথা ছিল।",
+              "why_it_matters": "ধারা ২৪ অনুযায়ী উত্তরের সময় শেষ হওয়ার ৩০ দিনের মধ্যে আপীল করতে হয়। কার্যদিবস সাবধানে গুনুন, ছুটির দিন বাদ যায়।",
+              "citation_id": "rti-2009-s24",
+              "quote": "৩০ (ত্রিশ) দিনের মধ্যে আপীল",
+              "confidence": "high"
+            },
+            {
+              "title": "আপীলের পরও আরেকটি ধাপ আছে",
+              "what_it_says": "তারপরও উত্তর না দিলে কী করবেন জানতে চেয়েছেন।",
+              "why_it_matters": "আপীলেও ফল না হলে বা উত্তর না পেলে ধারা ২৫ অনুযায়ী তথ্য কমিশনে অভিযোগ করা যায়।",
+              "citation_id": "rti-2009-s25",
+              "quote": "তথ্য কমিশনে অভিযোগ",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "বিধবা ভাতার তালিকা চেয়ে আবেদন উপজেলা অফিস ৮ নভেম্বর ২০২৬ পেয়েছে। কোনো উত্তর আসেনি।",
+          "facts": [
+            "দপ্তর ৮ নভেম্বর ২০২৬ আবেদন পেয়েছে।",
+            "সিল দেওয়া কপি আছে।",
+            "উত্তর বা কারণ কিছুই জানায়নি।"
+          ],
+          "next_steps": [
+            "সিল দেওয়া কপি নিরাপদে রাখুন।",
+            "দপ্তরে জিজ্ঞেস করুন আপীল কর্তৃপক্ষ কে।",
+            "এখনই আপীল পাঠান এবং তারিখের প্রমাণ রাখুন।",
+            "তাতেও না হলে তথ্য কমিশনে অভিযোগ করুন।"
+          ],
+          "draft_complaint": "বরাবর: আপীল কর্তৃপক্ষ, [দপ্তরের নাম ও ঠিকানা]\n\nবিষয়: তথ্যের আবেদনের উত্তর না পাওয়ায় আপীল\n\n৮ নভেম্বর ২০২৬ উদাহরণ উপজেলা অফিস আমার আবেদন পেয়েছে। আমি ৩ নম্বর ওয়ার্ডের বিধবা ভাতার জন্য নির্বাচিতদের তালিকা এবং বাছাইয়ের নিয়ম চেয়েছিলাম। কোনো উত্তর পাইনি।\n\nকর্মকর্তাকে তথ্য দেওয়ার নির্দেশ দিন। আবেদনের সিল দেওয়া কপি সংযুক্ত।\n\nনাসিমা উদাহরণ\n[ঠিকানা ও ফোন নম্বর]\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-birth-registration",
+    "issue_type": "birth_registration",
+    "title_en": "Wrong birth year on a certificate",
+    "title_bn": "জন্ম সনদে ভুল সাল",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My daughter's birth certificate has the wrong year. She was born in 2016 but it says 2015. The union office says it cannot be changed. She needs it for school. What should I do?",
+    "text_bn": "আমার মেয়ের জন্ম সনদে সাল ভুল। জন্ম ২০১৬ সালে, লেখা ২০১৫। ইউনিয়ন অফিস বলছে বদলানো যাবে না। স্কুলের জন্য লাগবে। কী করব?",
+    "document_name": "sample-birth-certificate.txt",
+    "document_text": "BIRTH CERTIFICATE (SAMPLE - MADE-UP DETAILS)\nExample Union Parishad, Barishal\nName: Mitu Example\nDate of birth written: 12 March 2015\nMother: Ms. Rokeya Example\nIssued: 20 November 2026\nVaccination card says: 12 March 2016",
+    "demo_answers": {
+      "en": [
+        "No, I only asked.",
+        "The vaccination card and a hospital paper."
+      ],
+      "bn": [
+        "না, শুধু মুখে বলেছি।",
+        "টিকা কার্ড ও হাসপাতালের কাগজ।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Birth certificate",
+          "text_excerpt": "The certificate and the vaccination card show different birth years.",
+          "key_terms": {
+            "parties": [
+              "Mitu Example (Child)",
+              "Rokeya Example (Mother)"
+            ],
+            "amounts": [],
+            "dates": [
+              "Written: 12 March 2015",
+              "Vaccination card: 12 March 2016",
+              "Issued on 20 November 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A child's birth certificate shows the wrong year and the office will not fix it.",
+          "questions": [
+            "Did you apply in writing?",
+            "What proof do you have?"
+          ]
+        },
+        "triage": {
+          "issue_type": "birth_registration",
+          "urgency": "medium",
+          "urgency_reason": "The 90 days after the certificate have started.",
+          "unknowns": [
+            "The correction fee",
+            "Whether the office will ask for more papers"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "The birth year looks wrong",
+              "what_it_says": "The certificate says 2015 but the vaccination card says 2016.",
+              "why_it_matters": "Section 15 of the Births and Deaths Registration Act lets you apply to the registrar, with the fee, to correct wrong information.",
+              "citation_id": "bdra-2004-s15",
+              "quote": "ভুল তথ্য লিপিবদ্ধ হইয়া থাকিলে",
+              "confidence": "high"
+            },
+            {
+              "title": "It is simpler to apply within 90 days",
+              "what_it_says": "The certificate was issued on 20 November 2026.",
+              "why_it_matters": "For an application made within 90 days of the certificate, section 15 gives the registrar 30 working days to act. A later application follows a different path.",
+              "citation_id": "bdra-2004-s15",
+              "quote": "৯০ (নববই) দিনের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "If they refuse, you can appeal",
+              "what_it_says": "The office told you it cannot be changed.",
+              "why_it_matters": "Section 20 gives 30 days to appeal against the registrar's order. For a Union Parishad, the appeal goes to the Upazila Nirbahi Officer.",
+              "citation_id": "bdra-2004-s20",
+              "quote": "৩০ (ত্রিশ) দিনের মধ্যে",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A birth certificate issued on 20 November 2026 gives the birth year as 2015. The vaccination card says 2016.",
+          "facts": [
+            "The certificate says 12 March 2015.",
+            "The vaccination card says 12 March 2016.",
+            "It was issued on 20 November 2026.",
+            "No written application has been made."
+          ],
+          "next_steps": [
+            "Apply in writing, even if they said no.",
+            "Attach copies of the vaccination card and hospital paper.",
+            "Ask for a receipt with the date.",
+            "If they refuse, ask for the refusal in writing."
+          ],
+          "draft_complaint": "To: The Registrar, Example Union Parishad, Barishal\n\nSubject: Correcting a birth certificate\n\nThe birth certificate of my daughter, Mitu Example, was issued on 20 November 2026. It gives her date of birth as 12 March 2015. The correct date is 12 March 2016.\n\nPlease correct the record and issue a new certificate. Copies of her vaccination card and hospital paper are attached.\n\nRokeya Example\n[Address and phone number]\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "জন্ম সনদ",
+          "text_excerpt": "সনদ ও টিকা কার্ডে জন্মের সাল আলাদা।",
+          "key_terms": {
+            "parties": [
+              "মিতু উদাহরণ (সন্তান)",
+              "রোকেয়া উদাহরণ (মা)"
+            ],
+            "amounts": [],
+            "dates": [
+              "সনদে: ১২ মার্চ ২০১৫",
+              "টিকা কার্ডে: ১২ মার্চ ২০১৬",
+              "প্রদান ২০ নভেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "সন্তানের জন্ম সনদে সাল ভুল, অফিস ঠিক করছে না।",
+          "questions": [
+            "লিখিত আবেদন করেছেন?",
+            "কী প্রমাণ আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "birth_registration",
+          "urgency": "medium",
+          "urgency_reason": "সনদের পর ৯০ দিন গোনা শুরু হয়েছে।",
+          "unknowns": [
+            "সংশোধনের ফি",
+            "অফিস আরও কাগজ চাইবে কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "জন্মের বছর ভুল মনে হচ্ছে",
+              "what_it_says": "সনদে ২০১৫, টিকা কার্ডে ২০১৬।",
+              "why_it_matters": "জন্ম ও মৃত্যু নিবন্ধন আইনের ধারা ১৫ অনুযায়ী ভুল তথ্য সংশোধনের জন্য ফি-সহ নিবন্ধকের কাছে আবেদন করা যায়।",
+              "citation_id": "bdra-2004-s15",
+              "quote": "ভুল তথ্য লিপিবদ্ধ হইয়া থাকিলে",
+              "confidence": "high"
+            },
+            {
+              "title": "৯০ দিনের মধ্যে আবেদন করা সহজ",
+              "what_it_says": "সনদ দেওয়া হয়েছে ২০ নভেম্বর ২০২৬।",
+              "why_it_matters": "সনদের ৯০ দিনের মধ্যে আবেদন করলে ধারা ১৫ অনুযায়ী নিবন্ধক ৩০ কার্যদিবসের মধ্যে ব্যবস্থা নেবেন। পরে করলে নিয়ম আলাদা।",
+              "citation_id": "bdra-2004-s15",
+              "quote": "৯০ (নববই) দিনের মধ্যে",
+              "confidence": "high"
+            },
+            {
+              "title": "না করলে আপীল করা যায়",
+              "what_it_says": "অফিস বলেছে বদলানো যাবে না।",
+              "why_it_matters": "ধারা ২০ অনুযায়ী নিবন্ধকের আদেশের ৩০ দিনের মধ্যে আপীল করা যায়। ইউনিয়ন পরিষদের ক্ষেত্রে আপীল উপজেলা নির্বাহী অফিসারের কাছে।",
+              "citation_id": "bdra-2004-s20",
+              "quote": "৩০ (ত্রিশ) দিনের মধ্যে",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "২০ নভেম্বর ২০২৬ দেওয়া জন্ম সনদে সাল ২০১৫। টিকা কার্ডে ২০১৬।",
+          "facts": [
+            "সনদে ১২ মার্চ ২০১৫।",
+            "টিকা কার্ডে ১২ মার্চ ২০১৬।",
+            "সনদ দেওয়া হয়েছে ২০ নভেম্বর ২০২৬।",
+            "লিখিত আবেদন করা হয়নি।"
+          ],
+          "next_steps": [
+            "তারা না বললেও লিখিত আবেদন করুন।",
+            "টিকা কার্ড ও হাসপাতালের কাগজের কপি দিন।",
+            "তারিখসহ রসিদ চেয়ে নিন।",
+            "না করলে লিখিতভাবে জানাতে বলুন।"
+          ],
+          "draft_complaint": "বরাবর: নিবন্ধক, উদাহরণ ইউনিয়ন পরিষদ, বরিশাল\n\nবিষয়: জন্ম সনদ সংশোধন\n\nআমার মেয়ে মিতু উদাহরণের জন্ম সনদ ২০ নভেম্বর ২০২৬ দেওয়া হয়েছে। এতে জন্ম তারিখ ১২ মার্চ ২০১৫ লেখা। সঠিক তারিখ ১২ মার্চ ২০১৬।\n\nনিবন্ধন সংশোধন করে নতুন সনদ দিন। টিকা কার্ড ও হাসপাতালের কাগজের কপি সংযুক্ত।\n\nরোকেয়া উদাহরণ\n[ঠিকানা ও ফোন নম্বর]\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-disability",
+    "issue_type": "disability",
+    "title_en": "School refused a child in a wheelchair",
+    "title_bn": "হুইলচেয়ারের জন্য ভর্তি নেয়নি স্কুল",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My son passed the school admission test, but the school will not take him because he uses a wheelchair. They say the classes are upstairs. Is this allowed? Where can I complain?",
+    "text_bn": "আমার ছেলে স্কুলের ভর্তি পরীক্ষায় পাস করেছে, কিন্তু হুইলচেয়ার ব্যবহার করে বলে ভর্তি নেয়নি। বলে ক্লাস ওপরের তলায়। এটা কি করতে পারে? কোথায় অভিযোগ করব?",
+    "document_name": "sample-school-letter.txt",
+    "document_text": "SCHOOL LETTER (SAMPLE - MADE-UP DETAILS)\nExample High School, Mymensingh\nDate: 14 December 2026\nTo: the parent of Arif Example\nYour son passed the admission test. We cannot admit him because he uses a wheelchair and our classrooms are upstairs.\nHead Teacher",
+    "demo_answers": {
+      "en": [
+        "No, he is not registered.",
+        "Yes, they said no."
+      ],
+      "bn": [
+        "না, নিবন্ধন হয়নি।",
+        "হ্যাঁ, না বলেছে।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "School letter",
+          "text_excerpt": "The school says the boy passed but will not be admitted because he uses a wheelchair.",
+          "key_terms": {
+            "parties": [
+              "Arif Example (Student)",
+              "Example High School"
+            ],
+            "amounts": [],
+            "dates": [
+              "14 December 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A school refused a boy who passed the test because he uses a wheelchair.",
+          "questions": [
+            "Does he have a disability ID card?",
+            "Did you ask for a ground floor class?"
+          ]
+        },
+        "triage": {
+          "issue_type": "disability",
+          "urgency": "medium",
+          "urgency_reason": "The school year starts soon.",
+          "unknowns": [
+            "The last date for admission",
+            "Whether a ground floor room is free"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "Refusing a child only for a disability is not allowed",
+              "what_it_says": "The letter says he passed but uses a wheelchair.",
+              "why_it_matters": "Section 33 of the disability rights law says a school cannot reject a qualified student only because of a disability. You can complain to the committee.",
+              "citation_id": "rppd-2013-s33",
+              "quote": "ভর্তির আবেদন প্রত্যাখ্যান করিতে পারিবেন না",
+              "confidence": "high"
+            },
+            {
+              "title": "You may also ask for compensation",
+              "what_it_says": "He may lose a school year.",
+              "why_it_matters": "Section 36 bans discrimination and lets a person who was harmed apply to the District Committee for compensation.",
+              "citation_id": "rppd-2013-s36",
+              "quote": "ক্ষতিপূরণ দাবী করিয়া",
+              "confidence": "high"
+            },
+            {
+              "title": "He has no disability ID card",
+              "what_it_says": "You said he is not registered.",
+              "why_it_matters": "Section 31 explains how to apply for registration and an ID card with a doctor's certificate. The card can help with a complaint.",
+              "citation_id": "rppd-2013-s31",
+              "quote": "নিবন্ধন ও পরিচয়পত্র",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A school wrote on 14 December 2026 that a boy passed the admission test but would not be admitted because he uses a wheelchair.",
+          "facts": [
+            "The letter is dated 14 December 2026.",
+            "He passed the test.",
+            "The reason given is his wheelchair.",
+            "He has no disability ID card."
+          ],
+          "next_steps": [
+            "Keep the school's letter.",
+            "Send a written complaint to the upazila or town committee.",
+            "Apply for his disability ID card at the same time.",
+            "Ask a legal aid provider to help if the school year is close."
+          ],
+          "draft_complaint": "To: The Chairperson, [Upazila or Town] Committee on the Rights of Persons with Disabilities\n\nSubject: Complaint about school admission\n\nMy son, Arif Example, passed the admission test of Example High School, Mymensingh. On 14 December 2026, the school wrote that it would not admit him because he uses a wheelchair.\n\nPlease hear this complaint and direct the school to admit him. A copy of the letter is attached.\n\n[Name of parent]\n[Address and phone number]\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "স্কুলের চিঠি",
+          "text_excerpt": "স্কুল বলছে ছেলেটি পাস করেছে, কিন্তু হুইলচেয়ারের জন্য ভর্তি করবে না।",
+          "key_terms": {
+            "parties": [
+              "আরিফ উদাহরণ (শিক্ষার্থী)",
+              "উদাহরণ উচ্চ বিদ্যালয়"
+            ],
+            "amounts": [],
+            "dates": [
+              "১৪ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "পাস করা এক ছেলেকে হুইলচেয়ার ব্যবহারের কারণে স্কুল ভর্তি নেয়নি।",
+          "questions": [
+            "প্রতিবন্ধী পরিচয়পত্র আছে?",
+            "নিচতলায় ক্লাস চেয়েছেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "disability",
+          "urgency": "medium",
+          "urgency_reason": "শিক্ষাবর্ষ শিগগির শুরু।",
+          "unknowns": [
+            "ভর্তির শেষ তারিখ",
+            "নিচতলায় কক্ষ খালি আছে কি না"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "শুধু প্রতিবন্ধিতার জন্য ভর্তি না করা যাবে না",
+              "what_it_says": "চিঠিতে লেখা সে পাস করেছে কিন্তু হুইলচেয়ার ব্যবহার করে।",
+              "why_it_matters": "প্রতিবন্ধী ব্যক্তির অধিকার আইনের ধারা ৩৩ অনুযায়ী যোগ্যতা থাকলে শুধু প্রতিবন্ধিতার কারণে স্কুল ভর্তি প্রত্যাখ্যান করতে পারে না। কমিটির কাছে অভিযোগ করা যায়।",
+              "citation_id": "rppd-2013-s33",
+              "quote": "ভর্তির আবেদন প্রত্যাখ্যান করিতে পারিবেন না",
+              "confidence": "high"
+            },
+            {
+              "title": "ক্ষতিপূরণও চাওয়া যেতে পারে",
+              "what_it_says": "তার এক বছর নষ্ট হতে পারে।",
+              "why_it_matters": "ধারা ৩৬ বৈষম্য নিষিদ্ধ করে এবং ক্ষতিগ্রস্ত ব্যক্তিকে জেলা কমিটির কাছে ক্ষতিপূরণের আবেদন করতে দেয়।",
+              "citation_id": "rppd-2013-s36",
+              "quote": "ক্ষতিপূরণ দাবী করিয়া",
+              "confidence": "high"
+            },
+            {
+              "title": "তার প্রতিবন্ধী পরিচয়পত্র নেই",
+              "what_it_says": "আপনি বলেছেন নিবন্ধন হয়নি।",
+              "why_it_matters": "ধারা ৩১-এ চিকিৎসকের প্রত্যয়নপত্রসহ নিবন্ধন ও পরিচয়পত্রের আবেদনের নিয়ম আছে। কার্ডটি অভিযোগে কাজে লাগতে পারে।",
+              "citation_id": "rppd-2013-s31",
+              "quote": "নিবন্ধন ও পরিচয়পত্র",
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "১৪ ডিসেম্বর ২০২৬ স্কুল লিখেছে, ছেলেটি ভর্তি পরীক্ষায় পাস করলেও হুইলচেয়ার ব্যবহারের কারণে ভর্তি করবে না।",
+          "facts": [
+            "চিঠির তারিখ ১৪ ডিসেম্বর ২০২৬।",
+            "সে পরীক্ষায় পাস করেছে।",
+            "কারণ হিসেবে হুইলচেয়ার লেখা।",
+            "প্রতিবন্ধী পরিচয়পত্র নেই।"
+          ],
+          "next_steps": [
+            "স্কুলের চিঠি রেখে দিন।",
+            "উপজেলা বা শহর কমিটির কাছে লিখিত অভিযোগ দিন।",
+            "একই সাথে তার প্রতিবন্ধী পরিচয়পত্রের আবেদন করুন।",
+            "শিক্ষাবর্ষ কাছে হলে আইনি সহায়তা প্রদানকারীর সাহায্য নিন।"
+          ],
+          "draft_complaint": "বরাবর: সভাপতি, প্রতিবন্ধী ব্যক্তির অধিকার বিষয়ক [উপজেলা বা শহর] কমিটি\n\nবিষয়: স্কুলে ভর্তি নিয়ে অভিযোগ\n\nআমার ছেলে আরিফ উদাহরণ ময়মনসিংহের উদাহরণ উচ্চ বিদ্যালয়ের ভর্তি পরীক্ষায় পাস করেছে। ১৪ ডিসেম্বর ২০২৬ স্কুল লিখেছে, হুইলচেয়ার ব্যবহারের কারণে তাকে ভর্তি করবে না।\n\nঅভিযোগটি শুনে স্কুলকে ভর্তির নির্দেশ দিন। চিঠির কপি সংযুক্ত।\n\n[অভিভাবকের নাম]\n[ঠিকানা ও ফোন নম্বর]\n[তারিখ]"
+        }
+      }
+    }
   }
 ]

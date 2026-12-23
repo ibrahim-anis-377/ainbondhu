@@ -708,5 +708,117 @@
     "topics": [
       "online_abuse"
     ]
+  },
+  {
+    "id": "921",
+    "code": "bdra-2004",
+    "act_name": "Births and Deaths Registration Act",
+    "act_name_bn": "জন্ম ও মৃত্যু নিবন্ধন আইন",
+    "year": 2004,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 26,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-921.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "birth_registration"
+    ]
+  },
+  {
+    "id": "938",
+    "code": "vca-2006",
+    "act_name": "Village Courts Act",
+    "act_name_bn": "গ্রাম আদালত আইন",
+    "year": 2006,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 26,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-938.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "village_court"
+    ]
+  },
+  {
+    "id": "1011",
+    "code": "rti-2009",
+    "act_name": "Right to Information Act",
+    "act_name_bn": "তথ্য অধিকার আইন",
+    "year": 2009,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 37,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1011.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "rti"
+    ]
+  },
+  {
+    "id": "1126",
+    "code": "rppd-2013",
+    "act_name": "Rights and Protection of Persons with Disabilities Act",
+    "act_name_bn": "প্রতিবন্ধী ব্যক্তির অধিকার ও সুরক্ষা আইন",
+    "year": 2013,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 44,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1126.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "disability"
+    ]
+  },
+  {
+    "id": "1131",
+    "code": "oema-2013",
+    "act_name": "Overseas Employment and Migrants Act",
+    "act_name_bn": "বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন",
+    "year": 2013,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 53,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1131.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "migration"
+    ]
+  },
+  {
+    "id": "1262",
+    "code": "rta-2018",
+    "act_name": "Road Transport Act",
+    "act_name_bn": "সড়ক পরিবহণ আইন",
+    "year": 2018,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 126,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1262.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "road_accident"
+    ]
+  },
+  {
+    "id": "1684",
+    "code": "htms-2026",
+    "act_name": "Prevention and Suppression of Human Trafficking and Migrant Smuggling Act",
+    "act_name_bn": "মানব পাচার ও অভিবাসী চোরাচালান প্রতিরোধ ও দমন আইন",
+    "year": 2026,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 66,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1684.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "trafficking"
+    ]
   }
 ]

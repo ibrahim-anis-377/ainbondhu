@@ -1,6 +1,10 @@
 {
-  "to_bangla": {},
-  "everyday_bangla": {},
+  "to_bangla": {
+
+  },
+  "everyday_bangla": {
+
+  },
   "to_english": {
     "gd": ["information"],
     "জিডি": ["information"],
@@ -37,6 +41,14 @@
     "তদন্ত": ["investigation"],
     "todonto": ["investigation"],
     "trust": ["breach of trust"],
-    "আত্মসাৎ": ["breach of trust","misappropriat"]
+    "আত্মসাৎ": ["breach of trust","misappropriat"],
+    "marse": ["hurt"],
+    "mereche": ["hurt"],
+    "venge": ["grievous","fracture"],
+    "bhenge": ["grievous","fracture"],
+    "broke": ["fracture"],
+    "broken": ["grievous","fracture"],
+    "ভেঙে": ["grievous","fracture"],
+    "ভেঙ্গে": ["grievous","fracture"]
   }
 }

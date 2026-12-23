@@ -213,11 +213,48 @@ const ACTS = {
   },
   1710: {
     code: 'csa-2026', act_name: 'Cyber Protection Act', act_name_bn: 'সাইবার সুরক্ষা আইন', year: 2026
+  },
+  921: {
+    code: 'bdra-2004', act_name: 'Births and Deaths Registration Act', act_name_bn: 'জন্ম ও মৃত্যু নিবন্ধন আইন', year: 2004,
+    time_limits: {
+      '8': { en: "A birth or a death must be reported to the registrar within 45 days (section 8). Later registration is still possible under section 13.", bn: "জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধককে জানাতে হবে (ধারা ৮)। পরেও ধারা ১৩ অনুযায়ী নিবন্ধন করা যায়।" },
+      '20': { en: "An appeal against the registrar's order must be made within 30 days of the order (section 20).", bn: "নিবন্ধকের আদেশের ৩০ দিনের মধ্যে আপীল করতে হবে (ধারা ২০)।" }
+    }
+  },
+  938: {
+    code: 'vca-2006', act_name: 'Village Courts Act', act_name_bn: 'গ্রাম আদালত আইন', year: 2006,
+    time_limits: {
+      '8': { en: "If the decision was made by three votes to two, an appeal can be made within thirty days (section 8).", bn: "সিদ্ধান্ত তিন-দুই ভোটে হলে ত্রিশ দিনের মধ্যে আপীল করা যায় (ধারা ৮)।" },
+      '6ক': { en: "Apply to the Union Parishad Chairman within 30 days of the offence for criminal matters, or within 60 days for civil matters. The 60 days do not apply to getting back possession of land (section 6A).", bn: "ফৌজদারি বিষয়ে অপরাধের ৩০ দিনের মধ্যে এবং দেওয়ানি বিষয়ে ৬০ দিনের মধ্যে ইউনিয়ন পরিষদ চেয়ারম্যানের কাছে আবেদন করতে হবে। জমির দখল ফেরতের মামলায় ৬০ দিনের নিয়ম খাটে না (ধারা ৬ক)।" }
+    }
+  },
+  1011: {
+    code: 'rti-2009', act_name: 'Right to Information Act', act_name_bn: 'তথ্য অধিকার আইন', year: 2009,
+    time_limits: {
+      '9': { en: "The officer must give the information within 20 working days, or 30 working days if more than one office is involved (section 9).", bn: "কর্মকর্তাকে ২০ কার্যদিবসের মধ্যে তথ্য দিতে হবে। একাধিক দপ্তর জড়িত থাকলে ৩০ কার্যদিবস (ধারা ৯)।" },
+      '24': { en: "An appeal must be made within 30 days after the time to answer runs out, or after the decision (section 24).", bn: "তথ্য দেওয়ার সময় শেষ হওয়ার বা সিদ্ধান্ত পাওয়ার ৩০ দিনের মধ্যে আপীল করতে হবে (ধারা ২৪)।" },
+      '25': { en: "A complaint about an appeal goes to the Information Commission within 30 days of the decision or of the time for it running out (section 25).", bn: "আপীলের বিষয়ে অভিযোগ সিদ্ধান্তের বা সময় শেষ হওয়ার ৩০ দিনের মধ্যে তথ্য কমিশনে করতে হবে (ধারা ২৫)।" }
+    }
+  },
+  1126: {
+    code: 'rppd-2013', act_name: 'Rights and Protection of Persons with Disabilities Act', act_name_bn: 'প্রতিবন্ধী ব্যক্তির অধিকার ও সুরক্ষা আইন', year: 2013
+  },
+  1131: {
+    code: 'oema-2013', act_name: 'Overseas Employment and Migrants Act', act_name_bn: 'বৈদেশিক কর্মসংস্থান ও অভিবাসী আইন', year: 2013,
+    time_limits: {
+      '41': { en: "After a complaint, the investigation must be finished within 30 working days. If the complaint is proved, it can be settled within 3 months after that (section 41).", bn: "অভিযোগ পাওয়ার ৩০ কার্যদিবসের মধ্যে তদন্ত শেষ করতে হবে। প্রমাণিত হলে তদন্ত শেষের ৩ মাসের মধ্যে নিষ্পত্তি করা যাবে (ধারা ৪১)।" }
+    }
+  },
+  1262: {
+    code: 'rta-2018', act_name: 'Road Transport Act', act_name_bn: 'সড়ক পরিবহণ আইন', year: 2018
+  },
+  1684: {
+    code: 'htms-2026', act_name: 'Prevention and Suppression of Human Trafficking and Migrant Smuggling Act', act_name_bn: 'মানব পাচার ও অভিবাসী চোরাচালান প্রতিরোধ ও দমন আইন', year: 2026
   }
 };
 
 // Object keys that are numbers are always sorted, so the order is given here.
-const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674', '20', '25', '27', '64', '180', '305', '476', '835', '883', '1063', '1105', '1119', '1132', '1207', '1256', '1444', '36', '48', '90', '138', '232', '241', '1055', '1220', '1454', '11', '75', '957', '1276', '26', '46', '86', '88', '901', '1091', '1692', '1710'];
+const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674', '20', '25', '27', '64', '180', '305', '476', '835', '883', '1063', '1105', '1119', '1132', '1207', '1256', '1444', '36', '48', '90', '138', '232', '241', '1055', '1220', '1454', '11', '75', '957', '1276', '26', '46', '86', '88', '901', '1091', '1692', '1710', '921', '938', '1011', '1126', '1131', '1262', '1684'];
 
 /* Known conversion errors in the source site's Bangla text (old font conversion).
    Only unambiguous ones are fixed; every fix is counted per section. */

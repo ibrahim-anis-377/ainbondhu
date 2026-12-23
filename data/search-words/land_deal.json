@@ -37,6 +37,10 @@
     "bondhok": ["mortgage"],
     "বন্ধক": ["mortgage"],
     "refuse": ["refusal"],
-    "খতিয়ান": ["khatian"]
+    "খতিয়ান": ["khatian"],
+    "কতদিন": ["presenting","presented"],
+    "সময়": ["presenting","presented"],
+    "koto": ["presenting","presented"],
+    "deadline": ["presenting","presented"]
   }
 }
