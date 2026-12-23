@@ -8,8 +8,9 @@ const inline = code => code.replace(/<\/(script)/gi, '<\\/$1');
 
 const store = require('../lib/store');
 
-// Only the laws that the sample cases need, so the file stays small however large the library grows.
-const samples = JSON.parse(read('data/samples.json'));
+// Only a few topics and the laws they need, so the file stays small however large the library grows.
+const PREVIEW = ['rent', 'wages', 'job_loss', 'maternity', 'work_injury', 'consumer', 'legal_aid'];
+const samples = JSON.parse(read('data/samples.json')).filter(s => PREVIEW.includes(s.issue_type));
 const topics = store.topics.filter(t => samples.some(s => s.issue_type === t.id));
 const laws = store.laws.filter(l => topics.some(t => t.laws.includes(l.id) || (t.pre_case_mediation || []).some(id => store.lawOfSection(id) === l)));
 const acts = {}; laws.forEach(l => { acts[l.id] = store.act(l.id); });

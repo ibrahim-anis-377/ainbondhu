@@ -62,11 +62,66 @@ const ACTS = {
   1674: {
     code: 'lapaa-2026', act_name: 'Legal Aid Services (Amendment) Act', act_name_bn: 'আইনগত সহায়তা প্রদান (সংশোধন) আইন', year: 2026,
     include: n => ['1', '34'].includes(n) // where and when mediation is compulsory, and the schedule of disputes. The page of the main Act already has the rest.
+  },
+  20: {
+    code: 'da-1869', act_name: 'Divorce Act', act_name_bn: 'বিবাহ বিচ্ছেদ আইন', year: 1869
+  },
+  25: {
+    code: 'sma-1872', act_name: 'Special Marriage Act', act_name_bn: 'বিশেষ বিবাহ আইন', year: 1872
+  },
+  27: {
+    code: 'cma-1872', act_name: 'Christian Marriage Act', act_name_bn: 'খ্রিস্টান বিবাহ আইন', year: 1872
+  },
+  64: {
+    code: 'gwa-1890', act_name: 'Guardians and Wards Act', act_name_bn: 'অভিভাবক ও প্রতিপাল্য আইন', year: 1890
+  },
+  180: {
+    code: 'dmma-1939', act_name: 'Dissolution of Muslim Marriages Act', act_name_bn: 'মুসলিম বিবাহ বিচ্ছেদ আইন', year: 1939
+  },
+  305: {
+    code: 'mflo-1961', act_name: 'Muslim Family Laws Ordinance', act_name_bn: 'মুসলিম পারিবারিক আইন অধ্যাদেশ', year: 1961
+  },
+  476: {
+    code: 'mmdra-1974', act_name: 'Muslim Marriages and Divorces (Registration) Act', act_name_bn: 'মুসলিম বিবাহ ও তালাক (নিবন্ধন) আইন', year: 1974,
+    time_limits: {
+      '5': { en: "If someone other than the Nikah Registrar performed the marriage, the bridegroom must report it to the Registrar within thirty days (section 5).", bn: "নিকাহ রেজিস্ট্রার ছাড়া অন্য কেউ বিয়ে পড়ালে বরকে ত্রিশ দিনের মধ্যে রেজিস্ট্রারকে জানাতে হবে (ধারা ৫)।" },
+      '6': { en: "If the Nikah Registrar refuses to register a divorce, an appeal to the Registrar can be made within thirty days of the refusal (section 6).", bn: "নিকাহ রেজিস্ট্রার তালাক নিবন্ধন করতে অস্বীকার করলে ত্রিশ দিনের মধ্যে রেজিস্ট্রারের কাছে আপীল করা যায় (ধারা ৬)।" }
+    }
+  },
+  835: {
+    code: 'wcrpa-2000', act_name: 'Women and Children Repression Prevention Act', act_name_bn: 'নারী ও শিশু নির্যাতন দমন আইন', year: 2000
+  },
+  883: {
+    code: 'aca-2002', act_name: 'Acid Offences Prevention Act', act_name_bn: 'এসিড অপরাধ দমন আইন', year: 2002
+  },
+  1063: {
+    code: 'dva-2010', act_name: 'Domestic Violence (Prevention and Protection) Act', act_name_bn: 'পারিবারিক সহিংসতা (প্রতিরোধ ও সুরক্ষা) আইন', year: 2010
+  },
+  1105: {
+    code: 'hmra-2012', act_name: 'Hindu Marriage Registration Act', act_name_bn: 'হিন্দু বিবাহ নিবন্ধন আইন', year: 2012
+  },
+  1119: {
+    code: 'ca-2013', act_name: 'Children Act', act_name_bn: 'শিশু আইন', year: 2013
+  },
+  1132: {
+    code: 'pma-2013', act_name: 'Parents\' Maintenance Act', act_name_bn: 'পিতা-মাতার ভরণ-পোষণ আইন', year: 2013
+  },
+  1207: {
+    code: 'cmra-2017', act_name: 'Child Marriage Restraint Act', act_name_bn: 'বাল্যবিবাহ নিরোধ আইন', year: 2017,
+    time_limits: {
+      '18': { en: "A complaint about a child marriage offence must be made within two years of the offence (section 18).", bn: "বাল্যবিবাহের অপরাধের অভিযোগ অপরাধ সংঘটনের দুই বৎসরের মধ্যে করতে হবে (ধারা ১৮)।" }
+    }
+  },
+  1256: {
+    code: 'dpa-2018', act_name: 'Dowry Prohibition Act', act_name_bn: 'যৌতুক নিরোধ আইন', year: 2018
+  },
+  1444: {
+    code: 'fca-2023', act_name: 'Family Courts Act', act_name_bn: 'পারিবারিক আদালত আইন', year: 2023
   }
 };
 
 // Object keys that are numbers are always sorted, so the order is given here.
-const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674'];
+const ORDER = ['748', '1014', '952', '292', '1127', '834', '1674', '20', '25', '27', '64', '180', '305', '476', '835', '883', '1063', '1105', '1119', '1132', '1207', '1256', '1444'];
 
 /* Known conversion errors in the source site's Bangla text (old font conversion).
    Only unambiguous ones are fixed; every fix is counted per section. */

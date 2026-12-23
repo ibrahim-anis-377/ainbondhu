@@ -1549,5 +1549,810 @@
         }
       }
     }
+  },
+  {
+    "id": "sample-family",
+    "issue_type": "family",
+    "personal_law": "muslim",
+    "title_en": "Divorced by letter, and maintenance stopped",
+    "title_bn": "চিঠিতে তালাক, ভরণপোষণ বন্ধ",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My husband sent me this divorce paper and stopped giving money for me and our daughter. We were married under Muslim law. Is the divorce final? What about my dower and maintenance?",
+    "text_bn": "স্বামী আমাকে এই তালাকের কাগজ পাঠিয়েছে এবং আমার ও মেয়ের খরচ বন্ধ করে দিয়েছে। আমাদের বিয়ে মুসলিম আইনে হয়েছিল। তালাক কি হয়ে গেছে? আমার দেনমোহর ও ভরণপোষণের কী হবে?",
+    "document_name": "sample-divorce-paper.txt",
+    "document_text": "DIVORCE PAPER (SAMPLE - MADE-UP DETAILS)\nDate: 5 December 2026\nFrom: Mr. Kamal Example, Example Road, Bogura\nTo: Ms. Salma Example\n1. I divorce you by talaq from today.\n2. I will pay no maintenance from today.\n3. The dower of BDT 300,000 will be discussed later.\n(No copy to the Union Parishad Chairman is mentioned.)",
+    "demo_answers": {
+      "en": [
+        "I received only this paper. I do not know about the Chairman.",
+        "Yes, I have a copy.",
+        "One daughter, aged 4. I am not pregnant."
+      ],
+      "bn": [
+        "আমি শুধু এই কাগজ পেয়েছি। চেয়ারম্যানের কথা জানি না।",
+        "হ্যাঁ, কপি আছে।",
+        "একটি মেয়ে, বয়স ৪। আমি গর্ভবতী নই।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Divorce paper",
+          "text_excerpt": "Talaq from today. No maintenance. Dower of BDT 300,000 to be discussed later.",
+          "key_terms": {
+            "parties": [
+              "Kamal Example (Husband)",
+              "Salma Example (Wife)"
+            ],
+            "amounts": [
+              "Dower BDT 300,000"
+            ],
+            "dates": [
+              "Dated 5 December 2026"
+            ],
+            "obligations": [
+              "No maintenance from the date of the paper"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A wife received a divorce paper and her husband stopped paying maintenance.",
+          "questions": [
+            "Did you or the Chairman receive a formal notice?",
+            "Do you have your nikah nama?",
+            "Do you have children, and are you pregnant?"
+          ]
+        },
+        "triage": {
+          "issue_type": "family",
+          "urgency": "high",
+          "urgency_reason": "You and your child have no maintenance now, and the date of any notice matters.",
+          "unknowns": [
+            "Whether the Chairman received a notice, and when",
+            "How the nikah nama says the dower is to be paid"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "The divorce may not have taken effect yet",
+              "what_it_says": "Clause 1: divorce \"from today\". No notice to the Chairman is mentioned.",
+              "why_it_matters": "Section 7 of the Muslim Family Laws Ordinance says the husband must give the Chairman written notice and give the wife a copy. Unless it is revoked, the divorce takes effect only when ninety days have passed after the Chairman receives the notice. If the wife is pregnant, it can take longer.",
+              "citation_id": "mflo-1961-s7",
+              "quote": "shall not be effective until the expiration of ninety days",
+              "confidence": "high"
+            },
+            {
+              "title": "Maintenance has been stopped",
+              "what_it_says": "Clause 2: no maintenance from today.",
+              "why_it_matters": "Section 9 lets a wife who is not maintained adequately apply to the Chairman. An Arbitration Council can then issue a certificate with the amount the husband must pay. She can also use other legal remedies.",
+              "citation_id": "mflo-1961-s9",
+              "quote": "certificate specifying the amount",
+              "confidence": "high"
+            },
+            {
+              "title": "The dower is put off without a date",
+              "what_it_says": "Clause 3: the dower \"will be discussed later\".",
+              "why_it_matters": "Section 5 of the Family Courts Act gives the Family Court power to decide cases about dower, maintenance, divorce and the custody of children. Check in the nikah nama how the dower was to be paid.",
+              "citation_id": "fca-2023-s5",
+              "quote": "দেনমোহর",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A wife with a four-year-old daughter received a divorce paper dated 5 December 2026. Maintenance has stopped and the dower is unpaid.",
+          "facts": [
+            "The paper is dated 5 December 2026.",
+            "It does not mention a notice to the Chairman.",
+            "The dower is BDT 300,000 and has not been paid.",
+            "There is one daughter, aged 4.",
+            "She has a copy of the nikah nama."
+          ],
+          "next_steps": [
+            "Ask the Union Parishad or city office whether a notice was received, and on what date.",
+            "Keep the paper, its envelope and your nikah nama safe.",
+            "Write down what you and your daughter need each month.",
+            "Go to a legal aid provider and check every time limit with them."
+          ],
+          "draft_complaint": "To Mr. Kamal Example,\n\nI received your paper dated 5 December 2026.\n\nPlease tell me in writing whether you sent a notice to the Chairman, and on what date, and give me a copy.\n\nPlease also pay maintenance for me and our daughter, and tell me when you will pay my dower of BDT 300,000.\n\nSalma Example\n[date]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "তালাকের কাগজ",
+          "text_excerpt": "আজ থেকে তালাক। ভরণপোষণ নেই। ৩,০০,০০০ টাকা দেনমোহর নিয়ে পরে আলোচনা।",
+          "key_terms": {
+            "parties": [
+              "কামাল উদাহরণ (স্বামী)",
+              "সালমা উদাহরণ (স্ত্রী)"
+            ],
+            "amounts": [
+              "দেনমোহর ৩,০০,০০০ টাকা"
+            ],
+            "dates": [
+              "তারিখ ৫ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": [
+              "কাগজের তারিখ থেকে ভরণপোষণ নেই"
+            ]
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "স্ত্রী তালাকের কাগজ পেয়েছেন এবং স্বামী ভরণপোষণ বন্ধ করেছেন।",
+          "questions": [
+            "আপনি বা চেয়ারম্যান কি আনুষ্ঠানিক নোটিশ পেয়েছেন?",
+            "কাবিননামা কি আপনার কাছে আছে?",
+            "সন্তান আছে? আপনি কি গর্ভবতী?"
+          ]
+        },
+        "triage": {
+          "issue_type": "family",
+          "urgency": "high",
+          "urgency_reason": "আপনার ও সন্তানের ভরণপোষণ এখন বন্ধ, এবং নোটিশের তারিখ গুরুত্বপূর্ণ।",
+          "unknowns": [
+            "চেয়ারম্যান নোটিশ পেয়েছেন কি না, পেলে কবে",
+            "কাবিননামায় দেনমোহর কীভাবে দেওয়ার কথা"
+          ],
+          "refused": false
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "তালাক হয়তো এখনো কার্যকর হয়নি",
+              "what_it_says": "দফা ১: \"আজ থেকে\" তালাক। চেয়ারম্যানকে নোটিশ দেওয়ার কথা নেই।",
+              "why_it_matters": "মুসলিম পারিবারিক আইন অধ্যাদেশের ধারা ৭ অনুযায়ী স্বামীকে চেয়ারম্যানের কাছে লিখিত নোটিশ দিতে হয় এবং স্ত্রীকে কপি দিতে হয়। প্রত্যাহার না হলে, চেয়ারম্যান নোটিশ পাওয়ার পর নব্বই দিন পার হলে তবেই তালাক কার্যকর হয়। স্ত্রী গর্ভবতী হলে আরও সময় লাগতে পারে।",
+              "citation_id": "mflo-1961-s7",
+              "quote": "shall not be effective until the expiration of ninety days",
+              "confidence": "high"
+            },
+            {
+              "title": "ভরণপোষণ বন্ধ করা হয়েছে",
+              "what_it_says": "দফা ২: আজ থেকে ভরণপোষণ নেই।",
+              "why_it_matters": "ধারা ৯ অনুযায়ী পর্যাপ্ত ভরণপোষণ না পেলে স্ত্রী চেয়ারম্যানের কাছে আবেদন করতে পারেন। সালিশি পরিষদ তখন স্বামী কত টাকা দেবেন তার সার্টিফিকেট দিতে পারে। অন্য আইনি পথও খোলা থাকে।",
+              "citation_id": "mflo-1961-s9",
+              "quote": "certificate specifying the amount",
+              "confidence": "high"
+            },
+            {
+              "title": "দেনমোহরের কোনো তারিখ দেওয়া হয়নি",
+              "what_it_says": "দফা ৩: দেনমোহর নিয়ে \"পরে আলোচনা হবে\"।",
+              "why_it_matters": "পারিবারিক আদালত আইনের ধারা ৫ অনুযায়ী দেনমোহর, ভরণপোষণ, বিবাহ বিচ্ছেদ ও সন্তানের তত্ত্বাবধানের মোকদ্দমা পারিবারিক আদালত বিচার করতে পারে। দেনমোহর কীভাবে দেওয়ার কথা, কাবিননামায় দেখে নিন।",
+              "citation_id": "fca-2023-s5",
+              "quote": "দেনমোহর",
+              "confidence": "high"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "চার বছরের মেয়ের মা ৫ ডিসেম্বর ২০২৬ তারিখের তালাকের কাগজ পেয়েছেন। ভরণপোষণ বন্ধ, দেনমোহর বাকি।",
+          "facts": [
+            "কাগজের তারিখ ৫ ডিসেম্বর ২০২৬।",
+            "চেয়ারম্যানকে নোটিশ দেওয়ার কথা লেখা নেই।",
+            "দেনমোহর ৩,০০,০০০ টাকা, দেওয়া হয়নি।",
+            "একটি মেয়ে আছে, বয়স ৪।",
+            "কাবিননামার কপি আছে।"
+          ],
+          "next_steps": [
+            "ইউনিয়ন পরিষদ বা সিটি অফিসে জিজ্ঞেস করুন নোটিশ এসেছে কি না, কোন তারিখে।",
+            "কাগজ, খাম ও কাবিননামা নিরাপদে রাখুন।",
+            "আপনার ও মেয়ের মাসিক খরচ লিখে রাখুন।",
+            "আইনি সহায়তা প্রদানকারীর কাছে যান এবং প্রতিটি সময়সীমা জেনে নিন।"
+          ],
+          "draft_complaint": "জনাব কামাল উদাহরণ,\n\n৫ ডিসেম্বর ২০২৬ তারিখের আপনার কাগজ পেয়েছি।\n\nচেয়ারম্যানকে নোটিশ দিয়েছেন কি না, দিলে কোন তারিখে, তা লিখিতভাবে জানান এবং কপি দিন।\n\nআমার ও আমাদের মেয়ের ভরণপোষণ দিন এবং ৩,০০,০০০ টাকা দেনমোহর কবে দেবেন তা জানান।\n\nসালমা উদাহরণ\n[তারিখ]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-dowry",
+    "issue_type": "dowry",
+    "title_en": "Money demanded from her father, and violence",
+    "title_bn": "বাবার কাছে টাকা দাবি ও মারধর",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My husband and his mother want 2 lakh taka from my father. Last week he hit me because we did not pay. I have these messages. I am afraid.",
+    "text_bn": "স্বামী ও শাশুড়ি আমার বাবার কাছে ২ লাখ টাকা চায়। টাকা না দেওয়ায় গত সপ্তাহে সে আমাকে মেরেছে। এই মেসেজগুলো আছে। আমি ভয়ে আছি।",
+    "document_name": "sample-messages.txt",
+    "document_text": "PRINTED MESSAGES (SAMPLE - MADE-UP DETAILS)\n2 December 2026, from husband: \"Your father must send 2 lakh taka this month.\"\n9 December 2026, from mother-in-law: \"No money, no place in this house.\"\n15 December 2026, from husband: \"You saw what happened last night. Bring the money.\"",
+    "demo_answers": {
+      "en": [
+        "He is at work. I am at home.",
+        "Yes, at the upazila hospital. I have the slip.",
+        "My sister, who lives nearby."
+      ],
+      "bn": [
+        "সে কাজে গেছে। আমি বাসায়।",
+        "হ্যাঁ, উপজেলা হাসপাতালে। স্লিপ আছে।",
+        "আমার বোন, কাছেই থাকে।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Printed messages",
+          "text_excerpt": "Husband and mother-in-law ask for 2 lakh taka from her father and threaten her place in the house.",
+          "key_terms": {
+            "parties": [
+              "Husband",
+              "Mother-in-law",
+              "Wife"
+            ],
+            "amounts": [
+              "2 lakh taka"
+            ],
+            "dates": [
+              "2, 9 and 15 December 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A wife is being pressed for 2 lakh taka and was hit by her husband.",
+          "questions": [
+            "Are you safe right now?",
+            "Did you see a doctor?",
+            "Is there someone you trust?"
+          ]
+        },
+        "triage": {
+          "issue_type": "dowry",
+          "urgency": "high",
+          "urgency_reason": "You were hurt recently and the demand continues.",
+          "unknowns": [
+            "Whether children are at risk",
+            "Whether anyone else saw or heard it"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "Asking for dowry is an offence by itself",
+              "what_it_says": "Message of 2 December: her father must send 2 lakh taka.",
+              "why_it_matters": "Section 3 of the Dowry Prohibition Act makes it an offence for one side of a marriage to demand dowry from the other, directly or indirectly. The law does not require that the money was paid.",
+              "citation_id": "dpa-2018-s3",
+              "quote": "কোনো যৌতুক দাবি করেন",
+              "confidence": "high"
+            },
+            {
+              "title": "Violence for dowry is a separate, serious offence",
+              "what_it_says": "Message of 15 December refers to what happened \"last night\".",
+              "why_it_matters": "Section 11 of the Women and Children Repression Prevention Act covers a husband or his relatives who injure a woman for dowry, including simple hurt. Medical papers can help to prove it.",
+              "citation_id": "wcrpa-2000-s11",
+              "quote": "সাধারণ জখম",
+              "confidence": "high"
+            },
+            {
+              "title": "The messages could be lost",
+              "what_it_says": "The messages are on a phone in the same house.",
+              "why_it_matters": "I could not find a verified provision about this, so treat it as a practical risk. If it is safe, send copies to someone you trust and remove the sent message.",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A wife was asked for 2 lakh taka by her husband and mother-in-law, and was hit in December 2026.",
+          "facts": [
+            "The money was asked for on 2 December 2026 by message.",
+            "Another message on 9 December 2026 threatened her place in the house.",
+            "Her husband hit her on the night of 14 December 2026.",
+            "She has a hospital slip and the messages.",
+            "Her sister lives nearby."
+          ],
+          "next_steps": [
+            "Call 999 if you are in danger now, or 109 for support.",
+            "Contact a legal aid provider and check any time limit with them.",
+            "Keep the hospital slip and copies of the messages with someone you trust.",
+            "Plan with a trained helper where you could go if it happens again."
+          ],
+          "draft_complaint": "NOTES FOR MY LEGAL AID WORKER\n- What was asked: 2 lakh taka from my father, by message on 2 December 2026.\n- What happened: my husband hit me on the night of 14 December 2026.\n- Proof: messages, hospital slip.\n- Who knows: my sister.\n- What worries me: it may happen again at home.\n- Safe way to reach me: [number and time]\n- Help I want: [write here]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "ছাপানো মেসেজ",
+          "text_excerpt": "স্বামী ও শাশুড়ি বাবার কাছে ২ লাখ টাকা চাইছেন এবং বাসায় থাকা নিয়ে হুমকি দিচ্ছেন।",
+          "key_terms": {
+            "parties": [
+              "স্বামী",
+              "শাশুড়ি",
+              "স্ত্রী"
+            ],
+            "amounts": [
+              "২ লাখ টাকা"
+            ],
+            "dates": [
+              "২, ৯ ও ১৫ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "একজন স্ত্রীর কাছে ২ লাখ টাকা চাওয়া হচ্ছে এবং স্বামী তাঁকে মেরেছেন।",
+          "questions": [
+            "এই মুহূর্তে কি নিরাপদ আছেন?",
+            "ডাক্তার দেখিয়েছেন?",
+            "বিশ্বস্ত কেউ আছেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "dowry",
+          "urgency": "high",
+          "urgency_reason": "সম্প্রতি আঘাত পেয়েছেন এবং দাবি চলছে।",
+          "unknowns": [
+            "সন্তানেরা ঝুঁকিতে আছে কি না",
+            "আর কেউ দেখেছেন বা শুনেছেন কি না"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "যৌতুক চাওয়াটাই অপরাধ",
+              "what_it_says": "২ ডিসেম্বরের মেসেজ: বাবাকে ২ লাখ টাকা পাঠাতে হবে।",
+              "why_it_matters": "যৌতুক নিরোধ আইনের ধারা ৩ অনুযায়ী বিয়ের এক পক্ষ অন্য পক্ষের কাছে প্রত্যক্ষ বা পরোক্ষভাবে যৌতুক দাবি করলে সেটি অপরাধ। টাকা দেওয়া হয়েছে কি না তা শর্ত নয়।",
+              "citation_id": "dpa-2018-s3",
+              "quote": "কোনো যৌতুক দাবি করেন",
+              "confidence": "high"
+            },
+            {
+              "title": "যৌতুকের জন্য আঘাত আলাদা ও গুরুতর অপরাধ",
+              "what_it_says": "১৫ ডিসেম্বরের মেসেজে \"গত রাতের\" ঘটনার কথা আছে।",
+              "why_it_matters": "নারী ও শিশু নির্যাতন দমন আইনের ধারা ১১ অনুযায়ী যৌতুকের জন্য স্বামী বা তাঁর আত্মীয় কোনো নারীকে আঘাত করলে, সাধারণ জখম হলেও, তা অপরাধ। চিকিৎসার কাগজ প্রমাণে সাহায্য করতে পারে।",
+              "citation_id": "wcrpa-2000-s11",
+              "quote": "সাধারণ জখম",
+              "confidence": "high"
+            },
+            {
+              "title": "মেসেজগুলো হারিয়ে যেতে পারে",
+              "what_it_says": "মেসেজগুলো একই বাসার একটি ফোনে আছে।",
+              "why_it_matters": "এ বিষয়ে যাচাই করা বিধান পাইনি, তাই এটি ব্যবহারিক ঝুঁকি। নিরাপদ হলে বিশ্বস্ত কাউকে কপি পাঠান এবং পাঠানো মেসেজটি মুছে দিন।",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "স্বামী ও শাশুড়ি একজন স্ত্রীর কাছে ২ লাখ টাকা চেয়েছেন এবং ডিসেম্বর ২০২৬-এ তাঁকে মারা হয়েছে।",
+          "facts": [
+            "২ ডিসেম্বর ২০২৬ তারিখে মেসেজে টাকা চাওয়া হয়।",
+            "৯ ডিসেম্বর ২০২৬-এর মেসেজে বাসায় থাকা নিয়ে হুমকি দেওয়া হয়।",
+            "১৪ ডিসেম্বর ২০২৬ রাতে স্বামী তাঁকে মারেন।",
+            "হাসপাতালের স্লিপ ও মেসেজ আছে।",
+            "বোন কাছেই থাকেন।"
+          ],
+          "next_steps": [
+            "এখন বিপদে থাকলে ৯৯৯-এ, সহায়তার জন্য ১০৯-এ ফোন করুন।",
+            "আইনি সহায়তা প্রদানকারীর সাথে যোগাযোগ করুন এবং সময়সীমা জেনে নিন।",
+            "হাসপাতালের স্লিপ ও মেসেজের কপি বিশ্বস্ত কারও কাছে রাখুন।",
+            "আবার এমন হলে কোথায় যাবেন, প্রশিক্ষিত সহায়তাকারীর সাথে ঠিক করুন।"
+          ],
+          "draft_complaint": "আমার আইনি সহায়তা কর্মীর জন্য নোট\n- কী চাওয়া হয়েছে: ২ ডিসেম্বর ২০২৬ তারিখে মেসেজে বাবার কাছে ২ লাখ টাকা।\n- কী ঘটেছে: ১৪ ডিসেম্বর ২০২৬ রাতে স্বামী আমাকে মেরেছেন।\n- প্রমাণ: মেসেজ, হাসপাতালের স্লিপ।\n- কে জানেন: আমার বোন।\n- যে ভয় আছে: বাসায় আবার এমন হতে পারে।\n- নিরাপদে যোগাযোগের উপায়: [নম্বর ও সময়]\n- যে সাহায্য চাই: [এখানে লিখুন]"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-child-marriage",
+    "issue_type": "child_marriage",
+    "title_en": "A 15-year-old about to be married",
+    "title_bn": "১৫ বছরের মেয়ের বিয়ের আয়োজন",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My friend is in class 9 and is 15 years old. Her family is marrying her to a man of 27 on 1 January. She does not want it. How can this be stopped?",
+    "text_bn": "আমার বান্ধবী নবম শ্রেণিতে পড়ে, বয়স ১৫। পরিবার ১ জানুয়ারি ২৭ বছরের একজনের সাথে তার বিয়ে দিচ্ছে। সে রাজি না। কীভাবে এটা থামানো যায়?",
+    "document_name": "sample-invitation.txt",
+    "document_text": "WEDDING INVITATION (SAMPLE - MADE-UP DETAILS)\nBride: Mitu Example, Class 9, Example High School\nGroom: Sohel Example, aged 27\nDate: 1 January 2027, Example Village\n(Note by a teacher: school record gives the date of birth as 3 March 2011.)",
+    "demo_answers": {
+      "en": [
+        "Yes, but they do not let her go to school.",
+        "The school has her record.",
+        "Yes, our class teacher."
+      ],
+      "bn": [
+        "হ্যাঁ, কিন্তু স্কুলে যেতে দিচ্ছে না।",
+        "স্কুলে রেকর্ড আছে।",
+        "হ্যাঁ, আমাদের শ্রেণিশিক্ষক।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Wedding invitation",
+          "text_excerpt": "Wedding on 1 January 2027. The bride is in class 9.",
+          "key_terms": {
+            "parties": [
+              "Mitu Example (Bride)",
+              "Sohel Example (Groom)"
+            ],
+            "amounts": [],
+            "dates": [
+              "Wedding on 1 January 2027",
+              "Date of birth 3 March 2011 in the school record"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A 15-year-old girl is to be married on 1 January 2027 against her wish.",
+          "questions": [
+            "Is she safe now?",
+            "Is there proof of her age?",
+            "Does a teacher or relative support her?"
+          ]
+        },
+        "triage": {
+          "issue_type": "child_marriage",
+          "urgency": "high",
+          "urgency_reason": "The wedding is only days away.",
+          "unknowns": [
+            "Whether anyone has told a local official",
+            "Whether she can be contacted safely"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "The bride is a child under this law",
+              "what_it_says": "The school record gives 3 March 2011 as her date of birth.",
+              "why_it_matters": "Section 2 of the Child Marriage Restraint Act treats a girl under 18 and a boy under 21 as under age for marriage. A marriage where either side is under age is a child marriage. She is 15.",
+              "citation_id": "cmra-2017-s2",
+              "quote": "১৮ (আঠারো) বৎসর পূর্ণ করেন নাই",
+              "confidence": "high"
+            },
+            {
+              "title": "Local officials can stop it, if they are told in time",
+              "what_it_says": "The wedding is planned for 1 January 2027.",
+              "why_it_matters": "Section 4 names officials who can stop a child marriage after a written or spoken request from any person. They include the Upazila Nirbahi Officer, the officer in charge of the police station and local representatives.",
+              "citation_id": "cmra-2017-s4",
+              "quote": "লিখিত বা মৌখিক আবেদন",
+              "confidence": "high"
+            },
+            {
+              "title": "A court can also forbid the marriage",
+              "what_it_says": "The wedding is close and preparations have started.",
+              "why_it_matters": "Section 5 lets a court forbid a child marriage that is being arranged, on a complaint or on other information. Breaking that order is an offence.",
+              "citation_id": "cmra-2017-s5",
+              "quote": "নিষেধাজ্ঞা আরোপ করিতে পারিবে",
+              "confidence": "high"
+            },
+            {
+              "title": "A false age could be used",
+              "what_it_says": "The invitation does not show her age.",
+              "why_it_matters": "I could not find a verified provision about this in the sections supplied, so treat it as a practical risk. Ask the school to keep its record of her date of birth safe.",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A 15-year-old girl is to be married on 1 January 2027 against her wish.",
+          "facts": [
+            "She was born on 3 March 2011, according to the school.",
+            "The wedding is planned for 1 January 2027.",
+            "She does not want to marry.",
+            "She is being kept from school.",
+            "Her class teacher supports her."
+          ],
+          "next_steps": [
+            "Call 1098 or 109 today, or 999 if she is in danger.",
+            "Ask the teacher to tell the Upazila Nirbahi Officer or the police station.",
+            "Keep a copy of the school record.",
+            "Do not confront the family alone.",
+            "Contact a legal aid provider and check any time limit with them."
+          ],
+          "draft_complaint": "NOTES FOR THE HELPLINE OR LEGAL AID WORKER\n- Child: Mitu Example, aged 15, class 9, Example High School.\n- Planned wedding: 1 January 2027, Example Village.\n- Proof of age: school record, born 3 March 2011.\n- She does not want this marriage.\n- Trusted adult: class teacher, [name and number]\n- Please do not tell the family who reported this."
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "বিয়ের দাওয়াতপত্র",
+          "text_excerpt": "১ জানুয়ারি ২০২৭ বিয়ে। কনে নবম শ্রেণির ছাত্রী।",
+          "key_terms": {
+            "parties": [
+              "মিতু উদাহরণ (কনে)",
+              "সোহেল উদাহরণ (বর)"
+            ],
+            "amounts": [],
+            "dates": [
+              "বিয়ে ১ জানুয়ারি ২০২৭",
+              "স্কুলের রেকর্ডে জন্ম ৩ মার্চ ২০১১"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "১৫ বছরের একটি মেয়ের ইচ্ছার বিরুদ্ধে ১ জানুয়ারি ২০২৭ বিয়ের আয়োজন হয়েছে।",
+          "questions": [
+            "সে কি এখন নিরাপদ?",
+            "বয়সের প্রমাণ আছে?",
+            "কোনো শিক্ষক বা আত্মীয় কি পাশে আছেন?"
+          ]
+        },
+        "triage": {
+          "issue_type": "child_marriage",
+          "urgency": "high",
+          "urgency_reason": "বিয়ের আর কয়েক দিন বাকি।",
+          "unknowns": [
+            "কোনো কর্মকর্তাকে জানানো হয়েছে কি না",
+            "তার সাথে নিরাপদে যোগাযোগ করা যায় কি না"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "আইন অনুযায়ী কনে অপ্রাপ্তবয়স্ক",
+              "what_it_says": "স্কুলের রেকর্ডে জন্ম তারিখ ৩ মার্চ ২০১১।",
+              "why_it_matters": "বাল্যবিবাহ নিরোধ আইনের ধারা ২ অনুযায়ী বিয়ের ক্ষেত্রে ১৮ বছরের কম বয়সী মেয়ে ও ২১ বছরের কম বয়সী ছেলে অপ্রাপ্তবয়স্ক। যে কোনো এক পক্ষ অপ্রাপ্তবয়স্ক হলেই তা বাল্যবিবাহ। মেয়েটির বয়স ১৫।",
+              "citation_id": "cmra-2017-s2",
+              "quote": "১৮ (আঠারো) বৎসর পূর্ণ করেন নাই",
+              "confidence": "high"
+            },
+            {
+              "title": "সময়মতো জানালে স্থানীয় কর্মকর্তারা থামাতে পারেন",
+              "what_it_says": "বিয়ের তারিখ ১ জানুয়ারি ২০২৭।",
+              "why_it_matters": "ধারা ৪ অনুযায়ী যে কারও লিখিত বা মৌখিক আবেদনে কিছু কর্মকর্তা বাল্যবিবাহ বন্ধ করতে পারেন। তাঁদের মধ্যে আছেন উপজেলা নির্বাহী কর্মকর্তা, থানার ভারপ্রাপ্ত কর্মকর্তা ও স্থানীয় সরকারের প্রতিনিধি।",
+              "citation_id": "cmra-2017-s4",
+              "quote": "লিখিত বা মৌখিক আবেদন",
+              "confidence": "high"
+            },
+            {
+              "title": "আদালতও বিয়েটি নিষেধ করতে পারে",
+              "what_it_says": "বিয়ে কাছে এসে গেছে, প্রস্তুতি চলছে।",
+              "why_it_matters": "ধারা ৫ অনুযায়ী অভিযোগ বা অন্য তথ্যের ভিত্তিতে আদালত বাল্যবিবাহের ওপর নিষেধাজ্ঞা দিতে পারে। সেই আদেশ ভাঙা অপরাধ।",
+              "citation_id": "cmra-2017-s5",
+              "quote": "নিষেধাজ্ঞা আরোপ করিতে পারিবে",
+              "confidence": "high"
+            },
+            {
+              "title": "ভুল বয়স দেখানো হতে পারে",
+              "what_it_says": "দাওয়াতপত্রে তার বয়স নেই।",
+              "why_it_matters": "সরবরাহ করা ধারাগুলোতে এ বিষয়ে যাচাই করা বিধান পাইনি, তাই এটি ব্যবহারিক ঝুঁকি। স্কুলকে জন্ম তারিখের রেকর্ড নিরাপদে রাখতে বলুন।",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "১৫ বছরের একটি মেয়ের ইচ্ছার বিরুদ্ধে ১ জানুয়ারি ২০২৭ বিয়ের আয়োজন হয়েছে।",
+          "facts": [
+            "স্কুলের রেকর্ডে জন্ম ৩ মার্চ ২০১১।",
+            "বিয়ের তারিখ ১ জানুয়ারি ২০২৭।",
+            "সে বিয়ে করতে চায় না।",
+            "তাকে স্কুলে যেতে দেওয়া হচ্ছে না।",
+            "শ্রেণিশিক্ষক তার পাশে আছেন।"
+          ],
+          "next_steps": [
+            "আজই ১০৯৮ বা ১০৯-এ, বিপদ হলে ৯৯৯-এ ফোন করুন।",
+            "শিক্ষককে উপজেলা নির্বাহী কর্মকর্তা বা থানায় জানাতে বলুন।",
+            "স্কুলের রেকর্ডের কপি রাখুন।",
+            "একা পরিবারের মুখোমুখি হবেন না।",
+            "আইনি সহায়তা প্রদানকারীর সাথে যোগাযোগ করুন এবং সময়সীমা জেনে নিন।"
+          ],
+          "draft_complaint": "হেল্পলাইন বা আইনি সহায়তা কর্মীর জন্য নোট\n- শিশু: মিতু উদাহরণ, বয়স ১৫, নবম শ্রেণি, উদাহরণ উচ্চ বিদ্যালয়।\n- বিয়ের তারিখ: ১ জানুয়ারি ২০২৭, উদাহরণ গ্রাম।\n- বয়সের প্রমাণ: স্কুলের রেকর্ড, জন্ম ৩ মার্চ ২০১১।\n- সে এই বিয়ে চায় না।\n- বিশ্বস্ত ব্যক্তি: শ্রেণিশিক্ষক, [নাম ও নম্বর]\n- কে জানিয়েছে, দয়া করে পরিবারকে বলবেন না।"
+        }
+      }
+    }
+  },
+  {
+    "id": "sample-violence",
+    "issue_type": "violence",
+    "title_en": "Hurt at home and threatened",
+    "title_bn": "বাসায় মারধর ও হুমকি",
+    "note": "All names, addresses and amounts in this sample are made up.",
+    "text_en": "My husband beats me. Two days ago I went to the hospital. He says he will throw me out of the house if I tell anyone. We have two children.",
+    "text_bn": "স্বামী আমাকে মারধর করে। দুই দিন আগে হাসপাতালে গিয়েছিলাম। কাউকে বললে বাসা থেকে বের করে দেবে বলছে। আমাদের দুই সন্তান।",
+    "document_name": "sample-hospital-slip.txt",
+    "document_text": "HOSPITAL SLIP (SAMPLE - MADE-UP DETAILS)\nExample Upazila Health Complex\nDate: 17 December 2026\nPatient: Ms. Rina Example, aged 29\nFindings: bruises on the left arm and back.\nPatient says: injured at home by her husband.\nAdvice: rest, medicine, return after three days.",
+    "demo_answers": {
+      "en": [
+        "Yes, he comes home at night.",
+        "He has not hurt them, but they are scared.",
+        "My brother's house, in the next village."
+      ],
+      "bn": [
+        "হ্যাঁ, সে রাতে ফেরে।",
+        "ওদের মারেনি, তবে ভয়ে আছে।",
+        "পাশের গ্রামে ভাইয়ের বাড়ি।"
+      ]
+    },
+    "outputs": {
+      "en": {
+        "document": {
+          "doc_type": "Hospital slip",
+          "text_excerpt": "Bruises on the left arm and back. Patient says she was injured at home by her husband.",
+          "key_terms": {
+            "parties": [
+              "Rina Example (Patient)",
+              "Example Upazila Health Complex"
+            ],
+            "amounts": [],
+            "dates": [
+              "17 December 2026"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "english",
+          "summary": "A mother of two was injured by her husband and is threatened with losing her home.",
+          "questions": [
+            "Are you safe right now?",
+            "Are the children safe?",
+            "Is there somewhere safe you could go?"
+          ]
+        },
+        "triage": {
+          "issue_type": "violence",
+          "urgency": "high",
+          "urgency_reason": "You were injured two days ago and live with the person who hurt you.",
+          "unknowns": [
+            "Whether this was reported to the police before",
+            "A safe way to contact you"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "It may happen again",
+              "what_it_says": "The slip says she was injured at home by her husband.",
+              "why_it_matters": "Section 14 of the Domestic Violence Act lets a court give a protection order after hearing both sides. The order can forbid more violence, contact with her, and going to her place of work.",
+              "citation_id": "dva-2010-s14",
+              "quote": "সুরক্ষা আদেশ প্রদান করিতে পারিবে",
+              "confidence": "high"
+            },
+            {
+              "title": "Threat to throw her out of the home",
+              "what_it_says": "He says he will put her out of the house.",
+              "why_it_matters": "Section 10 says a person harmed by domestic violence has the right to live in the shared home because of the family relationship.",
+              "citation_id": "dva-2010-s10",
+              "quote": "বসবাসের অধিকার থাকিবে",
+              "confidence": "high"
+            },
+            {
+              "title": "She may not be able to go to court herself",
+              "what_it_says": "She says she cannot leave the house easily.",
+              "why_it_matters": "Section 11 lets someone else apply to the court for her, such as an enforcement officer, a service provider or another person.",
+              "citation_id": "dva-2010-s11",
+              "quote": "তাহার পক্ষে",
+              "confidence": "high"
+            },
+            {
+              "title": "Her phone may be checked",
+              "what_it_says": "She shares a phone with her husband.",
+              "why_it_matters": "I could not find a verified provision about this, so treat it as a practical risk. Use a trusted person's phone if you can, and clear the call list and this page.",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "A mother of two was injured at home by her husband, treated on 17 December 2026, and threatened with being put out of the house.",
+          "facts": [
+            "Hospital treatment on 17 December 2026 for bruises on the arm and back.",
+            "Her husband threatens to put her out of the house.",
+            "There are two children at home.",
+            "She shares a phone with her husband.",
+            "Her brother lives in the next village."
+          ],
+          "next_steps": [
+            "Call 999 if you are in danger now, or 109 for support.",
+            "Contact a legal aid provider and check any time limit with them.",
+            "Leave a copy of the hospital slip with someone you trust.",
+            "Plan with a trained helper how you and the children can stay safe."
+          ],
+          "draft_complaint": "NOTES FOR MY LEGAL AID WORKER\n- What happened: my husband beat me; treated at the health complex on 17 December 2026.\n- It has happened before: [dates, if you remember]\n- Threat: he says he will put me out of the house.\n- Children: two, at home with me.\n- Proof: hospital slip.\n- Safe place: my brother's house.\n- Safe way to reach me: [number and time]\n- Help I want: [write here]"
+        }
+      },
+      "bn": {
+        "document": {
+          "doc_type": "হাসপাতালের স্লিপ",
+          "text_excerpt": "বাঁ হাত ও পিঠে আঘাতের দাগ। রোগী বলেছেন, বাসায় স্বামীর হাতে আহত।",
+          "key_terms": {
+            "parties": [
+              "রিনা উদাহরণ (রোগী)",
+              "উদাহরণ উপজেলা স্বাস্থ্য কমপ্লেক্স"
+            ],
+            "amounts": [],
+            "dates": [
+              "১৭ ডিসেম্বর ২০২৬"
+            ],
+            "obligations": []
+          }
+        },
+        "intake": {
+          "input_style": "bangla",
+          "summary": "দুই সন্তানের মা স্বামীর হাতে আহত হয়েছেন এবং বাসা থেকে বের করে দেওয়ার হুমকি পাচ্ছেন।",
+          "questions": [
+            "এই মুহূর্তে কি নিরাপদ?",
+            "সন্তানেরা কি নিরাপদ?",
+            "যাওয়ার মতো নিরাপদ জায়গা আছে?"
+          ]
+        },
+        "triage": {
+          "issue_type": "violence",
+          "urgency": "high",
+          "urgency_reason": "দুই দিন আগে আহত হয়েছেন এবং যিনি আঘাত করেছেন তাঁর সাথেই থাকেন।",
+          "unknowns": [
+            "আগে পুলিশকে জানানো হয়েছে কি না",
+            "নিরাপদে যোগাযোগের উপায়"
+          ],
+          "refused": false,
+          "danger": true
+        },
+        "risk": {
+          "risks": [
+            {
+              "title": "আবার এমন হতে পারে",
+              "what_it_says": "স্লিপে লেখা, বাসায় স্বামীর হাতে আহত।",
+              "why_it_matters": "পারিবারিক সহিংসতা (প্রতিরোধ ও সুরক্ষা) আইনের ধারা ১৪ অনুযায়ী দুই পক্ষকে শুনে আদালত সুরক্ষা আদেশ দিতে পারে। আদেশে আবার সহিংসতা, যোগাযোগ বা কর্মস্থলে যাওয়া নিষেধ করা যায়।",
+              "citation_id": "dva-2010-s14",
+              "quote": "সুরক্ষা আদেশ প্রদান করিতে পারিবে",
+              "confidence": "high"
+            },
+            {
+              "title": "বাসা থেকে বের করে দেওয়ার হুমকি",
+              "what_it_says": "তিনি বলছেন বাসা থেকে বের করে দেবেন।",
+              "why_it_matters": "ধারা ১০ অনুযায়ী পারিবারিক সম্পর্কের কারণে ক্ষতিগ্রস্ত ব্যক্তির অংশীদারী বাসগৃহে থাকার অধিকার আছে।",
+              "citation_id": "dva-2010-s10",
+              "quote": "বসবাসের অধিকার থাকিবে",
+              "confidence": "high"
+            },
+            {
+              "title": "নিজে আদালতে যাওয়া কঠিন হতে পারে",
+              "what_it_says": "তিনি সহজে বাসা থেকে বের হতে পারেন না।",
+              "why_it_matters": "ধারা ১১ অনুযায়ী তাঁর পক্ষে প্রয়োগকারী কর্মকর্তা, সেবা প্রদানকারী বা অন্য কেউও আদালতে আবেদন করতে পারেন।",
+              "citation_id": "dva-2010-s11",
+              "quote": "তাহার পক্ষে",
+              "confidence": "high"
+            },
+            {
+              "title": "ফোন দেখে ফেলতে পারে",
+              "what_it_says": "স্বামীর সাথে একই ফোন ব্যবহার করেন।",
+              "why_it_matters": "এ বিষয়ে যাচাই করা বিধান পাইনি, তাই এটি ব্যবহারিক ঝুঁকি। সম্ভব হলে বিশ্বস্ত কারও ফোন ব্যবহার করুন, এবং কলের তালিকা ও এই পাতা মুছে দিন।",
+              "citation_id": null,
+              "quote": null,
+              "confidence": "medium"
+            }
+          ]
+        },
+        "memo": {
+          "summary": "দুই সন্তানের মা বাসায় স্বামীর হাতে আহত হয়ে ১৭ ডিসেম্বর ২০২৬ তারিখে চিকিৎসা নিয়েছেন এবং বাসা থেকে বের করে দেওয়ার হুমকি পাচ্ছেন।",
+          "facts": [
+            "১৭ ডিসেম্বর ২০২৬ তারিখে হাত ও পিঠের আঘাতের চিকিৎসা।",
+            "স্বামী বাসা থেকে বের করে দেওয়ার হুমকি দিচ্ছেন।",
+            "বাসায় দুই সন্তান।",
+            "স্বামীর সাথে একই ফোন ব্যবহার করেন।",
+            "পাশের গ্রামে ভাই থাকেন।"
+          ],
+          "next_steps": [
+            "এখন বিপদে থাকলে ৯৯৯-এ, সহায়তার জন্য ১০৯-এ ফোন করুন।",
+            "আইনি সহায়তা প্রদানকারীর সাথে যোগাযোগ করুন এবং সময়সীমা জেনে নিন।",
+            "হাসপাতালের স্লিপের কপি বিশ্বস্ত কারও কাছে রাখুন।",
+            "আপনি ও সন্তানেরা কীভাবে নিরাপদ থাকবেন, প্রশিক্ষিত সহায়তাকারীর সাথে ঠিক করুন।"
+          ],
+          "draft_complaint": "আমার আইনি সহায়তা কর্মীর জন্য নোট\n- কী ঘটেছে: স্বামী মারধর করেছেন; ১৭ ডিসেম্বর ২০২৬ স্বাস্থ্য কমপ্লেক্সে চিকিৎসা।\n- আগেও হয়েছে: [মনে থাকলে তারিখ]\n- হুমকি: বাসা থেকে বের করে দেবেন বলছেন।\n- সন্তান: দুজন, আমার সাথে।\n- প্রমাণ: হাসপাতালের স্লিপ।\n- নিরাপদ জায়গা: ভাইয়ের বাড়ি।\n- নিরাপদে যোগাযোগের উপায়: [নম্বর ও সময়]\n- যে সাহায্য চাই: [এখানে লিখুন]"
+        }
+      }
+    }
   }
 ]

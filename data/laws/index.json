@@ -111,5 +111,262 @@
     "topics": [
       "legal_aid"
     ]
+  },
+  {
+    "id": "20",
+    "code": "da-1869",
+    "act_name": "Divorce Act",
+    "act_name_bn": "বিবাহ বিচ্ছেদ আইন",
+    "year": 1869,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 63,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-20.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
+  },
+  {
+    "id": "25",
+    "code": "sma-1872",
+    "act_name": "Special Marriage Act",
+    "act_name_bn": "বিশেষ বিবাহ আইন",
+    "year": 1872,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 27,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-25.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
+  },
+  {
+    "id": "27",
+    "code": "cma-1872",
+    "act_name": "Christian Marriage Act",
+    "act_name_bn": "খ্রিস্টান বিবাহ আইন",
+    "year": 1872,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 88,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-27.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
+  },
+  {
+    "id": "64",
+    "code": "gwa-1890",
+    "act_name": "Guardians and Wards Act",
+    "act_name_bn": "অভিভাবক ও প্রতিপাল্য আইন",
+    "year": 1890,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 55,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-64.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
+  },
+  {
+    "id": "180",
+    "code": "dmma-1939",
+    "act_name": "Dissolution of Muslim Marriages Act",
+    "act_name_bn": "মুসলিম বিবাহ বিচ্ছেদ আইন",
+    "year": 1939,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 5,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-180.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
+  },
+  {
+    "id": "305",
+    "code": "mflo-1961",
+    "act_name": "Muslim Family Laws Ordinance",
+    "act_name_bn": "মুসলিম পারিবারিক আইন অধ্যাদেশ",
+    "year": 1961,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 14,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-305.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
+  },
+  {
+    "id": "476",
+    "code": "mmdra-1974",
+    "act_name": "Muslim Marriages and Divorces (Registration) Act",
+    "act_name_bn": "মুসলিম বিবাহ ও তালাক (নিবন্ধন) আইন",
+    "year": 1974,
+    "lang": "en",
+    "status": "in_force",
+    "section_count": 18,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-476.html",
+    "source_note": "Official English text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
+  },
+  {
+    "id": "835",
+    "code": "wcrpa-2000",
+    "act_name": "Women and Children Repression Prevention Act",
+    "act_name_bn": "নারী ও শিশু নির্যাতন দমন আইন",
+    "year": 2000,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 43,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-835.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "dowry",
+      "violence"
+    ]
+  },
+  {
+    "id": "883",
+    "code": "aca-2002",
+    "act_name": "Acid Offences Prevention Act",
+    "act_name_bn": "এসিড অপরাধ দমন আইন",
+    "year": 2002,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 30,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-883.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "violence"
+    ]
+  },
+  {
+    "id": "1063",
+    "code": "dva-2010",
+    "act_name": "Domestic Violence (Prevention and Protection) Act",
+    "act_name_bn": "পারিবারিক সহিংসতা (প্রতিরোধ ও সুরক্ষা) আইন",
+    "year": 2010,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 37,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1063.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "violence"
+    ]
+  },
+  {
+    "id": "1105",
+    "code": "hmra-2012",
+    "act_name": "Hindu Marriage Registration Act",
+    "act_name_bn": "হিন্দু বিবাহ নিবন্ধন আইন",
+    "year": 2012,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 15,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1105.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
+  },
+  {
+    "id": "1119",
+    "code": "ca-2013",
+    "act_name": "Children Act",
+    "act_name_bn": "শিশু আইন",
+    "year": 2013,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 100,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1119.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "violence"
+    ]
+  },
+  {
+    "id": "1132",
+    "code": "pma-2013",
+    "act_name": "Parents' Maintenance Act",
+    "act_name_bn": "পিতা-মাতার ভরণ-পোষণ আইন",
+    "year": 2013,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 9,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1132.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
+  },
+  {
+    "id": "1207",
+    "code": "cmra-2017",
+    "act_name": "Child Marriage Restraint Act",
+    "act_name_bn": "বাল্যবিবাহ নিরোধ আইন",
+    "year": 2017,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 22,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1207.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "child_marriage"
+    ]
+  },
+  {
+    "id": "1256",
+    "code": "dpa-2018",
+    "act_name": "Dowry Prohibition Act",
+    "act_name_bn": "যৌতুক নিরোধ আইন",
+    "year": 2018,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 11,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1256.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "dowry"
+    ]
+  },
+  {
+    "id": "1444",
+    "code": "fca-2023",
+    "act_name": "Family Courts Act",
+    "act_name_bn": "পারিবারিক আদালত আইন",
+    "year": 2023,
+    "lang": "bn",
+    "status": "in_force",
+    "section_count": 31,
+    "verified_count": 0,
+    "source_url": "https://bdlaws.minlaw.gov.bd/act-details-1444.html",
+    "source_note": "Official Bangla text from the Laws of Bangladesh website, extracted 2026-12-23.",
+    "topics": [
+      "family"
+    ]
   }
 ]

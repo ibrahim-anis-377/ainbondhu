@@ -44,7 +44,7 @@
     return {
       id: c.savedId || ('case-' + Date.now()), saved_at: new Date().toISOString(), lang: c.lang, sample_id: c.sample_id,
       text: c.text, document: c.document, triage: c.triage, entryIds: (c.entries || []).map(function (e) { return { id: e.id, score: e.score, matched: e.matched }; }),
-      risks: c.risks, verification: c.verification, memo: c.memo, memoRemoved: c.memoRemoved, live: c.live, mixed: c.mixed, model: c.model, trail: c.trail, rated: c.rated
+      personal_law: c.personal_law, risks: c.risks, verification: c.verification, memo: c.memo, memoRemoved: c.memoRemoved, live: c.live, mixed: c.mixed, model: c.model, trail: c.trail, rated: c.rated
     };
   }
   function saveCase(c) {
@@ -112,7 +112,7 @@
   }
   function offlineSections() { return Object.keys(OFF.acts).reduce(function (all, id) { return all.concat(OFF.acts[id]); }, []); }
   function offlineAgent(agent, input) {
-    var statutes = offlineSections();
+    var statutes = offlineSections().filter(function (e) { return agent !== 'retrieval' || window.ABLib.lawApplies(topicById(input.issue_type), e.act_id, input.personal_law); });
     var lang = input.lang === 'bn' ? 'bn' : 'en';
     if (agent === 'retrieval') {
       var hits = window.ABLib.retrieve({ issue_type: input.issue_type, text: input.text }, statutes, 5);
@@ -141,7 +141,7 @@
   /* ---------- case state ---------- */
   function newCase(sample) {
     var c = { stage: 'input', sample_id: sample ? sample.id : null, text: sample ? L(sample, 'text') : '', file: null, document_text: sample ? sample.document_text : '', document_name: sample ? sample.document_name : '',
-      lang: state.lang, document: null, intake: null, answers: [], triage: null, entries: [], risks: [], verification: null, memo: null, memoRemoved: [], live: false, mixed: false, aiSteps: 0, liveSteps: 0, model: null, error: null, busy: false, rated: null, trail: {} };
+      lang: state.lang, document: null, intake: null, answers: [], triage: null, entries: [], risks: [], verification: null, memo: null, memoRemoved: [], live: false, mixed: false, aiSteps: 0, liveSteps: 0, model: null, error: null, busy: false, rated: null, trail: {}, personal_law: (sample && sample.personal_law) || null };
     AGENTS.forEach(function (a) { c.trail[a] = 'wait'; });
     return c;
   }
@@ -194,9 +194,19 @@
       c.triage = triage;
       if (triage.refused) { c.stage = 'refused'; c.busy = false; render(); throw new Error('cancelled'); }
       if (triage.issue_type === 'out_of_scope') { c.stage = 'oos'; c.busy = false; render(); throw new Error('cancelled'); }
+      // Family and inheritance law depends on religion. The user chooses; the app never guesses it.
+      if (topicById(triage.issue_type).personal_laws && !c.personal_law) { c.stage = 'personal_law'; c.busy = false; render(); window.scrollTo(0, 0); throw new Error('cancelled'); }
+      return findLaw(c, base);
+    }).catch(fail);
+  }
+  function choosePersonalLaw(value) {
+    var c = state.c; c.personal_law = value; c.busy = true; c.stage = 'running'; render();
+    findLaw(c, function () { return { text: c.text, document: c.document, qa: qa() }; }).catch(fail);
+  }
+  function findLaw(c, base) {
+      var triage = c.triage;
       var searchText = [c.text, qa().map(function (p) { return p.a; }).join(' '), c.document ? JSON.stringify(c.document) : ''].join(' ');
-      return run('retrieval', { issue_type: triage.issue_type, text: searchText });
-    }).then(function (found) {
+      return run('retrieval', { issue_type: triage.issue_type, text: searchText, personal_law: c.personal_law }).then(function (found) {
       c.entries = found.entries; keepSections(found.entries); keepSections(found.pre_case_mediation);
       return run('risk', Object.assign(base(), { triage: c.triage, retrieved_ids: c.entries.map(function (e) { return e.id; }) }));
     }).then(function (risk) {
@@ -206,8 +216,8 @@
       c.verification = v; c.risks = v.risks;
       return run('memo', Object.assign(base(), { triage: c.triage, risks: c.risks }));
     }).then(function (m) {
-      c.memo = m.memo; c.memoRemoved = m.removed || []; c.busy = false; c.stage = 'result'; if (state.user) c.autoSaved = saveCase(c); render(); window.scrollTo(0, 0);
-    }).catch(fail);
+      c.memo = m.memo; c.memoRemoved = m.removed || []; c.busy = false; c.stage = 'result'; if (state.user && !sensitive(c)) c.autoSaved = saveCase(c); render(); window.scrollTo(0, 0);
+    });
   }
   function sampleById(id) { return (state.lib.samples || []).filter(function (s) { return s.id === id; })[0]; }
 
@@ -317,7 +327,7 @@
     return '<section class="card"><h2>' + esc(t('doc_title')) + '</h2><p><span class="chip">' + esc(d.doc_type) + '</span></p><dl class="kv">' + block('parties') + block('amounts') + block('dates') + block('obligations') + '</dl></section>';
   }
   function sampleCards() {
-    return '<div class="grid three">' + (state.lib.samples || []).map(function (s) {
+    return '<div class="grid three">' + (state.lib.samples || []).slice(0, 3).map(function (s) {
       return '<div class="card"><p><span class="chip">' + esc(issueLabel(s.issue_type)) + '</span></p><h3>' + esc(L(s, 'title')) + '</h3><p class="small muted">' + esc(t('made_up')) + '</p><button class="btn small" data-act="sample" data-id="' + esc(s.id) + '">' + esc(t('run_sample')) + '</button></div>';
     }).join('') + '</div>';
   }
@@ -326,7 +336,7 @@
   var HELPLINES = [
     { num: '999', key: 'hl_999' }, { num: '109', key: 'hl_109' }, { num: '1098', key: 'hl_1098' }, { id: 'legal_aid', num: '16430', key: 'hl_16430' }
   ];
-  var TOPIC_LINES = { violence: ['999', '109', '1098', '16430'], family: ['16430', '109'], land: ['16430'], police: ['16430', '999'], other: ['16430'] };
+  var TOPIC_LINES = { violence: ['999', '109', '1098', '16430'], other: ['16430'] };
   function helplineList(nums) {
     return '<ul class="helplines">' + HELPLINES.filter(function (h) { return !nums || nums.indexOf(h.num) !== -1; }).map(function (h) {
       return '<li><a class="hl-num" href="tel:' + h.num + '">' + h.num + '</a><span>' + esc(t(h.key)) + '</span></li>';
@@ -336,20 +346,37 @@
     return '<div class="banner err" role="alert"><strong>' + esc(t('danger_title')) + '</strong><br>' + esc(t('danger_text')) + helplineList(['999', '109', '1098']) + '</div>';
   }
 
+  /* Topics about violence, and any words that suggest danger, put the emergency numbers first. */
+  var DANGER_WORDS = /\b(?:beat(?:s|en|ing)?|hit(?:s|ting)? me|rap(?:e|ed|ing)|acid|kill|suicide|knife|strangl\w*|traffick\w*|abus(?:e|ed|es|ing)|violen\w*|child marriage|molest\w*|blackmail\w*|mar(?:e|che|dhor|chhe)|nirjaton|dhorshon|jouno|khun)\b|ধর্ষণ|নির্যাতন|এসিড|অ্যাসিড|মারধর|মারছে|(?:^|\s)মারে|মেরেছে|খুন|মেরে ফেল|আত্মহত্যা|পাচার|বাল্যবিবাহ|ব্ল্যাকমেইল/i;
+  function sensitive(c) { return !!(c.triage && (c.triage.danger || topicById(c.triage.issue_type).safety === 'sensitive')); }
+  function safetyFirst(c) { return sensitive(c) || DANGER_WORDS.test(String(c.text || '').normalize('NFC')) ? dangerBanner() : ''; }
+  function personalLawNote(c) {
+    if (!topicById(c.triage.issue_type).personal_laws) return '';
+    var none = !c.personal_law || c.personal_law === 'unsure';
+    return '<div class="banner info"><strong>' + esc(t('pl_used')) + ':</strong> ' + esc(t('pl_' + (none ? 'unsure' : c.personal_law))) + '<br>' + esc(t(none ? 'pl_note_none' : 'pl_note')) + (c.triage.issue_type === 'inheritance' ? '<br>' + esc(t('pl_inheritance_limit')) : '') + '</div>';
+  }
+  function draftBlock(it, m) {
+    var kind = it.draft_type;
+    if (kind === 'none') return '<h3>' + esc(t('memo_no_draft')) + '</h3><p>' + esc(t('memo_no_draft_text')) + '</p>';
+    var title = t(kind === 'authority' ? 'memo_draft_authority' : kind === 'helper_note' ? 'memo_draft_note' : 'memo_draft');
+    return '<h3>' + esc(title) + '</h3>' + (kind === 'helper_note' ? '<p class="small">' + esc(t('memo_note_warn')) + '</p>' : '') +
+      '<div class="draft" id="draft" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(title) + '">' + esc(m.draft_complaint) + '</div>';
+  }
+
   /* ---------- pages ---------- */
   function pageHome() {
     return '<section class="hero"><h1>' + esc(t('hero_title')) + '</h1><p>' + esc(t('hero_text')) + '</p></section>' + modeBanner() +
       '<div class="grid two"><a class="choice" href="#case" data-act="new" data-focus="text"><strong>' + esc(t('cta_describe')) + '</strong><span class="muted">' + esc(t('cta_describe_sub')) + '</span></a>' +
       '<a class="choice" href="#case" data-act="new" data-focus="file"><strong>' + esc(t('cta_upload')) + '</strong><span class="muted">' + esc(t('cta_upload_sub')) + '</span></a></div>' +
       '<section style="margin-top:22px"><h2>' + esc(t('scope_title')) + '</h2><ul class="chips">' + state.lib.issue_types.map(function (it) { return '<li class="chip">' + esc(L(it, 'label')) + '</li>'; }).join('') + '</ul><p class="small muted">' + esc(t('scope_more')) + '</p></section>' +
-      '<section><h2>' + esc(t('try_samples')) + '</h2><p class="muted">' + esc(t('try_samples_sub')) + '</p>' + sampleCards() + '</section>' +
+      '<section><h2>' + esc(t('try_samples')) + '</h2><p class="muted">' + esc(t('try_samples_sub')) + '</p>' + sampleCards() + '<p style="margin-top:12px"><a class="btn ghost" href="#samples">' + esc(t('all_samples')) + ' (' + state.lib.samples.length + ')</a></p></section>' +
       '<section class="grid three" style="margin-top:8px">' + [1, 2, 3].map(function (n) { return '<div class="card flat"><h3>' + esc(t('trust_' + n + '_t')) + '</h3><p class="small" style="margin:0">' + esc(t('trust_' + n + '_d')) + '</p></div>'; }).join('') + '</section>';
   }
 
   function pageCase() {
     var c = state.c || (state.c = newCase(null));
     var err = c.error ? '<div class="banner err" role="alert">' + esc(c.error) + '</div>' : '';
-    var head = '<h1>' + esc(t('case_title')) + '</h1>';
+    var head = '<h1>' + esc(t('case_title')) + '</h1>' + (c.stage === 'result' || (c.stage === 'input' && !c.busy && !c.error) ? '' : safetyFirst(c));
     var restart = '<p class="no-print"><button class="btn ghost small" data-act="new">' + esc(t('start_over')) + '</button></p>';
     if (c.stage === 'input') {
       var sample = sampleById(c.sample_id);
@@ -374,10 +401,15 @@
         '<button class="btn" data-act="analyse"' + (c.busy ? ' disabled' : '') + '>' + esc(t('analyse')) + '</button></div>' + trailCard() + restart;
     }
     if (c.stage === 'running') return head + trailCard();
+    if (c.stage === 'personal_law') {
+      var died = c.triage.issue_type === 'inheritance';
+      return head + '<div class="card"><h2>' + esc(t(died ? 'pl_ask_inheritance' : 'pl_ask')) + '</h2><p>' + esc(t('pl_why')) + '</p><div class="row">' +
+        Object.keys(topicById(c.triage.issue_type).personal_laws).concat('unsure').map(function (k) { return '<button class="btn ghost" data-act="personal-law" data-v="' + esc(k) + '">' + esc(t('pl_' + k)) + '</button>'; }).join('') + '</div></div>' + restart;
+    }
     if (c.stage === 'refused') return head + '<div class="card"><h2>' + esc(t('refused_title')) + '</h2><p>' + esc(t('refused_text')) + '</p>' + (c.triage.refusal_reason ? '<p class="muted">' + esc(c.triage.refusal_reason) + '</p>' : '') + '</div>' + restart;
     if (c.stage === 'oos') {
       var topic = (c.triage && c.triage.topic) || 'other';
-      return head + (c.triage && c.triage.danger ? dangerBanner() : '') +
+      return head + (topic === 'violence' && !safetyFirst(c) ? dangerBanner() : '') +
         '<div class="card"><h2>' + esc(t('oos_' + topic + '_title')) + '</h2><p>' + esc(fill(t('oos_' + topic + '_text'))) + '</p>' +
         '<h3>' + esc(t('oos_steps')) + '</h3>' + list(t('oos_' + topic + '_steps').split('|')) +
         '<h3>' + esc(t('hl_title')) + '</h3>' + helplineList(TOPIC_LINES[topic] || TOPIC_LINES.other) +
@@ -400,7 +432,7 @@
         '<span class="chip grey">' + esc(t('confidence')) + ': ' + esc(t('c_' + r.confidence)) + '</span></article>';
     }).join('');
     var cited = c.risks.filter(function (r) { return r.verified_citation; }).map(function (r) { return r.citation_id; }).filter(function (id, i, a) { return a.indexOf(id) === i; }).map(entryById).filter(Boolean);
-    var it = topicById(tr.issue_type), draftTitle = t(it.draft_type === 'authority' ? 'memo_draft_authority' : 'memo_draft');
+    var it = topicById(tr.issue_type);
     var m = c.memo;
     var memo = '<section class="card memo" id="memo"><h2>' + esc(t('memo_title')) + ' · ' + esc(issueLabel(tr.issue_type)) + '</h2><p class="small muted">' + esc(t('disclaimer')) + '</p>' +
       '<h3>' + esc(t('memo_summary')) + '</h3><p>' + esc(m.summary) + '</p>' +
@@ -409,8 +441,8 @@
       '<h3>' + esc(t('memo_provisions')) + '</h3>' + (cited.length ? cited.map(function (e) { return entryCard(e, '<div class="small" style="margin:.5em 0">' + sectionText(e) + '</div>'); }).join('<div style="height:8px"></div>') : '<p>' + esc(t('memo_none')) + '</p>') +
       '<h3>' + esc(t('memo_evidence')) + '</h3>' + list(L(it, 'evidence') || []) +
       '<h3>' + esc(t('memo_steps')) + '</h3>' + list(m.next_steps) +
-      '<h3>' + esc(draftTitle) + '</h3><div class="draft" id="draft" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(draftTitle) + '">' + esc(m.draft_complaint) + '</div>' +
-      '<div class="row no-print" style="margin-top:14px"><button class="btn" data-act="print">' + esc(t('download')) + '</button><button class="btn ghost" data-act="copy">' + esc(t('copy')) + '</button></div><p class="small muted no-print" style="margin:.6em 0 0">' + esc(t('print_hint')) + '</p></section>';
+      draftBlock(it, m) +
+      '<div class="row no-print" style="margin-top:14px"><button class="btn" data-act="print">' + esc(t('download')) + '</button>' + (it.draft_type === 'none' ? '' : '<button class="btn ghost" data-act="copy">' + esc(t('copy')) + '</button>') + '</div><p class="small muted no-print" style="margin:.6em 0 0">' + esc(t('print_hint')) + '</p></section>';
     var removed = (c.verification.removed || []).concat(c.memoRemoved || []);
     var how = '<details><summary>' + esc(t('how_title')) + '</summary><div class="inner">' +
       '<p><span class="chip ' + (c.live ? 'green' : 'amber') + '">' + esc(c.live ? t('how_mode_live') + (c.model || state.lib.model ? ': ' + (c.model || state.lib.model) : '') : t(c.mixed ? 'how_mode_mixed' : (state.lib.live ? 'how_mode_fallback' : 'how_mode_demo'))) + '</span></p>' +
@@ -422,7 +454,7 @@
     var fb = '<section class="card flat no-print center"><p style="margin-bottom:.6em"><strong>' + esc(t('feedback_q')) + '</strong></p>' + (c.rated === null
       ? '<div class="row" style="justify-content:center"><button class="btn ghost small" data-act="rate" data-v="1">' + esc(t('yes')) + '</button><button class="btn ghost small" data-act="rate" data-v="0">' + esc(t('no')) + '</button></div>'
       : '<p class="muted" style="margin:0">' + esc(t('feedback_thanks')) + '</p>') + '</section>';
-    return '<h1 class="no-print">' + esc(t('result_title')) + '</h1>' + (tr.danger ? dangerBanner() : '') + (c.live ? '' : '<div class="banner demo">' + esc(t(c.mixed ? 'how_mode_mixed' : (state.lib.live ? 'how_mode_fallback' : 'how_mode_demo'))) + '</div>') +
+    return '<h1 class="no-print">' + esc(t('result_title')) + '</h1>' + safetyFirst(c) + (it.draft_type === 'none' ? '<div class="banner err" role="alert"><strong>' + esc(t('accused_title')) + '</strong><br>' + esc(t('accused_text')) + helplineList(['16430']) + '</div>' : '') + personalLawNote(c) + (c.live ? '' : '<div class="banner demo">' + esc(t(c.mixed ? 'how_mode_mixed' : (state.lib.live ? 'how_mode_fallback' : 'how_mode_demo'))) + '</div>') +
       '<section class="card no-print"><div class="row"><span class="chip">' + esc(t('issue')) + ': ' + esc(issueLabel(tr.issue_type)) + '</span><span class="chip ' + urgencyClass + '">' + esc(t('urgency')) + ': ' + esc(t('u_' + tr.urgency)) + '</span></div>' +
       '<p style="margin-top:.8em">' + esc(tr.urgency_reason) + '</p>' + (tr.unknowns.length ? '<h3>' + esc(t('unknowns')) + '</h3>' + list(tr.unknowns) : '') + '</section>' +
       '<section class="card no-print"><h2>' + esc(t('deadline_title')) + '</h2>' + deadline + '</section>' + mediationCard(tr) +
@@ -431,11 +463,21 @@
   }
 
   function pageSamples() {
-    return '<h1>' + esc(t('samples_title')) + '</h1><p>' + esc(t('samples_intro')) + '</p>' + modeBanner() + (state.lib.samples || []).map(function (s) {
-      return '<div class="card"><p><span class="chip">' + esc(issueLabel(s.issue_type)) + '</span> <span class="chip grey">' + esc(t('made_up')) + '</span></p><h2>' + esc(L(s, 'title')) + '</h2><p>' + esc(L(s, 'text')) + '</p>' +
+    return '<h1>' + esc(t('samples_title')) + '</h1><p>' + esc(t('samples_intro')) + '</p>' + modeBanner() + sampleGroups().map(function (g) { return '<h2 style="margin-top:1.4em">' + esc(t('g_' + g.id)) + '</h2>' + g.samples.map(sampleCard).join(''); }).join('');
+  }
+  function sampleGroups() { // in the order of the topics
+    var groups = [];
+    state.lib.issue_types.forEach(function (it) {
+      var list = state.lib.samples.filter(function (s) { return s.issue_type === it.id; }); if (!list.length) return;
+      var g = groups.filter(function (x) { return x.id === it.group; })[0]; if (!g) groups.push(g = { id: it.group, samples: [] });
+      g.samples = g.samples.concat(list);
+    });
+    return groups;
+  }
+  function sampleCard(s) {
+      return '<div class="card"><p><span class="chip">' + esc(issueLabel(s.issue_type)) + '</span> <span class="chip grey">' + esc(t('made_up')) + '</span></p><h3>' + esc(L(s, 'title')) + '</h3><p>' + esc(L(s, 'text')) + '</p>' +
         '<details><summary>' + esc(t('view_doc')) + '</summary><div class="inner"><pre class="doc">' + esc(s.document_text) + '</pre></div></details>' +
         '<button class="btn" data-act="sample" data-id="' + esc(s.id) + '">' + esc(t('run_sample')) + '</button></div>';
-    }).join('');
   }
   /* The Library page lists the laws; the sections of a law are loaded when it is opened. */
   state.openActs = {}; state.actErrors = {}; state.actSections = {};
@@ -547,6 +589,7 @@
   }
   function saveCard(c) {
     if (!state.user) return '<section class="card flat no-print"><p style="margin-bottom:.6em">' + esc(t('save_need_login')) + '</p><button class="btn small" data-act="login-to-save">' + esc(t('nav_login')) + '</button></section>';
+    if (sensitive(c) && !c.savedId) return '<section class="card flat no-print"><p style="margin-bottom:.6em">' + esc(t('save_sensitive')) + '</p><button class="btn ghost small" data-act="save-case">' + esc(t('save_anyway')) + '</button></section>';
     var msg = c.fromSaved ? t('save_opened') : (c.autoSaved === false ? t('save_failed') : t('save_done'));
     return '<section class="card flat no-print"><p style="margin-bottom:.6em">' + esc(msg) + '</p><div class="row"><button class="btn small" data-act="save-case">' + esc(t('save_changes')) + '</button><a class="btn ghost small" href="#cases">' + esc(t('nav_cases')) + '</a></div></section>';
   }
@@ -576,6 +619,7 @@
     else if (act === 'sample') { state.c = newCase(sampleById(el.getAttribute('data-id'))); go('case'); window.scrollTo(0, 0); startCase(); }
     else if (act === 'start') startCase();
     else if (act === 'analyse') analyse();
+    else if (act === 'personal-law') choosePersonalLaw(el.getAttribute('data-v'));
     else if (act === 'mic') toggleMic();
     else if (act === 'rmfile') { keepText(); state.c.file = null; state.c.document_text = ''; state.c.document_name = ''; state.c.sample_id = null; render(); }
     else if (act === 'print') window.print();

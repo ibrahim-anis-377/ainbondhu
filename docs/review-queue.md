@@ -60,3 +60,45 @@ Four made-up cases were added (losing a job, maternity, injury at work, legal ai
 ### Search gaps
 
 Of 37 test questions with a known right section, 35 found it. Two did not: a Bangla question about the amount of compensation after a death (Labour Act 151), and a Banglish question that asks about adulterated food and where to complain together (Food Safety Act 25). Both still found related sections.
+
+## Group B: family, and safety at home (23 December 2026)
+
+### Key sections
+
+| Topic | Section | Why it is a key section |
+|---|---|---|
+| Marriage, divorce and maintenance | [Family Courts Act 5](https://bdlaws.minlaw.gov.bd/act-details-1444.html) | Which cases the Family Court decides |
+| Marriage, divorce and maintenance (Muslim law only) | [Muslim Family Laws Ordinance 7](https://bdlaws.minlaw.gov.bd/act-details-305.html) | Notice of talaq and the ninety days |
+| Marriage, divorce and maintenance (Muslim law only) | Muslim Family Laws Ordinance 9 | Maintenance through the Chairman |
+| Dowry | [Dowry Prohibition Act 3](https://bdlaws.minlaw.gov.bd/act-details-1256.html) | Demanding dowry is an offence |
+| Dowry | [Women and Children Repression Prevention Act 11](https://bdlaws.minlaw.gov.bd/act-details-835.html) | Violence for dowry |
+| Child marriage | [Child Marriage Restraint Act 2](https://bdlaws.minlaw.gov.bd/act-details-1207.html) | Minimum ages |
+| Child marriage | Child Marriage Restraint Act 4 and 5 | Who can stop it, and the court's order |
+| Violence and abuse | [Domestic Violence Act 10, 11 and 14](https://bdlaws.minlaw.gov.bd/act-details-1063.html) | Living in the shared home, who can apply, and protection orders |
+| Violence and abuse | Women and Children Repression Prevention Act 25ক | The police station must record the complaint |
+
+### Time limits
+
+| Section | Summary to check |
+|---|---|
+| Muslim Marriages and Divorces (Registration) Act 5 | The bridegroom reports the marriage within thirty days if someone other than the Registrar performed it |
+| Muslim Marriages and Divorces (Registration) Act 6 | Appeal against a refusal to register a divorce: thirty days |
+| Child Marriage Restraint Act 18 | Complaint: two years from the offence |
+
+### Questions for a lawyer
+
+1. **Special Marriage Act 1872, section 2** gives lower marriage ages (18 and 14) than the Child Marriage Restraint Act 2017 (21 and 18). The app should follow the 2017 Act. Can the section 2 ages mislead a reader?
+2. **Which law applies.** The app asks the user which law the marriage was made under, and never guesses. For "something else, or not sure" it uses only laws for everyone. Buddhist marriages are in that group. Is that right? The Divorce Act 1869 is used for both Christian and Special Marriage Act marriages. Is that right?
+3. **Hindu marriage.** The library has only the registration law, so the app cannot explain separation, maintenance or custody under Hindu law, apart from the Family Courts Act and the Guardians and Wards Act.
+4. **Amendments to the Women and Children Repression Prevention Act.** Almost all new wording of the 2020 and 2026 amendments (1351 and 1714) is on the page of the main Act. Two short passages, in the changes to sections 19 and 26, were not matched automatically. Please compare those two sections.
+5. **English names** of the Bangla laws, and Bangla names of the English laws, are our translations.
+
+### Safety choices to approve
+
+- For dowry, child marriage and violence, the app writes private notes for a helper, never a message to the person who caused the harm.
+- Those cases are not saved automatically, because a phone may be shared.
+- The emergency numbers appear first when the topic is sensitive or the text has a danger word. Please test this list with someone who works with survivors.
+
+### Sample cases
+
+Four made-up cases were added (divorce and maintenance, dowry, child marriage, violence at home). Please have someone with experience of this work read them.

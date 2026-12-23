@@ -44,7 +44,7 @@ test('every topic is complete and points to laws and core sections that exist', 
     assert.ok(t.helplines.length);
     assert.ok(['letter', 'authority', 'helper_note', 'none'].includes(t.draft_type));
     assert.ok(['standard', 'sensitive'].includes(t.safety));
-    const core = store.forTopic(t.id).filter(e => e.core).map(e => e.id);
+    const core = t.laws.flatMap(id => store.act(id)).filter(e => e.core.includes(t.id)).map(e => e.id);
     assert.deepStrictEqual(core.sort(), [...t.core_sections].sort());
     assert.ok(fs.existsSync(path.join(__dirname, '../data/search-words', t.id + '.json')), t.id + ' has search words');
   }

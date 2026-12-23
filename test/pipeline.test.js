@@ -4,7 +4,8 @@ delete process.env.GEMINI_API_KEY; // tests run in demo mode
 const { retrieve } = require('../lib/retrieval');
 const { verifyRisks, verifyMemo } = require('../lib/verifier');
 const { runAgent, library } = require('../lib/agents');
-const statutes = require('../lib/store').all();
+const store = require('../lib/store');
+const statutes = store.all();
 const samples = require('../data/samples.json');
 
 test('retrieval finds the right official sections from English, Bangla and Banglish', () => {
@@ -22,8 +23,8 @@ test('retrieval finds the right official sections from English, Bangla and Bangl
 });
 
 test('statute library holds official text for all its Acts', () => {
-  const acts = new Set(statutes.map(e => e.act_name));
-  assert.deepStrictEqual([...acts].sort(), ['Bangladesh Labour Act', 'Consumer Rights Protection Act', 'Food Safety Act', 'Legal Aid Services (Amendment) Act', 'Legal Aid Services Act', 'Premises Rent Control Act', 'Rent Receipt Ordinance']);
+  assert.deepStrictEqual([...new Set(statutes.map(e => e.act_id))].sort(), store.laws.map(l => l.id).sort());
+  for (const name of ['Bangladesh Labour Act', 'Consumer Rights Protection Act', 'Premises Rent Control Act']) assert.ok(statutes.some(e => e.act_name === name), name);
   assert.ok(statutes.length > 90);
   assert.ok(statutes.every(e => (e.lang === 'en' ? e.text_en : e.text_bn) && e.source_type === 'official' && /bdlaws\.minlaw\.gov\.bd/.test(e.source_url)));
   assert.strictEqual(new Set(statutes.map(e => e.id)).size, statutes.length, 'ids are unique');
@@ -78,7 +79,7 @@ for (const lang of ['en', 'bn']) {
       const qa = intake.questions.map((q, i) => ({ q, a: s.demo_answers[lang][i] }));
       const triage = await runAgent('triage', { ...base, document, qa });
       assert.strictEqual(triage.issue_type, s.issue_type);
-      const found = await runAgent('retrieval', { issue_type: triage.issue_type, text: base.text + ' ' + JSON.stringify(document) });
+      const found = await runAgent('retrieval', { issue_type: triage.issue_type, personal_law: s.personal_law, text: base.text + ' ' + JSON.stringify(document) });
       const ids = found.entries.map(e => e.id);
       assert.ok(ids.length >= 1);
       const risk = await runAgent('risk', { ...base, document, qa, triage, retrieved_ids: ids });
@@ -89,7 +90,8 @@ for (const lang of ['en', 'bn']) {
       else assert.strictEqual(verified.removed.length, 0);
       const memo = await runAgent('memo', { ...base, document, qa, triage, risks: verified.risks });
       assert.strictEqual(memo.removed.length, 0);
-      assert.ok(memo.memo.draft_complaint.length > 50);
+      if (store.topics.find(t => t.id === s.issue_type).draft_type === 'none') assert.strictEqual(memo.memo.draft_complaint, '');
+      else assert.ok(memo.memo.draft_complaint.length > 50);
     });
   }
 }
