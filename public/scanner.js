@@ -74,9 +74,10 @@
     return attempt(pages, 1);
   }
 
-  /* options: t(key) -> text, num(n) -> number in the page language, maxBytes, onDone({ mime, data, pages }) */
+  /* options: t(key) -> text, num(n) -> number in the page language, maxBytes, onDone({ mime, data, pages }).
+     With onPhoto(blob) in place of onDone, the first photo is handed over at once (used by the AI helper). */
   function open(options) {
-    var t = options.t, num = options.num;
+    var t = options.t, num = options.num, single = !!options.onPhoto, hint = single ? 'chat_camera_hint' : 'scan_hint';
     if (document.getElementById('scanner')) return;
     var pages = []; var stream = null; var cameras = []; var cameraId = null; var busy = false; var closed = false; var askedToDiscard = false; var request = 0;
 
@@ -93,6 +94,7 @@
     $('title').textContent = t('scan_title'); $('close').textContent = t('scan_close'); $('take').textContent = t('scan_take');
     $('switch').textContent = t('scan_switch'); $('retry').textContent = t('retry'); $('add').textContent = t('scan_add');
     video.setAttribute('aria-label', t('scan_title'));
+    if (single) { $('title').textContent = t('chat_camera_title'); $('done').hidden = true; $('take').classList.remove('ghost'); $('files').multiple = false; }
 
     function say(text, isError) { $('status').textContent = text; $('status').className = 'small ' + (isError ? 'mic-error' : 'muted'); }
     function full() { return pages.length >= MAX_PAGES; }
@@ -107,7 +109,7 @@
         var li = document.createElement('li'); var img = document.createElement('img'); var button = document.createElement('button');
         img.src = p.url; img.alt = t('scan_page') + ' ' + num(i + 1);
         button.type = 'button'; button.textContent = '×'; button.setAttribute('aria-label', t('scan_remove') + ' ' + num(i + 1));
-        button.onclick = function () { if (busy) return; URL.revokeObjectURL(p.url); pages.splice(pages.indexOf(p), 1); drawPages(); say(t('scan_hint')); $('take').focus(); };
+        button.onclick = function () { if (busy) return; URL.revokeObjectURL(p.url); pages.splice(pages.indexOf(p), 1); drawPages(); say(t(hint)); $('take').focus(); };
         li.appendChild(img); li.appendChild(button); list.appendChild(li);
       });
       list.scrollLeft = list.scrollWidth; refresh();
@@ -129,7 +131,7 @@
         track.onended = function () { cameraFailed('scan_failed'); }; // unplugged, or taken by another app
         cameraId = (track.getSettings && track.getSettings().deviceId) || cameraId;
         var playing = video.play(); if (playing) playing.catch(function () { /* autoplay continues */ });
-        say(t('scan_hint')); refresh();
+        say(t(hint)); refresh();
         return navigator.mediaDevices.enumerateDevices().then(function (all) { // names and ids are only given after permission
           cameras = all.filter(function (d) { return d.kind === 'videoinput'; }); $('switch').hidden = cameras.length < 2;
         }).catch(function () { /* the switch button stays hidden */ });
@@ -144,6 +146,7 @@
       pages.forEach(function (p) { URL.revokeObjectURL(p.url); });
       window.removeEventListener('popstate', close); if (dialog.open) dialog.close(); dialog.remove();
     }
+    function finish(photo) { close(); options.onPhoto(photo.blob); }
     function askToClose() { // photos are only lost after a second press
       if (pages.length && !askedToDiscard) { askedToDiscard = true; say(t('scan_discard'), true); } else close();
     }
@@ -162,7 +165,7 @@
       busy = true; refresh();
       $('flash').classList.remove('on'); void $('flash').offsetWidth; $('flash').classList.add('on');
       toJpeg(video, video.videoWidth, video.videoHeight, SIZES[0][0], SIZES[0][1]).then(function (photo) {
-        if (closed) return; addPage(photo);
+        if (closed) return; if (single) return finish(photo); addPage(photo);
         say(full() ? t('scan_full') : t('scan_page') + ' ' + num(pages.length) + ' ' + t('scan_taken'));
       }, function () { say(t('scan_failed'), true); }).then(function () { busy = false; if (!closed) { drawPages(); (full() ? $('done') : $('take')).focus(); } });
     };
@@ -170,7 +173,7 @@
       var files = Array.prototype.slice.call(this.files, 0, MAX_PAGES - pages.length); var bad = false; this.value = '';
       busy = true; refresh();
       files.reduce(function (chain, f) {
-        return chain.then(function () { return loadImage(f); }).then(function (img) { return toJpeg(img, img.naturalWidth, img.naturalHeight, SIZES[0][0], SIZES[0][1]); }).then(function (p) { if (!closed) addPage(p); }).catch(function () { bad = true; });
+        return chain.then(function () { return loadImage(f); }).then(function (img) { return toJpeg(img, img.naturalWidth, img.naturalHeight, SIZES[0][0], SIZES[0][1]); }).then(function (p) { if (closed) return; if (single) finish(p); else addPage(p); }).catch(function () { bad = true; });
       }, Promise.resolve()).then(function () { busy = false; if (!closed) { say(bad ? t('file_type') : full() ? t('scan_full') : '', bad); drawPages(); } });
     };
     $('done').onclick = function () {

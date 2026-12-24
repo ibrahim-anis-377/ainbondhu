@@ -242,7 +242,11 @@ TASK: You are the Memo agent. Write a one-page case memo the user can take to a 
 SCHEMA: {"summary": string (one or two sentences), "facts": string[], "next_steps": string[], "draft_complaint": string}
 ```
 
-### B7. Agents without prompts
+### B7. Helper agent (chat)
+
+The prompt is `AGENTS.assistant` in `lib/agents.js`. It asks for one or two short sentences, up to three suggestions, one page of the site, a danger flag, and a description if a picture is attached. Code then removes any sentence of the reply that names an Act, section, court or deadline, because the chat does not retrieve any law.
+
+### B8. Agents without prompts
 
 Retrieval and Verifier are plain code and use no prompts. See [architecture.md](architecture.md).
 

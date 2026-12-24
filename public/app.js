@@ -323,6 +323,7 @@
   var ICONS = {
     write: 'M8 5h17l7 7v21H8zM25 5v7h7M13 18h14M13 23h14M13 28h8',
     camera: 'M5 12h7l3-5h10l3 5h7v20H5zM20 15a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13',
+    chat: 'M6 8h28v20H19l-8 7v-7H6zM13 15h14M13 21h9',
     law: 'M20 10Q13 5 4 7v23q9-2 16 3q7-5 16-3V7q-9-2-16 3zM20 10v23M9 14l6 1M9 20l6 1M31 14l-6 1M31 20l-6 1',
     steps: 'M6 10l3 3l5-6M19 10h15M6 21l3 3l5-6M19 21h15M6 32l3 3l5-6M19 32h15',
     lock: 'M9 18h22v16H9zM13 18v-5a7 7 0 0 1 14 0v5M20 24v4',
@@ -366,7 +367,8 @@
       '<button class="btn ghost small lang-btn" data-act="lang" lang="' + (state.lang === 'bn' ? 'en' : 'bn') + '">' + esc(t('lang_switch')) + '</button>' +
       '<button class="btn ghost small menu-btn" data-act="menu" aria-expanded="' + state.menuOpen + '" aria-controls="menu">' + esc(t('menu')) + '</button>' +
       '<nav id="menu" class="menu' + (state.menuOpen ? ' open' : '') + '" aria-label="' + esc(t('menu')) + '">' +
-      '<div class="nav-main">' + navLink(['', 'nav_home']) + NAV_GROUPS.map(function (g) { return navGroup(g); }).join('') + '</div>' + account +
+      '<div class="nav-main">' + navLink(['', 'nav_home']) + NAV_GROUPS.map(function (g) { return navGroup(g); }).join('') +
+      '<button type="button" class="nav-ai" data-act="ask" aria-haspopup="dialog" aria-expanded="false">' + icon('chat', 'chat-mark') + esc(t('nav_ai')) + '<small>' + esc(t('nav_d_ai')) + '</small></button></div>' + account +
       '</nav></div></div></header>' +
       '<main id="main" tabindex="-1"><div class="wrap">' + content + '</div></main>' +
       '<footer><div class="wrap"><p>' + esc(t('footer')) + '</p><p>' + esc(t('disclaimer')) + '</p>' + photoCredit() + '</div></footer>';
@@ -685,7 +687,10 @@
     var r = route();
     var pages = { '': pageHome, login: pageLogin, cases: pageCases, 'case': pageCase, samples: pageSamples, library: pageLibrary, help: pageHelp, impact: pageImpact, about: function () { return pageStatic('about', 'about_title'); }, partners: function () { return pageStatic('partners', 'partners_title'); } };
     app.innerHTML = shell(pages[r]());
+    window.ABAssistant.sync();
   }
+  window.ABAssistant.init({ t: t, root: app, lang: function () { return state.lang; }, live: function () { return !!(state.lib && state.lib.live); },
+    send: function (input) { return apiAgent('assistant', input).then(function (r) { return r.output; }); } });
   function load() {
     state.loadError = null; render();
     apiLibrary().then(function (lib) { state.lib = lib; render(); }).catch(function (e) { state.loadError = 'Could not reach the AinBondhu server (' + e.message + ').'; render(); });
@@ -697,6 +702,10 @@
     if (act === 'lang') { keepText(); state.lang = state.lang === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('ab_lang', state.lang); } catch (e) { /* ignore */ } render(); }
     else if (act === 'menu') { state.menuOpen = !state.menuOpen; keepText(); render(); }
     else if (act === 'group') { closeGroups(el); el.setAttribute('aria-expanded', String((ev.detail > 0 && hoverGroup === el.parentNode) || el.getAttribute('aria-expanded') !== 'true')); } // a mouse click keeps a menu that hovering opened
+    else if (act === 'ask') { // closes the phone menu without redrawing the page, so nothing typed there is lost
+      state.menuOpen = false; document.getElementById('menu').classList.remove('open'); document.querySelector('.menu-btn').setAttribute('aria-expanded', 'false');
+      window.ABAssistant.toggle();
+    }
     else if (act === 'reload') load();
     else if (act === 'new') { ev.preventDefault(); state.c = newCase(null); var focus = el.getAttribute('data-focus'); go('case'); setTimeout(function () { var f = document.getElementById(focus === 'file' ? 'file' : 'case-text'); if (f) f.focus(); }, 30); }
     else if (act === 'sample') { state.c = newCase(sampleById(el.getAttribute('data-id'))); go('case'); window.scrollTo(0, 0); startCase(); }
@@ -724,7 +733,7 @@
       if (hadPending || route() === 'login') go('cases'); else render();
     }
     else if (act === 'change-phone') { state.login = { step: 'phone', phone: state.login.phone, error: null }; render(); }
-    else if (act === 'signout') { store.del('ab_user'); state.user = null; setGuest(false); state.login = { step: 'phone', phone: '', error: null }; go(''); }
+    else if (act === 'signout') { window.ABAssistant.close(); window.ABAssistant.reset(); store.del('ab_user'); state.user = null; setGuest(false); state.login = { step: 'phone', phone: '', error: null }; go(''); }
     else if (act === 'guest') { setGuest(true); render(); window.scrollTo(0, 0); }
     else if (act === 'login-to-save') { var dd = document.getElementById('draft'); if (dd && state.c.memo) state.c.memo.draft_complaint = dd.innerText; state.pendingSave = state.c; go('login'); }
     else if (act === 'save-case') { var ok = saveCase(state.c); state.c.autoSaved = ok; state.c.fromSaved = false; render(); }
