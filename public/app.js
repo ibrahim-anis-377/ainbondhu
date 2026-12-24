@@ -317,7 +317,18 @@
   function photoCredit() {
     return '<p class="gate-credit">' + esc(t('gate_photo_by')) + ' <a href="' + GATE_PHOTO.authorUrl + '" target="_blank" rel="noopener noreferrer">' + esc(GATE_PHOTO.author) + '</a> · <a href="' + GATE_PHOTO.page + '" target="_blank" rel="noopener noreferrer">Unsplash</a></p>';
   }
-  var LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f5c55"/><path d="M16 7v18M9 11h14M9 11l-3 7h6l-3-7zm14 0l-3 7h6l-3-7zM11 25h10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f5c55"/><g stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7v18M11 25h10"/><g class="logo-beam"><path d="M9 11h14"/><path class="logo-l" d="M9 11l-3 7h6z"/><path class="logo-r" d="M23 11l-3 7h6z"/></g></g></svg>';
+  // Shown while the agents work on a case
+  var WEIGHING = '<svg class="weighing" viewBox="0 0 120 88" aria-hidden="true"><path d="M60 10v68M40 80h40"/><g class="beam"><path d="M20 18h80"/><path class="pan left" d="M20 18 6 48h28zM6 48q14 14 28 0"/><path class="pan right" d="M100 18 86 48h28zM86 48q14 14 28 0"/></g><circle cx="60" cy="10" r="4"/></svg>';
+  var ICONS = {
+    write: 'M8 5h17l7 7v21H8zM25 5v7h7M13 18h14M13 23h14M13 28h8',
+    camera: 'M5 12h7l3-5h10l3 5h7v20H5zM20 15a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13',
+    law: 'M20 10Q13 5 4 7v23q9-2 16 3q7-5 16-3V7q-9-2-16 3zM20 10v23M9 14l6 1M9 20l6 1M31 14l-6 1M31 20l-6 1',
+    steps: 'M6 10l3 3l5-6M19 10h15M6 21l3 3l5-6M19 21h15M6 32l3 3l5-6M19 32h15',
+    lock: 'M9 18h22v16H9zM13 18v-5a7 7 0 0 1 14 0v5M20 24v4',
+    go: 'M7 20h25M22 10l10 10l-10 10'
+  };
+  function icon(name, cls) { return '<svg class="' + (cls || 'icon') + '" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="' + ICONS[name] + '"/></svg>'; }
   /* Header menu. Each group is a dropdown on wide screens and a titled list inside the Menu panel on phones. */
   var NAV_GROUPS = [
     { id: 'cases', title: 'nav_g_cases', links: [['case', 'case_title'], ['samples', 'nav_samples']] },
@@ -393,7 +404,7 @@
       return '<li class="' + st + '"><span class="dot" aria-hidden="true">' + (mark[st] || (i + 1)) + '</span><span class="name">' + esc(t('a_' + a)) + '<span class="desc">' + esc(t('d_' + a)) + '</span></span><span class="st">' + esc(t('st_' + st)) + '</span></li>';
     }).join('');
   }
-  function trailCard() { return '<section class="card flat" aria-live="polite"><h2>' + esc(t('trail_title')) + '</h2><ol class="trail" id="trail">' + trailItems() + '</ol></section>'; }
+  function trailCard() { return '<section class="card flat" aria-live="polite">' + (state.c.busy ? WEIGHING : '') + '<h2>' + esc(t('trail_title')) + '</h2><ol class="trail" id="trail">' + trailItems() + '</ol></section>'; }
   function documentCard(d) {
     if (!d) return '';
     var k = d.key_terms || {};
@@ -440,10 +451,10 @@
   /* ---------- pages ---------- */
   function pageHome() {
     return '<section class="hero"><h1>' + esc(t('hero_title')) + '</h1><p>' + esc(t('hero_text')) + '</p></section>' + modeBanner() +
-      '<div class="grid two"><a class="choice" href="/case" data-act="new" data-focus="text"><strong>' + esc(t('cta_describe')) + '</strong><span class="muted">' + esc(t('cta_describe_sub')) + '</span></a>' +
-      '<a class="choice" href="/case" data-act="new" data-focus="file"><strong>' + esc(t('cta_upload')) + '</strong><span class="muted">' + esc(t('cta_upload_sub')) + '</span></a></div>' +
+      '<div class="grid two"><a class="choice" href="/case" data-act="new" data-focus="text">' + icon('write') + '<span><strong>' + esc(t('cta_describe')) + '</strong><span class="muted">' + esc(t('cta_describe_sub')) + '</span></span>' + icon('go', 'icon go') + '</a>' +
+      '<a class="choice" href="/case" data-act="new" data-focus="file">' + icon('camera') + '<span><strong>' + esc(t('cta_upload')) + '</strong><span class="muted">' + esc(t('cta_upload_sub')) + '</span></span>' + icon('go', 'icon go') + '</a></div>' +
       '<section style="margin-top:22px"><h2>' + esc(t('try_samples')) + '</h2><p class="muted">' + esc(t('try_samples_sub')) + '</p>' + sampleCards() + '<p style="margin-top:12px"><a class="btn ghost" href="/samples">' + esc(t('all_samples')) + ' (' + state.lib.samples.length + ')</a></p></section>' +
-      '<section class="grid three" style="margin-top:8px">' + [1, 2, 3].map(function (n) { return '<div class="card flat"><h3>' + esc(t('trust_' + n + '_t')) + '</h3><p class="small" style="margin:0">' + esc(t('trust_' + n + '_d')) + '</p></div>'; }).join('') + '</section>';
+      '<section class="grid three" style="margin-top:8px">' + [1, 2, 3].map(function (n) { return '<div class="card flat trust">' + icon(['law', 'steps', 'lock'][n - 1]) + '<h3>' + esc(t('trust_' + n + '_t')) + '</h3><p class="small" style="margin:0">' + esc(t('trust_' + n + '_d')) + '</p></div>'; }).join('') + '</section>';
   }
 
   function pageCase() {
@@ -649,7 +660,13 @@
   }
 
   /* ---------- render and events ---------- */
+  var lastView = null;
+  function markEntrance() { // opening animations play for a new page or a new step of a case, not for every redraw
+    var view = state.loadError ? 'error' : !state.lib ? 'loading' : !state.user && !state.guest ? 'gate' : route() + (route() === 'case' && state.c ? ':' + state.c.stage : '');
+    app.classList.toggle('enter', view !== lastView); lastView = view;
+  }
   function render() {
+    markEntrance();
     if (mic) endMic(); // the page is about to be redrawn, perhaps in the other language
     document.documentElement.lang = state.lang;
     if (state.loadError) { app.innerHTML = '<div class="wrap" style="padding:40px 16px"><div class="banner err" role="alert"><strong>' + esc(t('error_title')) + '</strong><br>' + esc(state.loadError) + '</div><button class="btn" data-act="reload">' + esc(t('retry')) + '</button></div>'; return; }
