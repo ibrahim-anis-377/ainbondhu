@@ -28,7 +28,7 @@
   function setGuest(on) { state.guest = on; if (on) store.set('ab_guest_until', Date.now() + GUEST_HOURS * 3600 * 1000); else store.del('ab_guest_until'); }
   var GATE_PHOTO = { src: 'https://images.unsplash.com/photo-1587740896339-96a76170508d?auto=format&fit=crop&w=1400&q=70', page: 'https://unsplash.com/photos/small-gold-balance-scale-on-colorful-wood-j06gLuKK0GM', author: 'Elena Mozhvilo', authorUrl: 'https://unsplash.com/@miracleday' };
   state.login = { step: 'phone', phone: '', error: null };
-  document.body.style.setProperty('--photo', 'url("' + GATE_PHOTO.src + '")'); // page background, used in styles.css
+  document.body.style.setProperty('--photo', 'url("' + GATE_PHOTO.src.replace('w=1400&q=70', 'w=1000&q=60&blur=35') + '")'); // page background, used in styles.css. Unsplash blurs it: a higher number is softer
   function normPhone(input) {
     var d = String(input || '').replace(/[০-৯]/g, function (x) { return String('০১২৩৪৫৬৭৮৯'.indexOf(x)); }).replace(/[^\d+]/g, '');
     d = d.replace(/^\+?880/, '0');
@@ -347,6 +347,16 @@
   }
   function closeGroups(except) {
     document.querySelectorAll('.nav-top[aria-expanded="true"]').forEach(function (b) { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  }
+  // With a mouse on a wide screen, pointing at a group opens it. The short wait before closing forgives small slips off the menu.
+  var hoverGroup = null, hoverTimer = 0;
+  function hoverMenu(ev) {
+    if (ev.pointerType !== 'mouse' || !window.matchMedia('(min-width: 900px)').matches) return;
+    var g = ev.target.closest ? ev.target.closest('.nav-group') : null;
+    if (g === hoverGroup) return;
+    hoverGroup = g; clearTimeout(hoverTimer);
+    if (!g) { hoverTimer = setTimeout(function () { closeGroups(); }, 220); return; }
+    var b = g.querySelector('.nav-top'); closeGroups(b); b.setAttribute('aria-expanded', 'true');
   }
   function shell(content) {
     var account = state.user ? navGroup({ id: 'account', title: 'nav_g_account', links: [['cases', 'nav_cases']] }, 'nav-account')
@@ -686,7 +696,7 @@
     var act = el.getAttribute('data-act');
     if (act === 'lang') { keepText(); state.lang = state.lang === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('ab_lang', state.lang); } catch (e) { /* ignore */ } render(); }
     else if (act === 'menu') { state.menuOpen = !state.menuOpen; keepText(); render(); }
-    else if (act === 'group') { closeGroups(el); el.setAttribute('aria-expanded', String(el.getAttribute('aria-expanded') !== 'true')); }
+    else if (act === 'group') { closeGroups(el); el.setAttribute('aria-expanded', String((ev.detail > 0 && hoverGroup === el.parentNode) || el.getAttribute('aria-expanded') !== 'true')); } // a mouse click keeps a menu that hovering opened
     else if (act === 'reload') load();
     else if (act === 'new') { ev.preventDefault(); state.c = newCase(null); var focus = el.getAttribute('data-focus'); go('case'); setTimeout(function () { var f = document.getElementById(focus === 'file' ? 'file' : 'case-text'); if (f) f.focus(); }, 30); }
     else if (act === 'sample') { state.c = newCase(sampleById(el.getAttribute('data-id'))); go('case'); window.scrollTo(0, 0); startCase(); }
@@ -750,6 +760,8 @@
   window.addEventListener('popstate', onNavigate);
   // Dropdowns in the header close on a click elsewhere, on Escape, and when the keyboard focus moves on.
   document.addEventListener('click', function (ev) { if (!(ev.target.closest && ev.target.closest('.nav-group'))) closeGroups(); });
+  document.addEventListener('pointerover', hoverMenu);
+  document.documentElement.addEventListener('pointerleave', hoverMenu);
   document.addEventListener('focusin', function (ev) { var g = ev.target.closest && ev.target.closest('.nav-group'); closeGroups(g && g.querySelector('.nav-top')); });
   document.addEventListener('keydown', function (ev) {
     if (ev.key !== 'Escape') return;

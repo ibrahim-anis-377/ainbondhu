@@ -6,18 +6,18 @@
   --btn: var(--primary); --btn-hover: var(--primary-dark); --btn-ink: #fff;
   --radius: 14px;
 }
-/* Inside the app: the sign-in screen's photo under the same green shading, with light text. Printing keeps dark text on white. */
+/* Inside the app: the sign-in screen's photo, blurred, under a light green tint, with light text. Printing keeps dark text on white. */
 @media screen {
   body:has(header.top) {
-    --bg: #0a433e; --ink: #f4f8f6; --muted: #cfdfdb; --line: rgba(255,255,255,.24);
-    --field: rgba(4,34,31,.5); --field-line: rgba(255,255,255,.62); --tint: rgba(255,255,255,.15);
-    --primary: #a9e6d9; --primary-dark: #d6f4ed; --primary-soft: rgba(169,230,217,.17);
-    --amber: #ffd796; --amber-soft: rgba(255,205,120,.18); --red: #ffc2b8; --red-soft: rgba(255,120,100,.2); --green: #b4ebc2; --green-soft: rgba(140,230,165,.18);
-    --btn: #f4f8f6; --btn-hover: #d6f4ed; --btn-ink: #0a433e;
+    --bg: #1a5a51; --ink: #ffffff; --muted: #e6f3ef; --line: rgba(255,255,255,.3);
+    --field: rgba(4,34,31,.5); --field-line: rgba(255,255,255,.62); --tint: rgba(4,44,39,.36);
+    --primary: #d0f6ed; --primary-dark: #e4faf4; --primary-soft: rgba(4,44,39,.34);
+    --amber: #ffecca; --amber-soft: rgba(84,52,6,.5); --red: #ffebe7; --red-soft: rgba(110,26,18,.5); --green: #d6f7de; --green-soft: rgba(8,66,32,.5);
+    --btn: #ffffff; --btn-hover: #dcf6ef; --btn-ink: #0a433e;
     color-scheme: dark;
   }
-  /* --photo is set in app.js. Lower the last number in each colour to show more of the photo; text gets harder to read. */
-  body:has(header.top)::before { position: fixed; opacity: 1; background: linear-gradient(180deg, rgba(10,67,62,.78) 0%, rgba(10,67,62,.86) 45%, rgba(10,67,62,.92) 100%), var(--photo, none) center / cover; }
+  /* --photo (already blurred) is set in app.js. The green tints it like glass: lighter greens show a brighter photo, but text gets harder to read. */
+  body:has(header.top)::before { position: fixed; opacity: .52; background: linear-gradient(180deg, rgb(52,114,103), rgb(45,103,93)), var(--photo, none) center / cover; background-blend-mode: multiply; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -33,7 +33,7 @@ a { color: var(--primary); }
 :focus-visible { outline: 3px solid #e0a23c; outline-offset: 2px; }
 .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
 
-header.top { background: rgba(10,67,62,.97); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+header.top { background: rgba(16,74,67,.97); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 1.2rem; margin-right: auto; }
 .brand svg { width: 34px; height: 34px; flex: none; }
@@ -70,6 +70,7 @@ nav.menu a small { display: block; margin-top: 2px; font-size: .84rem; font-weig
   .nav-group { position: relative; }
   .nav-drop { display: none; position: absolute; top: calc(100% + 8px); left: 0; width: 290px; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: #06302c; box-shadow: 0 16px 40px rgba(0,0,0,.4); }
   .nav-top[aria-expanded="true"] + .nav-drop { display: block; }
+  .nav-drop::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* bridges the gap so the menu stays open on the way down */
   .nav-account .nav-drop { left: auto; right: 0; }
   .nav-signin { width: auto; margin: 0; }
 }
