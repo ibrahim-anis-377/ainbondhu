@@ -29,6 +29,13 @@ test('the helper knows the page names people see, and drops suggestions with str
   for (const key of ['case_title', 'nav_samples', 'nav_help', 'nav_library', 'nav_about_app', 'nav_cases', 'nav_login']) for (const [lang, prompt] of [['en', english], ['bn', system]]) assert.ok(prompt.includes('"' + S[lang][key] + '"'), key + ' ' + lang);
 });
 
+test('the case page is always called by its menu name', async () => {
+  const say = async (text, reply) => (await ask({ text }, { reply })).out.reply;
+  for (const name of ['the case page', 'our case page', "our 'case' page", 'your case page', 'the Your case page']) assert.strictEqual(await say('hello', 'Look at ' + name + ' now.'), 'Look at the Your case page now.');
+  assert.strictEqual(await say('hello', 'Open Your case.'), 'Open Your case.');
+  assert.strictEqual(await say('কেস', "আমাদের 'case' পেজে যান।"), 'আমাদের আপনার কেস পেজে যান।');
+});
+
 test('the answer language follows the message, and a wrong answer is asked for again', async () => {
   const lang = async (text, site) => /only in Bangla/.test((await ask({ text, lang: site }, [{ reply: 'x' }])).sent.system_instruction.parts[0].text) ? 'bn' : 'en';
   assert.deepStrictEqual([await lang('how can I check my rent agreement?', 'bn'), await lang('ami ki phone diye scan korte pari?', 'en'), await lang('আইন কোথায়?', 'en'), await lang('ok', 'bn'), await lang('ok', 'en')], ['en', 'bn', 'bn', 'bn', 'en']);
