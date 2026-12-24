@@ -74,6 +74,7 @@ stateDiagram-v2
 ## Input features
 
 - **Voice:** the browser's speech recognition, set to Bangla (`bn-BD`) or English. Words appear while the person speaks, and listening continues through pauses until they press Stop. It needs microphone permission and an internet connection, and works in Chrome and Edge. If the microphone is blocked or missing, or the browser has no speech service, a message says so. The audio goes to the browser maker's speech service, not to AinBondhu.
+- **Camera scan:** `public/scanner.js` shows the live camera and takes up to 10 photos. One photo is sent as a JPEG; several are joined into one PDF in the browser and made smaller if needed to stay under 3 MB. It needs camera permission and HTTPS (or localhost). If the camera is blocked or missing, the person can choose photos instead.
 - **Photos:** resized in the browser to at most 1600 pixels and compressed as JPEG before upload, to keep uploads small on slow connections.
 - **PDFs:** sent as they are, up to about 3 MB.
 

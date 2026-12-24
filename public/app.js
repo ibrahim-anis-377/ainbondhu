@@ -223,13 +223,21 @@
   function sampleById(id) { return (state.lib.samples || []).filter(function (s) { return s.id === id; })[0]; }
 
   /* ---------- file and voice input ---------- */
+  function attach(name, mime, data) { var c = state.c; keepText(); c.error = null; c.file = { name: name, mime: mime, data: data }; c.document_text = ''; c.document_name = name; c.sample_id = null; render(); }
+  function scanDocument() {
+    if (mic) endMic();
+    var c = state.c; var num = function (n) { return state.lang === 'bn' ? bnDigits(n) : String(n); };
+    window.ABScanner.open({ t: t, num: num, maxBytes: MAX_FILE, onDone: function (scan) {
+      if (state.c === c) attach(t('scan_name') + ' (' + num(scan.pages) + ' ' + t(scan.pages === 1 ? 'scan_page_one' : 'scan_page_many') + ')', scan.mime, scan.data);
+    } });
+  }
   function readFile(file) {
     var c = state.c; c.error = null;
     if (['image/jpeg', 'image/png', 'image/webp', 'application/pdf'].indexOf(file.type) === -1) { c.error = t('file_type'); return render(); }
     var done = function (mime, dataUrl) {
       var data = dataUrl.split(',')[1] || '';
       if (data.length * 0.75 > MAX_FILE) { c.error = t('file_too_big'); return render(); }
-      keepText(); c.file = { name: file.name, mime: mime, data: data }; c.document_text = ''; c.document_name = file.name; c.sample_id = null; render();
+      attach(file.name, mime, data);
     };
     var reader = new FileReader();
     reader.onerror = function () { c.error = t('error_title'); render(); };
@@ -310,16 +318,35 @@
     return '<p class="gate-credit">' + esc(t('gate_photo_by')) + ' <a href="' + GATE_PHOTO.authorUrl + '" target="_blank" rel="noopener noreferrer">' + esc(GATE_PHOTO.author) + '</a> · <a href="' + GATE_PHOTO.page + '" target="_blank" rel="noopener noreferrer">Unsplash</a></p>';
   }
   var LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f5c55"/><path d="M16 7v18M9 11h14M9 11l-3 7h6l-3-7zm14 0l-3 7h6l-3-7zM11 25h10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  /* Header menu. Each group is a dropdown on wide screens and a titled list inside the Menu panel on phones. */
+  var NAV_GROUPS = [
+    { id: 'cases', title: 'nav_g_cases', links: [['case', 'case_title'], ['samples', 'nav_samples']] },
+    { id: 'law', title: 'nav_g_law', links: [['help', 'nav_help'], ['library', 'nav_library']] },
+    { id: 'about', title: 'nav_g_about', links: [['about', 'nav_about_app'], ['impact', 'nav_impact'], ['partners', 'nav_partners']] }
+  ];
+  function navLink(l, withNote) {
+    return '<a href="/' + l[0] + '"' + (route() === l[0] ? ' aria-current="page"' : '') + '>' + esc(t(l[1])) + (withNote ? '<small>' + esc(t('nav_d_' + l[0])) + '</small>' : '') + '</a>';
+  }
+  function navGroup(g, extra) {
+    var here = g.links.some(function (l) { return l[0] === route(); });
+    return '<div class="nav-group' + (extra ? ' ' + extra : '') + '"><button type="button" class="nav-top' + (here ? ' here' : '') + '" data-act="group" aria-expanded="false" aria-controls="drop-' + g.id + '">' + esc(t(g.title)) +
+      '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<div class="nav-drop" id="drop-' + g.id + '"><p class="nav-label">' + esc(t(g.title)) + '</p>' + g.links.map(function (l) { return navLink(l, true); }).join('') +
+      (g.id === 'account' ? '<button type="button" class="nav-out" data-act="signout">' + esc(t('signout')) + '</button>' : '') + '</div></div>';
+  }
+  function closeGroups(except) {
+    document.querySelectorAll('.nav-top[aria-expanded="true"]').forEach(function (b) { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  }
   function shell(content) {
-    var r = route();
-    var links = [['', 'nav_home'], state.user ? ['cases', 'nav_cases'] : ['login', 'nav_login'], ['samples', 'nav_samples'], ['library', 'nav_library'], ['help', 'nav_help'], ['impact', 'nav_impact'], ['partners', 'nav_partners'], ['about', 'nav_about']];
+    var account = state.user ? navGroup({ id: 'account', title: 'nav_g_account', links: [['cases', 'nav_cases']] }, 'nav-account')
+      : '<a class="btn small nav-signin" href="/login"' + (route() === 'login' ? ' aria-current="page"' : '') + '>' + esc(t('nav_login')) + '</a>';
     return '<header class="top"><div class="wrap wide"><div class="bar">' +
       '<a class="brand" href="/">' + LOGO + '<span>' + esc(t('brand')) + '<small>' + esc(t('tagline')) + '</small></span></a>' +
-      '<button class="btn ghost small" data-act="lang" lang="' + (state.lang === 'bn' ? 'en' : 'bn') + '">' + esc(t('lang_switch')) + '</button>' +
-      '<button class="btn ghost small menu-btn" data-act="menu" aria-expanded="' + state.menuOpen + '" aria-controls="menu">' + esc(t('menu')) + '</button></div>' +
+      '<button class="btn ghost small lang-btn" data-act="lang" lang="' + (state.lang === 'bn' ? 'en' : 'bn') + '">' + esc(t('lang_switch')) + '</button>' +
+      '<button class="btn ghost small menu-btn" data-act="menu" aria-expanded="' + state.menuOpen + '" aria-controls="menu">' + esc(t('menu')) + '</button>' +
       '<nav id="menu" class="menu' + (state.menuOpen ? ' open' : '') + '" aria-label="' + esc(t('menu')) + '">' +
-      links.map(function (l) { return '<a href="/' + (l[0] || '') + '"' + (r === l[0] ? ' aria-current="page"' : '') + '>' + esc(t(l[1])) + '</a>'; }).join('') +
-      '</nav></div></header>' +
+      '<div class="nav-main">' + navLink(['', 'nav_home']) + NAV_GROUPS.map(function (g) { return navGroup(g); }).join('') + '</div>' + account +
+      '</nav></div></div></header>' +
       '<main id="main" tabindex="-1"><div class="wrap">' + content + '</div></main>' +
       '<footer><div class="wrap"><p>' + esc(t('footer')) + '</p><p>' + esc(t('disclaimer')) + '</p>' + photoCredit() + '</div></footer>';
   }
@@ -429,7 +456,7 @@
       var fileUi = c.document_name
         ? '<div class="row"><span class="chip">' + esc(c.document_name) + '</span><button class="btn ghost small" data-act="rmfile">' + esc(t('remove')) + '</button></div>' +
           (c.document_text ? '<details style="margin-top:10px"><summary>' + esc(t('view_doc')) + '</summary><div class="inner"><pre class="doc">' + esc(c.document_text) + '</pre></div></details>' : '')
-        : '<input type="file" id="file" accept="image/jpeg,image/png,image/webp,application/pdf"><p class="small muted" style="margin:.5em 0 0">' + esc(t('upload_hint')) + '</p>';
+        : '<div class="row"><button class="btn ghost small" data-act="scan">' + esc(t('scan_open')) + '</button><input type="file" id="file" accept="image/jpeg,image/png,image/webp,application/pdf"></div><p class="small muted" style="margin:.5em 0 0">' + esc(t('upload_hint')) + '</p>';
       return head + modeBanner() + (sample ? '<div class="banner info">' + esc(L(sample, 'title')) + ' · ' + esc(t('made_up')) + '</div>' : '') + err +
         '<div class="card"><p class="muted">' + esc(t('case_intro')) + '</p>' +
         '<label for="case-text">' + esc(t('cta_describe')) + '</label><textarea id="case-text" placeholder="' + esc(t('case_placeholder')) + '">' + esc(c.text) + '</textarea>' +
@@ -642,6 +669,7 @@
     var act = el.getAttribute('data-act');
     if (act === 'lang') { keepText(); state.lang = state.lang === 'bn' ? 'en' : 'bn'; try { localStorage.setItem('ab_lang', state.lang); } catch (e) { /* ignore */ } render(); }
     else if (act === 'menu') { state.menuOpen = !state.menuOpen; keepText(); render(); }
+    else if (act === 'group') { closeGroups(el); el.setAttribute('aria-expanded', String(el.getAttribute('aria-expanded') !== 'true')); }
     else if (act === 'reload') load();
     else if (act === 'new') { ev.preventDefault(); state.c = newCase(null); var focus = el.getAttribute('data-focus'); go('case'); setTimeout(function () { var f = document.getElementById(focus === 'file' ? 'file' : 'case-text'); if (f) f.focus(); }, 30); }
     else if (act === 'sample') { state.c = newCase(sampleById(el.getAttribute('data-id'))); go('case'); window.scrollTo(0, 0); startCase(); }
@@ -649,6 +677,7 @@
     else if (act === 'analyse') analyse();
     else if (act === 'personal-law') choosePersonalLaw(el.getAttribute('data-v'));
     else if (act === 'mic') toggleMic();
+    else if (act === 'scan') scanDocument();
     else if (act === 'rmfile') { keepText(); state.c.file = null; state.c.document_text = ''; state.c.document_name = ''; state.c.sample_id = null; render(); }
     else if (act === 'print') window.print();
     else if (act === 'copy') { var text = document.getElementById('draft').innerText; var ok = function () { el.textContent = t('copied'); }; if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () {}); }
@@ -702,6 +731,13 @@
     onNavigate();
   });
   window.addEventListener('popstate', onNavigate);
+  // Dropdowns in the header close on a click elsewhere, on Escape, and when the keyboard focus moves on.
+  document.addEventListener('click', function (ev) { if (!(ev.target.closest && ev.target.closest('.nav-group'))) closeGroups(); });
+  document.addEventListener('focusin', function (ev) { var g = ev.target.closest && ev.target.closest('.nav-group'); closeGroups(g && g.querySelector('.nav-top')); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    var open = document.querySelector('.nav-top[aria-expanded="true"]'); if (open) { closeGroups(); open.focus(); }
+  });
   // Old links such as /#case still work: move them to the clean address.
   var oldHash = location.hash.replace(/^#\/?/, '').split('?')[0];
   if (oldHash && oldHash !== 'main') { if (oldHash === 'home') oldHash = ''; if (ROUTES.indexOf(oldHash) !== -1) history.replaceState(null, '', '/' + oldHash); }
