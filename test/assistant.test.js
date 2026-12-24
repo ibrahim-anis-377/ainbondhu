@@ -20,6 +20,14 @@ test('the helper sends the chat and picture, and tidies the answer', async () =>
   assert.match(sent.contents[0].parts[0].text, /USER: hello\nHELPER: Hi!/);
 });
 
+test('the helper knows the page names people see, and drops suggestions with stray letters', async () => {
+  global.window = {}; require('../public/i18n'); const S = global.window.AB_STRINGS; delete global.window;
+  const { out, sent } = await ask({ text: 'কেস' }, { reply: 'ঠিক আছে।', suggestions: ['কে\u0a38 খুলব', 'আচ্ছা।'], page: null });
+  assert.deepStrictEqual(out.suggestions, ['আচ্ছা।']);
+  const system = sent.system_instruction.parts[0].text;
+  for (const key of ['case_title', 'nav_samples', 'nav_help', 'nav_library', 'nav_about_app', 'nav_cases', 'nav_login']) for (const lang of ['en', 'bn']) assert.ok(system.includes('"' + S[lang][key] + '"'), key + ' ' + lang);
+});
+
 test('the helper never states a law, court or deadline', async () => {
   const some = await ask({ text: 'my boss did not pay' }, { reply: 'Keep your pay slips. You can complain under section 132 of the Bangladesh Labour Act, 2006.', suggestions: [], page: 'help' });
   assert.strictEqual(some.out.reply, 'Keep your pay slips.');
