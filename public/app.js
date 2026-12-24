@@ -28,7 +28,7 @@
   function setGuest(on) { state.guest = on; if (on) store.set('ab_guest_until', Date.now() + GUEST_HOURS * 3600 * 1000); else store.del('ab_guest_until'); }
   var GATE_PHOTO = { src: 'https://images.unsplash.com/photo-1587740896339-96a76170508d?auto=format&fit=crop&w=1400&q=70', page: 'https://unsplash.com/photos/small-gold-balance-scale-on-colorful-wood-j06gLuKK0GM', author: 'Elena Mozhvilo', authorUrl: 'https://unsplash.com/@miracleday' };
   state.login = { step: 'phone', phone: '', error: null };
-  document.body.style.setProperty('--photo', 'url("' + GATE_PHOTO.src.replace('w=1400&q=70', 'w=1000&q=60&blur=35') + '")'); // page background, used in styles.css. Unsplash blurs it: a higher number is softer
+  document.body.style.setProperty('--photo', 'url("' + GATE_PHOTO.src.replace('w=1400&q=70', 'w=1000&q=60&blur=30&sat=-30') + '")'); // page background, used in styles.css. Unsplash blurs it: a higher number is softer; sat mutes its colours
   function normPhone(input) {
     var d = String(input || '').replace(/[০-৯]/g, function (x) { return String('০১২৩৪৫৬৭৮৯'.indexOf(x)); }).replace(/[^\d+]/g, '');
     d = d.replace(/^\+?880/, '0');
