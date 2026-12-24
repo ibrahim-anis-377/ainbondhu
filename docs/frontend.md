@@ -20,7 +20,6 @@ The router reads the part of the address after `#`.
 | `/` | Introduction, "Describe your problem" and "Upload a document", issue types, sample cases |
 | `/case` | The case flow (below) |
 | `/samples` | The made-up sample cases, one per topic, each with its sample document |
-| `/how` | Diagram of the seven agents and the statute library |
 | `/library` | The statute library, grouped by Act, with official text, source links and check status |
 | `/help` | Find help: legal-aid placeholders marked "verify before use", and what to bring |
 | `/impact` | Impact dashboard, labelled "Demo data" |
@@ -74,7 +73,7 @@ stateDiagram-v2
 
 ## Input features
 
-- **Voice:** the browser's speech recognition, set to Bangla (`bn-BD`) or English. It works in Chrome and Edge; other browsers show a message.
+- **Voice:** the browser's speech recognition, set to Bangla (`bn-BD`) or English. Words appear while the person speaks, and listening continues through pauses until they press Stop. It needs microphone permission and an internet connection, and works in Chrome and Edge. If the microphone is blocked or missing, or the browser has no speech service, a message says so. The audio goes to the browser maker's speech service, not to AinBondhu.
 - **Photos:** resized in the browser to at most 1600 pixels and compressed as JPEG before upload, to keep uploads small on slow connections.
 - **PDFs:** sent as they are, up to about 3 MB.
 

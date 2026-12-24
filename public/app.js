@@ -4,7 +4,7 @@
   'use strict';
 
   var AGENTS = ['intake', 'document', 'triage', 'retrieval', 'risk', 'verifier', 'memo'];
-  var ROUTES = ['', 'case', 'samples', 'library', 'help', 'about', 'impact', 'partners', 'how', 'login', 'cases'];
+  var ROUTES = ['', 'case', 'samples', 'library', 'help', 'about', 'impact', 'partners', 'login', 'cases'];
   var MAX_FILE = 3 * 1024 * 1024;
   var state = { lang: 'en', lib: null, sections: {}, acts: {}, loadError: null, menuOpen: false, c: null, ratings: [] };
   var app = document.getElementById('app');
@@ -28,6 +28,7 @@
   function setGuest(on) { state.guest = on; if (on) store.set('ab_guest_until', Date.now() + GUEST_HOURS * 3600 * 1000); else store.del('ab_guest_until'); }
   var GATE_PHOTO = { src: 'https://images.unsplash.com/photo-1587740896339-96a76170508d?auto=format&fit=crop&w=1400&q=70', page: 'https://unsplash.com/photos/small-gold-balance-scale-on-colorful-wood-j06gLuKK0GM', author: 'Elena Mozhvilo', authorUrl: 'https://unsplash.com/@miracleday' };
   state.login = { step: 'phone', phone: '', error: null };
+  document.body.style.setProperty('--photo', 'url("' + GATE_PHOTO.src + '")'); // page background, used in styles.css
   function normPhone(input) {
     var d = String(input || '').replace(/[০-৯]/g, function (x) { return String('০১২৩৪৫৬৭৮৯'.indexOf(x)); }).replace(/[^\d+]/g, '');
     d = d.replace(/^\+?880/, '0');
@@ -247,26 +248,72 @@
     reader.readAsDataURL(file);
   }
   function keepText() { var ta = document.getElementById('case-text'); if (ta && state.c) state.c.text = ta.value; }
-  var recognition = null;
+  /* Voice input. mic is the running session, or null. Elements are looked up each time because render() replaces them. */
+  var mic = null;
+  function micUi(message, isError) {
+    var btn = document.getElementById('mic'); var status = document.getElementById('mic-status');
+    var on = !!mic && !mic.stopping;
+    if (btn) { btn.textContent = t(on ? 'mic_stop' : 'mic'); btn.setAttribute('aria-pressed', String(on)); }
+    if (status) { status.textContent = message || ''; status.className = 'small ' + (isError ? 'mic-error' : 'muted'); }
+  }
+  function endMic(errorKey) { // drop the session now; the words already in the box stay
+    var m = mic; mic = null;
+    if (m) { try { m.rec.abort(); } catch (e) { /* already stopped */ } }
+    micUi(errorKey ? t(errorKey) : '', !!errorKey);
+  }
   function toggleMic() {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var ta = document.getElementById('case-text'); var btn = document.getElementById('mic');
-    if (!SR) { state.c.error = t('mic_unsupported'); keepText(); return render(); }
-    if (recognition) { recognition.stop(); return; }
-    recognition = new SR(); recognition.lang = state.lang === 'bn' ? 'bn-BD' : 'en-US'; recognition.interimResults = false; recognition.continuous = true;
-    recognition.onresult = function (ev) { for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) ta.value = (ta.value ? ta.value + ' ' : '') + ev.results[i][0].transcript.trim(); };
-    recognition.onend = function () { recognition = null; if (btn) { btn.textContent = t('mic'); btn.setAttribute('aria-pressed', 'false'); } };
-    recognition.onerror = recognition.onend;
-    recognition.start(); btn.textContent = t('mic_stop'); btn.setAttribute('aria-pressed', 'true');
+    if (!SR) return micUi(t('mic_unsupported'), true);
+    if (mic) { if (!mic.stopping) { mic.stopping = true; micUi(''); mic.rec.stop(); } return; } // stop() still delivers the last words
+    var m = mic = { rec: null, stopping: false, base: '', shown: null, silent: 0, quickEnds: 0, startedAt: 0 };
+    function listen() {
+      var rec = m.rec = new SR();
+      rec.lang = state.lang === 'bn' ? 'bn-BD' : 'en-US';
+      rec.interimResults = true;
+      rec.continuous = !/Android/i.test(navigator.userAgent); // Chrome on Android repeats words in continuous mode
+      m.shown = null; m.from = 0;
+      rec.onresult = function (ev) {
+        var ta = document.getElementById('case-text');
+        if (mic !== m || m.rec !== rec) return;
+        if (!ta) return endMic();
+        if (ta.value !== m.shown) { // first words, or the person typed: keep their text and add only what is new
+          m.base = ta.value.trim(); m.from = m.shown === null ? 0 : ev.resultIndex;
+          if (m.shown !== null && m.unsure && m.base.endsWith(m.unsure)) m.base = m.base.slice(0, -m.unsure.length).trim(); // this phrase is about to be written again
+        }
+        var words = []; var unsure = [];
+        for (var i = m.from; i < ev.results.length; i++) { var w = ev.results[i][0].transcript.trim(); if (w) { words.push(w); if (!ev.results[i].isFinal) unsure.push(w); } }
+        m.unsure = unsure.join(' ');
+        ta.value = [m.base].concat(words).filter(Boolean).join(' ');
+        m.shown = ta.value; m.silent = 0; m.quickEnds = 0; ta.scrollTop = ta.scrollHeight;
+      };
+      rec.onerror = function (ev) {
+        if (mic !== m || m.rec !== rec || ev.error === 'aborted') return;
+        if (ev.error === 'no-speech') { if (++m.silent >= 2) endMic('mic_silent'); return; }
+        endMic(ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'mic_denied' : ev.error === 'audio-capture' ? 'mic_none' : 'mic_network');
+      };
+      rec.onend = function () { // browsers stop by themselves after a pause: carry on until the person presses Stop
+        if (mic !== m || m.rec !== rec) return;
+        if (m.stopping || !document.getElementById('case-text')) return endMic();
+        m.quickEnds = Date.now() - m.startedAt < 500 ? m.quickEnds + 1 : 0;
+        if (m.quickEnds >= 3) return endMic('mic_network');
+        listen();
+      };
+      m.startedAt = Date.now();
+      try { rec.start(); } catch (e) { endMic('mic_network'); }
+    }
+    listen();
+    if (mic) micUi(t('mic_listening'));
   }
 
   /* ---------- shared pieces ---------- */
+  function photoCredit() {
+    return '<p class="gate-credit">' + esc(t('gate_photo_by')) + ' <a href="' + GATE_PHOTO.authorUrl + '" target="_blank" rel="noopener noreferrer">' + esc(GATE_PHOTO.author) + '</a> · <a href="' + GATE_PHOTO.page + '" target="_blank" rel="noopener noreferrer">Unsplash</a></p>';
+  }
   var LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f5c55"/><path d="M16 7v18M9 11h14M9 11l-3 7h6l-3-7zm14 0l-3 7h6l-3-7zM11 25h10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function shell(content) {
     var r = route();
-    var links = [['', 'nav_home'], state.user ? ['cases', 'nav_cases'] : ['login', 'nav_login'], ['samples', 'nav_samples'], ['how', 'nav_arch'], ['library', 'nav_library'], ['help', 'nav_help'], ['impact', 'nav_impact'], ['partners', 'nav_partners'], ['about', 'nav_about']];
-    return '<div class="notice" role="note">' + esc(t('disclaimer')) + '</div>' +
-      '<header class="top"><div class="wrap wide"><div class="bar">' +
+    var links = [['', 'nav_home'], state.user ? ['cases', 'nav_cases'] : ['login', 'nav_login'], ['samples', 'nav_samples'], ['library', 'nav_library'], ['help', 'nav_help'], ['impact', 'nav_impact'], ['partners', 'nav_partners'], ['about', 'nav_about']];
+    return '<header class="top"><div class="wrap wide"><div class="bar">' +
       '<a class="brand" href="/">' + LOGO + '<span>' + esc(t('brand')) + '<small>' + esc(t('tagline')) + '</small></span></a>' +
       '<button class="btn ghost small" data-act="lang" lang="' + (state.lang === 'bn' ? 'en' : 'bn') + '">' + esc(t('lang_switch')) + '</button>' +
       '<button class="btn ghost small menu-btn" data-act="menu" aria-expanded="' + state.menuOpen + '" aria-controls="menu">' + esc(t('menu')) + '</button></div>' +
@@ -274,7 +321,7 @@
       links.map(function (l) { return '<a href="/' + (l[0] || '') + '"' + (r === l[0] ? ' aria-current="page"' : '') + '>' + esc(t(l[1])) + '</a>'; }).join('') +
       '</nav></div></header>' +
       '<main id="main" tabindex="-1"><div class="wrap">' + content + '</div></main>' +
-      '<footer><div class="wrap"><p>' + esc(t('footer')) + '</p><p>' + esc(t('disclaimer')) + '</p></div></footer>';
+      '<footer><div class="wrap"><p>' + esc(t('footer')) + '</p><p>' + esc(t('disclaimer')) + '</p>' + photoCredit() + '</div></footer>';
   }
   function modeBanner() { return state.lib.live ? '' : '<div class="banner demo" role="status">' + esc(t('demo_banner')) + '</div>'; }
   function badge(entry) {
@@ -368,8 +415,7 @@
     return '<section class="hero"><h1>' + esc(t('hero_title')) + '</h1><p>' + esc(t('hero_text')) + '</p></section>' + modeBanner() +
       '<div class="grid two"><a class="choice" href="/case" data-act="new" data-focus="text"><strong>' + esc(t('cta_describe')) + '</strong><span class="muted">' + esc(t('cta_describe_sub')) + '</span></a>' +
       '<a class="choice" href="/case" data-act="new" data-focus="file"><strong>' + esc(t('cta_upload')) + '</strong><span class="muted">' + esc(t('cta_upload_sub')) + '</span></a></div>' +
-      '<section style="margin-top:22px"><h2>' + esc(t('scope_title')) + '</h2><ul class="chips">' + state.lib.issue_types.map(function (it) { return '<li class="chip">' + esc(L(it, 'label')) + '</li>'; }).join('') + '</ul><p class="small muted">' + esc(t('scope_more')) + '</p></section>' +
-      '<section><h2>' + esc(t('try_samples')) + '</h2><p class="muted">' + esc(t('try_samples_sub')) + '</p>' + sampleCards() + '<p style="margin-top:12px"><a class="btn ghost" href="/samples">' + esc(t('all_samples')) + ' (' + state.lib.samples.length + ')</a></p></section>' +
+      '<section style="margin-top:22px"><h2>' + esc(t('try_samples')) + '</h2><p class="muted">' + esc(t('try_samples_sub')) + '</p>' + sampleCards() + '<p style="margin-top:12px"><a class="btn ghost" href="/samples">' + esc(t('all_samples')) + ' (' + state.lib.samples.length + ')</a></p></section>' +
       '<section class="grid three" style="margin-top:8px">' + [1, 2, 3].map(function (n) { return '<div class="card flat"><h3>' + esc(t('trust_' + n + '_t')) + '</h3><p class="small" style="margin:0">' + esc(t('trust_' + n + '_d')) + '</p></div>'; }).join('') + '</section>';
   }
 
@@ -387,7 +433,7 @@
       return head + modeBanner() + (sample ? '<div class="banner info">' + esc(L(sample, 'title')) + ' · ' + esc(t('made_up')) + '</div>' : '') + err +
         '<div class="card"><p class="muted">' + esc(t('case_intro')) + '</p>' +
         '<label for="case-text">' + esc(t('cta_describe')) + '</label><textarea id="case-text" placeholder="' + esc(t('case_placeholder')) + '">' + esc(c.text) + '</textarea>' +
-        '<div class="row" style="margin:10px 0 18px"><button class="btn ghost small" id="mic" data-act="mic" aria-pressed="false">' + esc(t('mic')) + '</button></div>' +
+        '<div class="row" style="margin:10px 0 18px"><button class="btn ghost small" id="mic" data-act="mic" aria-pressed="false">' + esc(t('mic')) + '</button><span id="mic-status" class="small muted" role="status"></span></div>' +
         '<label for="file">' + esc(t('upload_label')) + '</label><div class="filebox">' + fileUi + '</div>' +
         '<div class="row" style="margin-top:18px"><button class="btn" data-act="start"' + (c.busy ? ' disabled' : '') + '>' + (c.busy ? '<span class="spinner"></span>' : '') + esc(t('continue')) + '</button></div></div>' +
         (c.busy ? trailCard() : '');
@@ -521,25 +567,6 @@
       '<div class="card"><h2>' + esc(t('impact_by_type')) + '</h2>' + Object.keys(demo.by).map(function (k) { return '<div class="barrow"><span>' + esc(issueLabel(k)) + '</span><span class="bartrack"><span class="barfill" style="display:block;width:' + Math.round(demo.by[k] / max * 100) + '%"></span></span><strong>' + demo.by[k] + '</strong></div>'; }).join('') + '</div>' +
       '<div class="card flat"><h2>' + esc(t('impact_session')) + '</h2><p style="margin:0">' + esc(t('yes')) + ': ' + up + ' · ' + esc(t('no')) + ': ' + (state.ratings.length - up) + '</p></div>';
   }
-  function pageHow() {
-    var code = { retrieval: 1, verifier: 1 }; var w = 150, h = 54, gap = 26, x0 = 20, y = 96;
-    var boxes = AGENTS.map(function (a, i) {
-      var col = i % 4, rowN = Math.floor(i / 4); var x = x0 + col * (w + gap), yy = y + rowN * 120;
-      var fill = code[a] ? '#fbf0dd' : '#e3f0ee', stroke = code[a] ? '#a8641a' : '#0f5c55';
-      return { a: a, x: x, y: yy, svg: '<rect x="' + x + '" y="' + yy + '" width="' + w + '" height="' + h + '" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5"/><text x="' + (x + w / 2) + '" y="' + (yy + 33) + '" text-anchor="middle" font-size="16" font-weight="600" fill="#18292a">' + (i + 1) + '. ' + esc(t('a_' + a)) + '</text>' };
-    });
-    var arrows = boxes.slice(0, -1).map(function (b, i) { var n = boxes[i + 1]; return n.y === b.y ? '<path d="M' + (b.x + w) + ' ' + (b.y + h / 2) + ' H' + (n.x - 4) + '" stroke="#56686a" stroke-width="1.5" marker-end="url(#ar)"/>' : '<path d="M' + (b.x + w / 2) + ' ' + (b.y + h) + ' V' + (b.y + h + 30) + ' H' + (n.x + w / 2) + ' V' + (n.y - 4) + '" fill="none" stroke="#56686a" stroke-width="1.5" marker-end="url(#ar)"/>'; }).join('');
-    var ret = boxes[3], ver = boxes[5]; var libX = ret.x, libY = 330;
-    var svg = '<svg class="arch" viewBox="0 0 730 400" role="img" aria-label="' + esc(t('arch_title')) + '"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#56686a"/></marker></defs>' +
-      '<text x="20" y="40" font-size="15" fill="#56686a">' + esc(t('arch_user')) + ' →</text><text x="716" y="40" font-size="15" fill="#56686a" text-anchor="end">→ ' + esc(t('arch_out')) + '</text>' +
-      '<path d="M40 48 V' + (y - 4) + '" stroke="#56686a" stroke-width="1.5" marker-end="url(#ar)"/>' + arrows + boxes.map(function (b) { return b.svg; }).join('') +
-      '<path d="M' + (boxes[6].x + w) + ' ' + (boxes[6].y + h / 2) + ' H710 V52" fill="none" stroke="#56686a" stroke-width="1.5" marker-end="url(#ar)"/>' +
-      '<rect x="' + libX + '" y="' + libY + '" width="' + w + '" height="50" rx="25" fill="#fff" stroke="#18292a" stroke-width="1.5"/><text x="' + (libX + w / 2) + '" y="' + (libY + 31) + '" text-anchor="middle" font-size="15" font-weight="600" fill="#18292a">' + esc(t('arch_library')) + '</text>' +
-      '<path d="M' + (libX + w - 20) + ' ' + libY + ' V' + (ret.y + h + 4) + '" stroke="#a8641a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/>' +
-      '<path d="M' + libX + ' ' + (libY + 25) + ' H' + (ver.x + w / 2) + ' V' + (ver.y + h + 4) + '" fill="none" stroke="#a8641a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ar)"/></svg>';
-    return '<h1>' + esc(t('arch_title')) + '</h1><p>' + esc(t('arch_intro')) + '</p><div class="card">' + svg + '<p class="row small" style="margin:12px 0 0"><span class="chip">' + esc(t('arch_ai')) + '</span><span class="chip amber">' + esc(t('arch_code')) + '</span></p></div>' +
-      '<div class="card"><ol>' + AGENTS.map(function (a) { return '<li><strong>' + esc(t('a_' + a)) + ':</strong> ' + esc(t('d_' + a)) + '. <span class="chip ' + (code[a] ? 'amber' : '') + '">' + esc(t(code[a] ? 'arch_code' : 'arch_ai')) + '</span></li>'; }).join('') + '</ol></div>';
-  }
 
   function loginForm() {
     var L2 = state.login;
@@ -564,7 +591,7 @@
       '<section class="gate-photo" style="background-image:linear-gradient(180deg, rgba(10,67,62,.25) 0%, rgba(10,67,62,.55) 45%, rgba(10,67,62,.92) 100%), url(\'' + GATE_PHOTO.src + '\')" role="img" aria-label="' + esc(t('gate_photo_alt')) + '">' +
         '<div class="gate-brand">' + LOGO + '<div><div class="gate-name">' + esc(t('brand')) + '</div><div class="gate-tag">' + esc(t('tagline')) + '</div></div></div>' +
         '<h1 class="gate-title">' + esc(t('gate_title')) + '</h1><p class="gate-text">' + esc(t('gate_text')) + '</p>' +
-        '<p class="gate-credit">' + esc(t('gate_photo_by')) + ' <a href="' + GATE_PHOTO.authorUrl + '" target="_blank" rel="noopener noreferrer">' + esc(GATE_PHOTO.author) + '</a> · <a href="' + GATE_PHOTO.page + '" target="_blank" rel="noopener noreferrer">Unsplash</a></p>' +
+        photoCredit() +
       '</section>' +
       '<section class="gate-panel"><div class="row" style="justify-content:flex-end"><button class="btn ghost small" data-act="lang" lang="' + (state.lang === 'bn' ? 'en' : 'bn') + '">' + esc(t('lang_switch')) + '</button></div>' +
         '<h2>' + esc(t('login_title')) + '</h2><p class="muted">' + esc(t('login_intro')) + '</p>' + loginForm() +
@@ -596,12 +623,13 @@
 
   /* ---------- render and events ---------- */
   function render() {
+    if (mic) endMic(); // the page is about to be redrawn, perhaps in the other language
     document.documentElement.lang = state.lang;
     if (state.loadError) { app.innerHTML = '<div class="wrap" style="padding:40px 16px"><div class="banner err" role="alert"><strong>' + esc(t('error_title')) + '</strong><br>' + esc(state.loadError) + '</div><button class="btn" data-act="reload">' + esc(t('retry')) + '</button></div>'; return; }
     if (!state.lib) { app.innerHTML = '<div class="wrap center" style="padding:60px 16px" role="status">…</div>'; return; }
     if (!state.user && !state.guest) { app.innerHTML = pageGate(); return; }
     var r = route();
-    var pages = { '': pageHome, login: pageLogin, cases: pageCases, 'case': pageCase, samples: pageSamples, library: pageLibrary, help: pageHelp, impact: pageImpact, how: pageHow, about: function () { return pageStatic('about', 'about_title'); }, partners: function () { return pageStatic('partners', 'partners_title'); } };
+    var pages = { '': pageHome, login: pageLogin, cases: pageCases, 'case': pageCase, samples: pageSamples, library: pageLibrary, help: pageHelp, impact: pageImpact, about: function () { return pageStatic('about', 'about_title'); }, partners: function () { return pageStatic('partners', 'partners_title'); } };
     app.innerHTML = shell(pages[r]());
   }
   function load() {

@@ -16,7 +16,7 @@ const laws = store.laws.filter(l => topics.some(t => t.laws.includes(l.id) || (t
 const acts = {}; laws.forEach(l => { acts[l.id] = store.act(l.id); });
 const offline = { laws, acts, issue_types: topics, samples };
 let html = read('public/index.html');
-html = html.replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + read('public/styles.css') + '</style>');
+html = html.replace('<link rel="stylesheet" href="styles.css">', () => '<style>\n' + read('public/styles.css').replace('/law-pattern.svg', () => 'data:image/svg+xml;base64,' + Buffer.from(read('public/law-pattern.svg')).toString('base64')) + '</style>');
 html = html.replace('<script src="i18n.js"></script>', () =>
   '<script>window.AB_OFFLINE = ' + inline(JSON.stringify(offline)) + '; window.AB_WORDS = ' + inline(JSON.stringify(store.searchWords())) + ';</script>\n' +
   '<script>\n' + inline(read('lib/retrieval.js')) + '</script>\n<script>\n' + inline(read('lib/verifier.js')) + '</script>\n' +

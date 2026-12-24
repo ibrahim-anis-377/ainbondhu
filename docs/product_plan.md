@@ -35,7 +35,7 @@ Primary users read Bangla more comfortably than legal English and use phones. Th
 - Result: triage summary, time-limit card, risk cards with citations, case memo, draft complaint, PDF download, and a "How this answer was made" panel.
 - Three made-up sample cases that run the full pipeline in one click.
 - Optional phone sign-in (demo mode: no SMS sent yet) and My cases, saved on the user's own device.
-- Pages: Find help (placeholders, marked "verify before use"), About (limits, privacy, responsible-AI policy), Impact dashboard (labelled demo data), For partners (pricing outline), How it works (architecture diagram), Statute library.
+- Pages: Find help (placeholders, marked "verify before use"), About (limits, privacy, responsible-AI policy), Impact dashboard (labelled demo data), For partners (pricing outline), Statute library.
 
 ## Out of scope for version 1
 
