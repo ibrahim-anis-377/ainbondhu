@@ -6,10 +6,10 @@ const { prepared } = require('../public/assistant');
 async function ask(input, reply) {
   process.env.GEMINI_API_KEY = 'test-key';
   const realFetch = global.fetch, realLog = console.log;
-  let sent;
+  let sent; const replies = [].concat(reply); let calls = 0;
   console.log = () => {};
-  global.fetch = async (url, opts) => { sent = JSON.parse(opts.body); return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }) }; };
-  try { return { out: await require('../lib/agents').runAgent('assistant', input), sent }; } finally { global.fetch = realFetch; console.log = realLog; delete process.env.GEMINI_API_KEY; }
+  global.fetch = async (url, opts) => { sent = JSON.parse(opts.body); return { ok: true, status: 200, text: async () => JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(replies[Math.min(calls++, replies.length - 1)]) }] } }] }) }; };
+  try { return { out: await require('../lib/agents').runAgent('assistant', input), sent, calls }; } finally { global.fetch = realFetch; console.log = realLog; delete process.env.GEMINI_API_KEY; }
 }
 
 test('the helper sends the chat and picture, and tidies the answer', async () => {
@@ -22,10 +22,20 @@ test('the helper sends the chat and picture, and tidies the answer', async () =>
 
 test('the helper knows the page names people see, and drops suggestions with stray letters', async () => {
   global.window = {}; require('../public/i18n'); const S = global.window.AB_STRINGS; delete global.window;
+  const english = (await ask({ text: 'my case' }, { reply: 'OK.' })).sent.system_instruction.parts[0].text;
   const { out, sent } = await ask({ text: 'কেস' }, { reply: 'ঠিক আছে।', suggestions: ['কে\u0a38 খুলব', 'আচ্ছা।'], page: null });
   assert.deepStrictEqual(out.suggestions, ['আচ্ছা।']);
   const system = sent.system_instruction.parts[0].text;
-  for (const key of ['case_title', 'nav_samples', 'nav_help', 'nav_library', 'nav_about_app', 'nav_cases', 'nav_login']) for (const lang of ['en', 'bn']) assert.ok(system.includes('"' + S[lang][key] + '"'), key + ' ' + lang);
+  for (const key of ['case_title', 'nav_samples', 'nav_help', 'nav_library', 'nav_about_app', 'nav_cases', 'nav_login']) for (const [lang, prompt] of [['en', english], ['bn', system]]) assert.ok(prompt.includes('"' + S[lang][key] + '"'), key + ' ' + lang);
+});
+
+test('the answer language follows the message, and a wrong answer is asked for again', async () => {
+  const lang = async (text, site) => /only in Bangla/.test((await ask({ text, lang: site }, [{ reply: 'x' }])).sent.system_instruction.parts[0].text) ? 'bn' : 'en';
+  assert.deepStrictEqual([await lang('how can I check my rent agreement?', 'bn'), await lang('ami ki phone diye scan korte pari?', 'en'), await lang('আইন কোথায়?', 'en'), await lang('ok', 'bn'), await lang('ok', 'en')], ['en', 'bn', 'bn', 'bn', 'en']);
+  const retried = await ask({ text: 'আইন কোথায় পড়ব?' }, [{ reply: 'আইনের официальный পাঠ।' }, { reply: 'আইন লাইব্রেরি দেখুন।' }]);
+  assert.strictEqual(retried.out.reply, 'আইন লাইব্রেরি দেখুন।'); assert.strictEqual(retried.calls, 2);
+  assert.strictEqual((await ask({ text: 'hello' }, [{ reply: 'হ্যালো' }, { reply: 'Hi!' }])).out.reply, 'Hi!');
+  assert.strictEqual((await ask({ text: 'hello' }, { reply: 'Hi!' })).calls, 1);
 });
 
 test('the helper never states a law, court or deadline', async () => {
