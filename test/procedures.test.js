@@ -27,8 +27,8 @@ test('every section named in a step or office is in the statute library and belo
     const allowed = new Set(store.forTopic(topic, 'muslim').concat(store.forTopic(topic, 'hindu'), store.forTopic(topic, 'christian'), store.forTopic(topic, '')).map(e => e.id));
     for (const s of p.steps) for (const id of s.sections) {
       assert.ok(store.byIds([id])[0], topic + ': unknown section ' + id);
-      // General procedure (the Code of Criminal Procedure, the Constitution) may be cited from any topic.
-      const general = /^(crpc-1898|const-bd)-/.test(id);
+      // General procedure (the Code of Criminal Procedure, the Constitution, the Legal Aid Act) may be cited from any topic.
+      const general = /^(crpc-1898|const-bd|lapa-2000)-/.test(id);
       assert.ok(allowed.has(id) || general, topic + ': ' + id + ' is not one of the laws of this topic');
     }
   }

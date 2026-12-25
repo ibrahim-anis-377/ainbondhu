@@ -3049,7 +3049,7 @@
             "Ask the police station for the case number, the memorandum of arrest and the place where he is held.",
             "Ask at the Magistrate's court whether he has been brought there.",
             "Tell the police and the lawyer in writing about his asthma.",
-            "He should speak to a lawyer before making or signing any statement."
+            "He cannot be forced to give evidence against himself, and a confession can only be recorded by a magistrate if he gives it freely."
           ],
           "draft_complaint": ""
         }
@@ -3131,7 +3131,7 @@
             "থানায় মামলা নম্বর, গ্রেপ্তারের স্মারক ও কোথায় রাখা হয়েছে জানতে চান।",
             "ম্যাজিস্ট্রেট আদালতে খোঁজ নিন তাঁকে আনা হয়েছে কি না।",
             "হাঁপানির কথা পুলিশ ও আইনজীবীকে লিখিতভাবে জানান।",
-            "কোনো জবানবন্দি দেওয়া বা সই করার আগে তাঁর আইনজীবীর সাথে কথা বলা উচিত।"
+            "তাঁকে নিজের বিরুদ্ধে সাক্ষ্য দিতে বাধ্য করা যাবে না, এবং স্বেচ্ছায় দিলেই কেবল ম্যাজিস্ট্রেট স্বীকারোক্তি লিপিবদ্ধ করতে পারেন।"
           ],
           "draft_complaint": ""
         }

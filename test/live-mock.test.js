@@ -195,7 +195,7 @@ test('safety rules hold whatever the AI writes', async () => {
     draft = 'I was at the market and I did take the phone.';
     const arrest = await memo('arrest');
     assert.strictEqual(arrest.memo.draft_complaint, '', 'no statement for someone who is accused');
-    assert.match(prompt, /before making or signing any statement/);
+    assert.match(prompt, /Explain their rights from the library entries/);
     for (draft of ['Dear Karim, please stop hitting me.', 'To: Karim\nStop this.', 'প্রিয় করিম, আমাকে মেরো না।', 'বরাবর করিম\nথামুন।', 'Stop this now.\n\nYours sincerely,\nRina', 'এসব বন্ধ করুন।\n\nবিনীত\nরিনা']) {
       const out = await memo('violence');
       assert.strictEqual(out.memo.draft_complaint, '', draft);

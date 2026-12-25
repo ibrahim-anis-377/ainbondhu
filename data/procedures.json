@@ -145,8 +145,12 @@
     "arrest": {
       "offices": ["legal_aid"],
       "steps": [
-        { "en": "A person arrested must be told the grounds, may consult a lawyer of their choice, and must be taken to a magistrate within 24 hours.", "bn": "গ্রেপ্তারকৃত ব্যক্তিকে গ্রেপ্তারের কারণ জানাতে হবে, তিনি নিজের পছন্দের আইনজীবীর সঙ্গে পরামর্শ করতে পারেন এবং ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে।", "sections": ["const-bd-s33", "crpc-1898-s61"] },
-        { "en": "Ask a lawyer or the legal aid office (16430) about bail.", "bn": "জামিনের বিষয়ে আইনজীবী বা লিগ্যাল এইড অফিসে (১৬৪৩০) পরামর্শ নিন।", "sections": ["crpc-1898-s496", "crpc-1898-s497"] }
+        { "en": "The police must tell the arrested person why they were arrested, and must let them consult a lawyer of their own choice.", "bn": "গ্রেপ্তারের কারণ গ্রেপ্তারকৃত ব্যক্তিকে জানাতে হবে, এবং তাঁকে নিজের পছন্দের আইনজীবীর সঙ্গে পরামর্শ করতে দিতে হবে।", "sections": ["const-bd-s33"] },
+        { "en": "The arrested person must be taken to the nearest magistrate within 24 hours, not counting travel time. Keeping them longer needs a magistrate's order.", "bn": "যাতায়াতের সময় বাদ দিয়ে ২৪ ঘণ্টার মধ্যে গ্রেপ্তারকৃত ব্যক্তিকে নিকটতম ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে। এর বেশি সময় আটক রাখতে ম্যাজিস্ট্রেটের আদেশ লাগে।", "sections": ["const-bd-s33", "crpc-1898-s61", "crpc-1898-s167"] },
+        { "en": "No one accused of an offence can be forced to give evidence against themselves, and no one may be tortured.", "bn": "কোনো অপরাধে অভিযুক্ত ব্যক্তিকে নিজের বিরুদ্ধে সাক্ষ্য দিতে বাধ্য করা যাবে না, এবং কাউকে যন্ত্রণা দেওয়া যাবে না।", "sections": ["const-bd-s35"] },
+        { "en": "A confession can only be recorded by a magistrate, who must first explain that the person does not have to confess, and may record it only if it is given freely.", "bn": "স্বীকারোক্তি কেবল ম্যাজিস্ট্রেট লিপিবদ্ধ করতে পারেন; তার আগে তাঁকে বুঝিয়ে বলতে হবে যে স্বীকারোক্তি দিতে বাধ্য নন, এবং স্বেচ্ছায় দেওয়া হলেই কেবল লিপিবদ্ধ করা যায়।", "sections": ["crpc-1898-s164"] },
+        { "en": "For a bailable offence, bail must be given if the person is ready to give it. For a non-bailable offence the court decides, and it may release a woman, a child under 16, or a sick or infirm person on bail.", "bn": "জামিনযোগ্য অপরাধে জামিন দিতে প্রস্তুত থাকলে জামিন দিতে হবে। জামিন-অযোগ্য অপরাধে আদালত সিদ্ধান্ত নেয়, এবং নারী, ১৬ বছরের কম বয়সী শিশু বা অসুস্থ ব্যক্তিকে জামিনে মুক্তি দিতে পারে।", "sections": ["crpc-1898-s496", "crpc-1898-s497"] },
+        { "en": "If the family cannot pay a lawyer for the bail hearing, the government's free legal aid can provide one: call 16430.", "bn": "জামিন শুনানির জন্য আইনজীবীর খরচ দিতে না পারলে সরকারি বিনামূল্যে আইনি সহায়তা আইনজীবী দিতে পারে: ১৬৪৩০-এ ফোন করুন।", "sections": ["lapa-2000-s16"] }
       ]
     },
     "crime_report": {
