@@ -16,6 +16,8 @@ Built for the International AI Builders Congress 2026. Domain: JusticeSphere AI.
 | [Frontend](docs/frontend.md) | Pages, case flow, language, accessibility |
 | [Data sources](docs/data_source.md) | Official law text and how it was processed, sample data, privacy |
 | [Simulation engine](docs/simulation_engine.md) | Demo mode, sample cases, offline preview, simulated AI failures in tests |
+| [Evaluation](docs/evaluation.md) | How often the right law is found: 100% of 40 test questions, 93% of 15 fresh ones |
+| [Law library audit](docs/audit-2026-12-25.md) | Every recently amended law checked against its amendment Act |
 | [Implementation](docs/implementation.md) | Technology, how to run and test, design decisions, known limitations |
 | [Prompt library](docs/prompt_library.md) | Build prompts and every agent's run-time prompt |
 | [Submission](docs/submission.md) | Congress submission text, judging criteria mapping, disclosures |
@@ -135,7 +137,7 @@ No code changes are needed.
 npm test
 ```
 
-212 tests cover the official statute library, the download tool (with a made-up website), retrieval in English, Bangla and Banglish, the verifier, false citations in every topic, the safety rules, all sample cases in both languages, and the live-AI path with a simulated provider.
+227 tests cover the official statute library, the download tool (with a made-up website), retrieval in English, Bangla and Banglish, the verifier, false citations in every topic, the safety rules, all sample cases in both languages, the live-AI path with a simulated provider, and retrieval quality on held-out questions (`node scripts/eval-retrieval.js`, see [docs/evaluation.md](docs/evaluation.md)).
 
 ## Tools used (for the Congress tooling disclosure)
 

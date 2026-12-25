@@ -10,13 +10,19 @@
     "cancel": ["বরাদ্দ বাতিল"],
     "installment": ["কিস্তি"],
     "instalment": ["কিস্তি"],
-    "kisti": ["কিস্তি"]
+    "kisti": ["কিস্তি"],
+    "dokhol": ["দখল হস্তান্তর"],
+    "bikreta": ["বিক্রিত ভূমির দখল"],
+    "kinechi": ["ক্রেতা"]
   },
   "everyday_bangla": {
     "ফ্ল্যাট": ["রিয়েল এস্টেট"],
     "টাকা ফেরত": ["অর্থ ফেরত"],
     "বুঝিয়ে": ["হস্তান্তরে ব্যর্থতা","হস্তান্তর"],
-    "দেরি": ["হস্তান্তরে ব্যর্থতা"]
+    "দেরি": ["হস্তান্তরে ব্যর্থতা"],
+    "দখল দিচ্ছে না": ["দখল হস্তান্তর"],
+    "দখল": ["দখল হস্তান্তর"],
+    "কিনেছি": ["ক্রেতা"]
   },
   "to_english": {
     "bayna": ["contract for sale"],
@@ -41,6 +47,13 @@
     "কতদিন": ["presenting","presented"],
     "সময়": ["presenting","presented"],
     "koto": ["presenting","presented"],
-    "deadline": ["presenting","presented"]
+    "deadline": ["presenting","presented"],
+    "dokhol": ["possession","delivery of possession","part performance"],
+    "দখল": ["possession","part performance"],
+    "kinechi": ["buyer","purchase","part performance"],
+    "kinlam": ["buyer","purchase"],
+    "কিনেছি": ["buyer","purchase","part performance"],
+    "bikri": ["sale"],
+    "বিক্রি": ["sale"]
   }
 }

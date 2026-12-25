@@ -53,10 +53,23 @@
     "সন্তান": ["minor","custody","guardian"],
     "children": ["minor","custody"],
     "second": ["another","polygamy"],
-    "দ্বিতীয়": ["polygamy","existing"],
+    "দ্বিতীয়": ["polygamy","existing","another"],
     "dwitiyo": ["polygamy","existing"],
     "বিয়ে": ["marriage"],
     "biye": ["marriage"],
-    "leave": ["dissolution"]
+    "leave": ["dissolution"],
+    "onumoti": ["permission"],
+    "অনুমতি": ["permission"],
+    "abar": ["another","polygamy"],
+    "arek": ["another","polygamy"],
+    "ditiyo": ["another","polygamy"],
+    "আবার": ["another","polygamy"],
+    "আরেক": ["another","polygamy"],
+    "shami": ["husband"],
+    "স্বামী": ["husband"],
+    "stri": ["wife"],
+    "bou": ["wife"],
+    "স্ত্রী": ["wife"],
+    "বউ": ["wife"]
   }
 }

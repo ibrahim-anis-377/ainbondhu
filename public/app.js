@@ -44,7 +44,7 @@
     if (d && c.memo) c.memo.draft_complaint = d.innerText;
     return {
       id: c.savedId || ('case-' + Date.now()), saved_at: new Date().toISOString(), lang: c.lang, sample_id: c.sample_id,
-      text: c.text, document: c.document, triage: c.triage, entryIds: (c.entries || []).map(function (e) { return { id: e.id, score: e.score, matched: e.matched }; }),
+      text: c.text, document: c.document, triage: c.triage, coverage: c.coverage || null, entryIds: (c.entries || []).map(function (e) { return { id: e.id, score: e.score, matched: e.matched }; }),
       personal_law: c.personal_law, risks: c.risks, verification: c.verification, memo: c.memo, memoRemoved: c.memoRemoved, live: c.live, mixed: c.mixed, model: c.model, trail: c.trail, rated: c.rated
     };
   }
@@ -59,6 +59,7 @@
     var rec = savedCases().filter(function (x) { return x.id === id; })[0]; if (!rec) return;
     var c = newCase(null);
     Object.keys(rec).forEach(function (k) { if (k !== 'entryIds' && k !== 'saved_at') c[k] = rec[k]; });
+    c.coverage = rec.coverage || null;
     c.entries = (rec.entryIds || []).map(function (x) { return Object.assign({ score: x.score, matched: x.matched }, entryById(x.id)); }).filter(function (e) { return e.id; });
     c.savedId = rec.id; c.stage = 'result'; c.fromSaved = true;
     state.c = c; go('case');
@@ -117,7 +118,7 @@
     var lang = input.lang === 'bn' ? 'bn' : 'en';
     if (agent === 'retrieval') {
       var hits = window.ABLib.retrieve({ issue_type: input.issue_type, text: input.text }, statutes, 5);
-      return { entries: hits.map(function (h) { return Object.assign({ score: h.score, matched: h.matched }, statutes.filter(function (e) { return e.id === h.id; })[0]); }), library_size: statutes.length,
+      return { coverage: window.ABLib.coverage(hits, input.issue_type), entries: hits.map(function (h) { return Object.assign({ score: h.score, matched: h.matched }, statutes.filter(function (e) { return e.id === h.id; })[0]); }), library_size: statutes.length,
         pre_case_mediation: (topicById(input.issue_type).pre_case_mediation || []).map(function (id) { return statutes.filter(function (e) { return e.id === id; })[0]; }) };
     }
     if (agent === 'verifier') return window.ABLib.verifyRisks(input.risks, statutes, input.retrieved_ids, OFF.laws);
@@ -208,8 +209,8 @@
       var triage = c.triage;
       var searchText = [c.text, qa().map(function (p) { return p.a; }).join(' '), c.document ? JSON.stringify(c.document) : ''].join(' ');
       return run('retrieval', { issue_type: triage.issue_type, text: searchText, personal_law: c.personal_law }).then(function (found) {
-      c.entries = found.entries; keepSections(found.entries); keepSections(found.pre_case_mediation);
-      return run('risk', Object.assign(base(), { triage: c.triage, retrieved_ids: c.entries.map(function (e) { return e.id; }) }));
+      c.entries = found.entries; c.coverage = found.coverage || null; keepSections(found.entries); keepSections(found.pre_case_mediation);
+      return run('risk', Object.assign(base(), { triage: c.triage, coverage: c.coverage && c.coverage.level, retrieved_ids: c.entries.map(function (e) { return e.id; }) }));
     }).then(function (risk) {
       c.rawRiskCount = risk.risks.length;
       return run('verifier', { risks: risk.risks, retrieved_ids: c.entries.map(function (e) { return e.id; }) });
@@ -447,6 +448,10 @@
   var DANGER_WORDS = /\b(?:beat(?:s|en|ing)?|hit(?:s|ting)? me|rap(?:e|ed|ing)|acid|kill|suicide|knife|strangl\w*|traffick\w*|abus(?:e|ed|es|ing)|violen\w*|child marriage|molest\w*|blackmail\w*|mar(?:e|che|dhor|chhe)|nirjaton|dhorshon|jouno|khun)\b|ধর্ষণ|নির্যাতন|এসিড|অ্যাসিড|মারধর|মারছে|(?:^|\s)মারে|মেরেছে|খুন|মেরে ফেল|আত্মহত্যা|পাচার|বাল্যবিবাহ|ব্ল্যাকমেইল/i;
   function sensitive(c) { return !!(c.triage && (c.triage.danger || topicById(c.triage.issue_type).safety === 'sensitive')); }
   function safetyFirst(c) { return sensitive(c) || DANGER_WORDS.test(String(c.text || '').normalize('NFC')) ? dangerBanner() : ''; }
+  function coverageNote(c) {
+    if (!c.coverage || c.coverage.level !== 'weak') return '';
+    return '<div class="banner info" role="note"><strong>' + esc(t('cov_weak_title')) + '</strong><br>' + esc(t('cov_weak_text')) + helplineList(['16430']) + '</div>';
+  }
   function personalLawNote(c) {
     if (!topicById(c.triage.issue_type).personal_laws) return '';
     var none = !c.personal_law || c.personal_law === 'unsure';
@@ -550,7 +555,7 @@
     var fb = '<section class="card flat no-print center"><p style="margin-bottom:.6em"><strong>' + esc(t('feedback_q')) + '</strong></p>' + (c.rated === null
       ? '<div class="row" style="justify-content:center"><button class="btn ghost small" data-act="rate" data-v="1">' + esc(t('yes')) + '</button><button class="btn ghost small" data-act="rate" data-v="0">' + esc(t('no')) + '</button></div>'
       : '<p class="muted" style="margin:0">' + esc(t('feedback_thanks')) + '</p>') + '</section>';
-    return '<h1 class="no-print">' + esc(t('result_title')) + '</h1>' + safetyFirst(c) + (it.draft_type === 'none' ? '<div class="banner err" role="alert"><strong>' + esc(t('accused_title')) + '</strong><br>' + esc(t('accused_text')) + helplineList(['16430']) + '</div>' : '') + personalLawNote(c) + (c.live ? '' : '<div class="banner demo">' + esc(t(c.mixed ? 'how_mode_mixed' : (state.lib.live ? 'how_mode_fallback' : 'how_mode_demo'))) + '</div>') +
+    return '<h1 class="no-print">' + esc(t('result_title')) + '</h1>' + safetyFirst(c) + (it.draft_type === 'none' ? '<div class="banner err" role="alert"><strong>' + esc(t('accused_title')) + '</strong><br>' + esc(t('accused_text')) + helplineList(['16430']) + '</div>' : '') + personalLawNote(c) + coverageNote(c) + (c.live ? '' : '<div class="banner demo">' + esc(t(c.mixed ? 'how_mode_mixed' : (state.lib.live ? 'how_mode_fallback' : 'how_mode_demo'))) + '</div>') +
       '<section class="card no-print"><div class="row"><span class="chip">' + esc(t('issue')) + ': ' + esc(issueLabel(tr.issue_type)) + '</span><span class="chip ' + urgencyClass + '">' + esc(t('urgency')) + ': ' + esc(t('u_' + tr.urgency)) + '</span></div>' +
       '<p style="margin-top:.8em">' + esc(tr.urgency_reason) + '</p>' + (tr.unknowns.length ? '<h3>' + esc(t('unknowns')) + '</h3>' + list(tr.unknowns) : '') + '</section>' +
       '<section class="card no-print"><h2>' + esc(t('deadline_title')) + '</h2>' + deadline + '</section>' + mediationCard(tr) +

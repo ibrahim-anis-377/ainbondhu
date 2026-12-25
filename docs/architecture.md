@@ -43,7 +43,7 @@ The Document agent runs before Intake in practice, so Intake can ask questions a
 | 1 | Intake | Yes | User text, extracted document | One-sentence summary, input style (Bangla, English, Banglish), 0 to 5 questions |
 | 2 | Document | Yes (reads images and PDFs) | Photo, PDF or text of a document | Document type, parties, amounts, dates, obligations |
 | 3 | Triage | Yes | Case so far | Issue type or "out of scope", urgency, unknowns, refusal flag |
-| 4 | Retrieval | No | Issue type and all case text | Up to 7 statute sections, always including core sections for the issue |
+| 4 | Retrieval | No | Issue type and all case text | Up to 7 statute sections, always including core sections for the issue, and a coverage level: "weak" when no section matches the user's own words well, which shows "may not be covered yet" and the legal aid helpline (see [evaluation.md](evaluation.md)) |
 | 5 | Risk | Yes | Case and the retrieved sections | 3 to 6 risks, each with a citation id or none, an exact quote, a confidence level |
 | 6 | Verifier | No | Risks and the retrieved ids | Risks that survive checking, a list of what was removed and why |
 | 7 | Memo | Yes, then verified | Case, verified risks, cited sections | Summary, facts, next steps, editable draft complaint |

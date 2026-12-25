@@ -1,0 +1,20 @@
+{
+  "about": "Second held-out set, written on 25 Dec 2026 after the word lists were improved and run once without any further tuning. Its result is reported as it came out.",
+  "questions": [
+    { "topic": "rent", "lang": "banglish", "q": "bariwala salami chaitese notun basay uthar age", "expect": ["prca-1991-s10"] },
+    { "topic": "wages", "lang": "banglish", "q": "overtime er taka dey na factory", "expect": ["bla-2006-s108"] },
+    { "topic": "job_loss", "lang": "en", "q": "They retrenched me, do I get any compensation", "expect": ["bla-2006-s20"] },
+    { "topic": "consumer", "lang": "bn", "q": "ভেজাল তেল বিক্রি করছে দোকানে", "expect": ["crpa-2009-s41", "crpa-2009-s36"] },
+    { "topic": "consumer", "lang": "en", "q": "The shop does not display a price list", "expect": ["crpa-2009-s38"] },
+    { "topic": "inheritance", "lang": "en", "q": "How do I correct the land record after my father died", "expect": ["sata-1950-s143B"] },
+    { "topic": "arrest", "lang": "bn", "q": "গ্রেপ্তারের পর ২৪ ঘণ্টার বেশি আটকে রেখেছে", "expect": ["crpc-1898-s61", "crpc-1898-s167"] },
+    { "topic": "crime_report", "lang": "en", "q": "How do I file an FIR at the police station", "expect": ["crpc-1898-s154"] },
+    { "topic": "rti", "lang": "en", "q": "How do I ask a government office for information", "expect": ["rti-2009-s8"] },
+    { "topic": "rti", "lang": "bn", "q": "তথ্য না পেলে আপিল কোথায় করব", "expect": ["rti-2009-s24"] },
+    { "topic": "migration", "lang": "bn", "q": "রিক্রুটিং এজেন্সির বিরুদ্ধে সরকারের কাছে অভিযোগ করতে চাই", "expect": ["oema-2013-s41"] },
+    { "topic": "road_accident", "lang": "en", "q": "My father died in a bus accident, can the family get money", "expect": ["rta-2018-s52", "rta-2018-s53", "rta-2018-s59"] },
+    { "topic": "village_court", "lang": "bn", "q": "গ্রাম আদালতে মামলা করতে কীভাবে আবেদন করব", "expect": ["vca-2006-s4"] },
+    { "topic": "violence", "lang": "banglish", "q": "shami mare, ami nirapotta chai", "expect": ["dva-2010-s14", "dva-2010-s13"] },
+    { "topic": "maternity", "lang": "banglish", "q": "matrittokalin chuti koto din", "expect": ["bla-2006-s46", "bla-2006-s47"] }
+  ]
+}
