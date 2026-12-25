@@ -70,3 +70,10 @@ test('the library sent to the browser carries the steps with section details, an
   assert.ok(!/Arbitration Council/.test(prompt), 'Muslim-law step left out for other personal laws');
   assert.ok(/Arbitration Council/.test(procedures.forPrompt('family', 'en', 'muslim')));
 });
+
+test('internal section ids never reach the user in memo steps', () => {
+  const { verifyMemo } = require('../lib/verifier');
+  const r = verifyMemo({ summary: 's', facts: [], next_steps: ['Go to the magistrate. [const-bd-s33, crpc-1898-s61]', 'Call 16430. [lapa-2000-s16]'], draft_complaint: '' }, [], []);
+  assert.deepStrictEqual(r.memo.next_steps, ['Go to the magistrate.', 'Call 16430.']);
+  assert.ok(!/\[/.test(procedures.forPrompt('arrest', 'en', '')), 'prompt steps carry no ids');
+});
