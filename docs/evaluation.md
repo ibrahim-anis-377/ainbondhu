@@ -11,10 +11,10 @@ node scripts/eval-retrieval.js --detail  # every question
 
 | Set | Questions | Written | Used to improve the word lists? |
 |---|---|---|---|
-| Main (`test/eval/questions.json`) | 40 answerable + 5 the library does not cover | 25 Dec 2026, before any change | Yes: the misses below led to new everyday words |
+| Main (`test/eval/questions.json`) | 43 answerable (3 traffic questions added 26 Dec) + 5 the library does not cover | 25 Dec 2026, before any change | Yes: the misses below led to new everyday words |
 | Fresh (`test/eval/fresh.json`) | 15 answerable | 25 Dec 2026, after the changes | No: run once, reported as it came out |
 
-Questions are in English, Bangla and Banglish (Bangla written in English letters), across 20 of the 26 topics. Each names the section(s) of the law that should be found, chosen from the official text.
+Questions are in English, Bangla and Banglish (Bangla written in English letters), across 21 of the 27 topics. Each names the section(s) of the law that should be found, chosen from the official text.
 
 ## Results (25 Dec 2026)
 
@@ -50,3 +50,8 @@ The threshold of 4 was chosen on the main set: it flags 4 of the 5 out-of-librar
 - The expected sections were chosen by the team from the official text; they have not yet been reviewed by a lawyer.
 
 The floors in `test/eval.test.js` (95% main, 85% fresh) make the automated tests fail if a later change makes search worse.
+
+## Traffic and questions outside the topics (26 Dec 2026)
+
+- New topic: traffic police, fines and vehicle seizure (Road Transport Act 2018: stopping a vehicle and checking papers s109, complaint copy s108, spot fines and receipts s113, seizure and dumping-yard release s115). All 3 traffic questions find the right section.
+- A question outside the 27 topics, where no one is hurt or threatened, is now searched across the whole library (except religion-specific family law). It is answered only if the best match scores at least 9, more than twice the bar for a known topic, because a whole-library search finds a few shared words in almost anything. In `test/general-and-traffic.test.js`, food adulteration is answered from the Food Safety Act, while "which crypto should I buy", "how do I get a passport" and "smoking in public" are reported as not covered.

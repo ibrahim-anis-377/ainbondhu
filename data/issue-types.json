@@ -357,6 +357,22 @@
   {
     "helplines": ["legal_aid"],
     "safety": "standard",
+    "id": "traffic",
+    "group": "services",
+    "label_en": "Traffic police, fines and vehicle seizure",
+    "label_bn": "ট্রাফিক পুলিশ, জরিমানা ও গাড়ি আটক",
+    "scope_en": "traffic fines, cases and vehicle seizure",
+    "scope_bn": "ট্রাফিক জরিমানা, মামলা ও গাড়ি আটক",
+    "triage_hint": "traffic police stopped a vehicle, took its papers or the vehicle itself, gave or did not give a case slip or fine, or there is a question about a driving licence, registration, speed limit or another traffic offence",
+    "laws": ["1262"],
+    "core_sections": ["rta-2018-s109", "rta-2018-s111", "rta-2018-s113", "rta-2018-s115"],
+    "draft_type": "authority",
+    "evidence_en": ["The case slip or fine receipt, if any", "Photos of the place and time, and the officer's name badge if visible", "Copies of your driving licence, registration, fitness certificate and tax token", "Names of witnesses", "Any message or call about the case"],
+    "evidence_bn": ["মামলার স্লিপ বা জরিমানার রসিদ, যদি থাকে", "স্থান ও সময়ের ছবি, সম্ভব হলে কর্মকর্তার নামফলক", "ড্রাইভিং লাইসেন্স, রেজিস্ট্রেশন, ফিটনেস সনদ ও ট্যাক্স টোকেনের কপি", "সাক্ষীদের নাম", "মামলা নিয়ে কোনো বার্তা বা কল"]
+  },
+  {
+    "helplines": ["legal_aid"],
+    "safety": "standard",
     "id": "village_court",
     "group": "services",
     "label_en": "Village court",

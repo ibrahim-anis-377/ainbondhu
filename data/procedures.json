@@ -198,6 +198,15 @@
         { "en": "The injured person, or the heirs of a person who died, can apply to the chairman of the trustee board for financial help from the fund, in the set form and time.", "bn": "আহত ব্যক্তি বা নিহত ব্যক্তির উত্তরাধিকারী নির্ধারিত ফরমে ও সময়ের মধ্যে আর্থিক সহায়তার জন্য ট্রাস্টি বোর্ডের চেয়ারম্যানের কাছে আবেদন করতে পারেন।", "sections": ["rta-2018-s59"] }
       ]
     },
+    "traffic": {
+      "offices": ["legal_aid"],
+      "steps": [
+        { "en": "A police officer of at least Sub-Inspector or Sergeant rank can stop a vehicle and ask to see its papers. Show the papers and note the officer's name and the time.", "bn": "সাব-ইন্সপেক্টর বা সার্জেন্ট বা তার ঊর্ধ্বতন পুলিশ অফিসার গাড়ি থামিয়ে কাগজপত্র দেখতে চাইতে পারেন। কাগজপত্র দেখান এবং অফিসারের নাম ও সময় লিখে রাখুন।", "sections": ["rta-2018-s109"] },
+        { "en": "For the offences listed in the law (including speeding, driving without a licence or registration, and an unfit vehicle), the officer must write the complaint and give you a copy, which you sign or thumbprint to show you received it.", "bn": "আইনে তালিকাভুক্ত অপরাধে (যেমন গতিসীমা লঙ্ঘন, লাইসেন্স বা রেজিস্ট্রেশন ছাড়া চালানো, ফিটনেসবিহীন গাড়ি) অফিসারকে অভিযোগ লিখে তার একটি কপি আপনাকে দিতে হবে; আপনি স্বাক্ষর বা টিপসই দিয়ে কপি পাওয়ার স্বীকৃতি দেবেন।", "sections": ["rta-2018-s108"] },
+        { "en": "If you are fined on the spot, the officer must record the offence and the fine on the official form, and you must get a receipt for the payment. Do not pay without one.", "bn": "ঘটনাস্থলে জরিমানা করা হলে অফিসারকে নির্ধারিত ফরমে অপরাধ ও জরিমানার পরিমাণ লিখতে হবে, এবং টাকা দিলে আপনাকে প্রাপ্তিস্বীকারপত্র নিতে হবে। রসিদ ছাড়া টাকা দেবেন না।", "sections": ["rta-2018-s113"] },
+        { "en": "If the vehicle was sent to a dumping yard, the owner can apply for its release: to the court within 2 months if a mobile court sent it, otherwise to the Superintendent of Police or Deputy Police Commissioner. They must hear you and give an order.", "bn": "গাড়ি ডাম্পিং ইয়ার্ডে পাঠানো হলে মালিক অবমুক্তির আবেদন করতে পারেন: মোবাইল কোর্ট পাঠালে ২ মাসের মধ্যে সংশ্লিষ্ট আদালতে, অন্য ক্ষেত্রে পুলিশ সুপার বা উপ-পুলিশ কমিশনারের কাছে। তাঁরা শুনানি নিয়ে আদেশ দেবেন।", "sections": ["rta-2018-s115"] }
+      ]
+    },
     "village_court": {
       "offices": ["up_chairman", "legal_aid"],
       "steps": [

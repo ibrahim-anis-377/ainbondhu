@@ -79,9 +79,13 @@
   function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
   function route() { var r = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0]; if (r === 'home' || r === 'index.html') r = ''; return ROUTES.indexOf(r) === -1 ? '' : r; }
   function go(r) { if (route() === r) render(); else { history.pushState(null, '', '/' + (r || '')); onNavigate(); } }
-  function issueLabel(id) { var it = (state.lib.issue_types || []).filter(function (x) { return x.id === id; })[0]; return it ? L(it, 'label') : id; }
+  // A question outside the topics, answered from the whole library (lib/store.js forTopic('general')).
+  var GENERAL = { id: 'general', draft_type: 'helper_note', safety: 'standard', helplines: ['legal_aid'], label_en: 'Other legal question', label_bn: 'অন্যান্য আইনি প্রশ্ন',
+    evidence_en: ['Any papers, receipts or messages about the problem', 'Dates and places of what happened', 'Names of people involved and witnesses'],
+    evidence_bn: ['সমস্যা-সংক্রান্ত কাগজ, রসিদ বা বার্তা', 'ঘটনার তারিখ ও স্থান', 'জড়িত ব্যক্তি ও সাক্ষীদের নাম'] };
+  function issueLabel(id) { var it = id === 'general' ? GENERAL : (state.lib.issue_types || []).filter(function (x) { return x.id === id; })[0]; return it ? L(it, 'label') : id; }
   function entryById(id) { return state.sections[id]; }
-  function topicById(id) { return (state.lib.issue_types || []).filter(function (x) { return x.id === id; })[0] || {}; }
+  function topicById(id) { return id === 'general' ? GENERAL : (state.lib.issue_types || []).filter(function (x) { return x.id === id; })[0] || {}; }
   function mediationIds(triage) { return (triage && topicById(triage.issue_type).pre_case_mediation) || []; }
   function lawOfSection(id) { return state.lib.laws.filter(function (l) { return String(id).indexOf(l.code + '-s') === 0; })[0]; }
   function keepSections(list) { (list || []).forEach(function (e) { if (!state.sections[e.id]) state.sections[e.id] = e; }); }
@@ -195,7 +199,9 @@
     run('triage', base()).then(function (triage) {
       c.triage = triage;
       if (triage.refused) { c.stage = 'refused'; c.busy = false; render(); throw new Error('cancelled'); }
-      if (triage.issue_type === 'out_of_scope') { c.stage = 'oos'; c.busy = false; render(); throw new Error('cancelled'); }
+      // Outside the topics: if no one is hurt or threatened, search the whole library before saying it is not covered.
+      if (triage.issue_type === 'out_of_scope' && triage.topic === 'violence') { c.stage = 'oos'; c.busy = false; render(); throw new Error('cancelled'); }
+      if (triage.issue_type === 'out_of_scope') { c.triage = triage = Object.assign({}, triage, { issue_type: 'general', topic: null }); }
       // Family and inheritance law depends on religion. The user chooses; the app never guesses it.
       if (topicById(triage.issue_type).personal_laws && !c.personal_law) { c.stage = 'personal_law'; c.busy = false; render(); window.scrollTo(0, 0); throw new Error('cancelled'); }
       return findLaw(c, base);
@@ -210,6 +216,8 @@
       var searchText = [c.text, qa().map(function (p) { return p.a; }).join(' '), c.document ? JSON.stringify(c.document) : ''].join(' ');
       return run('retrieval', { issue_type: triage.issue_type, text: searchText, personal_law: c.personal_law }).then(function (found) {
       c.entries = found.entries; c.coverage = found.coverage || null; keepSections(found.entries); keepSections(found.pre_case_mediation);
+      // A general question the library does not really cover ends here, instead of stretching unrelated law to fit.
+      if (triage.issue_type === 'general' && (!c.coverage || c.coverage.level === 'weak')) { c.triage = Object.assign({}, triage, { issue_type: 'out_of_scope', topic: 'other' }); c.stage = 'oos'; c.busy = false; render(); throw new Error('cancelled'); }
       return run('risk', Object.assign(base(), { triage: c.triage, coverage: c.coverage && c.coverage.level, retrieved_ids: c.entries.map(function (e) { return e.id; }) }));
     }).then(function (risk) {
       c.rawRiskCount = risk.risks.length;

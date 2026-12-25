@@ -91,7 +91,7 @@ scripts/fetch-bdlaws.js   downloads laws from the official website (does not add
 
 `data/laws/` holds **4706 sections of official law text from 51 laws** from the government's Laws of Bangladesh website (bdlaws.minlaw.gov.bd):
 
-They cover 26 topics. [docs/data_source.md](docs/data_source.md) lists every law with its topics. 0 sections have been checked by a person so far.
+They cover 27 topics. A question outside them is searched across the whole library and answered only if a section clearly matches; otherwise the app says it is not covered yet. [docs/data_source.md](docs/data_source.md) lists every law with its topics. 0 sections have been checked by a person so far.
 
 How it was built:
 

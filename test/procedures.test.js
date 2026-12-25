@@ -51,7 +51,7 @@ test('offices exist, have a source, and use only checked phone numbers', () => {
 });
 
 test('time limits written in steps match the cited sections', () => {
-  const words = { '30': ['ত্রিশ', '৩০', 'thirty'], '60': ['৬০', 'ষাট', 'sixty'], '12': ['বারো', '১২', 'twelve'], '45': ['৪৫', 'পঁয়তাল্লিশ'], '7': ['৭', 'সাত'], '24': ['চব্বিশ', 'twenty-four'] };
+  const words = { '30': ['ত্রিশ', '৩০', 'thirty'], '60': ['৬০', 'ষাট', 'sixty'], '12': ['বারো', '১২', 'twelve'], '45': ['৪৫', 'পঁয়তাল্লিশ'], '7': ['৭', 'সাত'], '24': ['চব্বিশ', 'twenty-four'], '2': ['২ (দুই)', 'দুই'] };
   for (const [topic, p] of Object.entries(data.topics)) for (const s of p.steps) {
     const m = s.en.match(/\b(\d+) (days|working days|months|hours)\b/);
     if (!m || !s.sections.length) continue;
