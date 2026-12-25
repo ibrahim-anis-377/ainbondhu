@@ -194,8 +194,20 @@ The Find help page and the answers for family, violence, land and police topics 
 | 109 | National helpline for violence against women and children (Ministry of Women and Children Affairs) |
 | 1098 | Child helpline |
 | 16430 | Government free legal aid helpline |
+| 16121 | Consumer complaints hotline "Bhokta Batayan" of the Directorate of National Consumer Rights Protection (checked 25 Dec 2026: DNCRP launch reported by The Daily Star; Bangla Tribune guide to the DNCRP complaint portal) |
+| 16357 | Toll-free labour helpline of the Department of Inspection for Factories and Establishments (checked 25 Dec 2026 on DIFE's official district portal, dife.coxsbazar.gov.bd, which lists it for unpaid wages, accident compensation, maternity benefits and unlawful termination) |
 
-These are the only real contact details in the app. Other providers on the Find help page remain placeholders until verified.
+These are the only phone numbers in the app. A test (`test/procedures.test.js`) fails if any other helpline-style number appears in the where-to-go steps. Other providers on the Find help page remain placeholders until verified.
+
+## 5b. Where to go next (data/procedures.json)
+
+For each of the 26 topics, the result page shows "Where to go next": 1 to 3 steps and the offices to contact. Each step names the section(s) of the statute library it comes from (for example, a wage claim goes to the Labour Court within 12 months, Labour Act section 132), and the page links each section to its official source. The rules:
+
+- A step may only say what its cited section says. Time limits written in a step are checked by a test against the cited section's official text.
+- Offices are named from the law (Labour Court, House Rent Controller, Family Court, Executive Magistrate and so on). Phone numbers and websites appear only for the six checked helplines above and for official .gov.bd websites.
+- Steps never predict what an office or court will decide.
+- The Memo agent receives the steps for the case's topic and is told to base its next steps on them, without adding offices, numbers or time limits that are not in them.
+- Steps were written by Claude from the official law text on 25 Dec 2026 and are marked as such; like the law sections, they are waiting for a check by a lawyer or law student.
 
 ## 6. User data
 

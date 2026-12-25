@@ -432,7 +432,8 @@
 
   /* Official national helplines (checked 19 November 2026). */
   var HELPLINES = [
-    { num: '999', key: 'hl_999' }, { num: '109', key: 'hl_109' }, { num: '1098', key: 'hl_1098' }, { id: 'legal_aid', num: '16430', key: 'hl_16430' }
+    { num: '999', key: 'hl_999' }, { num: '109', key: 'hl_109' }, { num: '1098', key: 'hl_1098' }, { id: 'legal_aid', num: '16430', key: 'hl_16430' },
+    { num: '16121', key: 'hl_16121' }, { num: '16357', key: 'hl_16357' }
   ];
   var TOPIC_LINES = { violence: ['999', '109', '1098', '16430'], other: ['16430'] };
   function helplineList(nums) {
@@ -448,6 +449,20 @@
   var DANGER_WORDS = /\b(?:beat(?:s|en|ing)?|hit(?:s|ting)? me|rap(?:e|ed|ing)|acid|kill|suicide|knife|strangl\w*|traffick\w*|abus(?:e|ed|es|ing)|violen\w*|child marriage|molest\w*|blackmail\w*|mar(?:e|che|dhor|chhe)|nirjaton|dhorshon|jouno|khun)\b|ধর্ষণ|নির্যাতন|এসিড|অ্যাসিড|মারধর|মারছে|(?:^|\s)মারে|মেরেছে|খুন|মেরে ফেল|আত্মহত্যা|পাচার|বাল্যবিবাহ|ব্ল্যাকমেইল/i;
   function sensitive(c) { return !!(c.triage && (c.triage.danger || topicById(c.triage.issue_type).safety === 'sensitive')); }
   function safetyFirst(c) { return sensitive(c) || DANGER_WORDS.test(String(c.text || '').normalize('NFC')) ? dangerBanner() : ''; }
+  /* Where to go next: checked steps for the topic, each with the law section it comes from (data/procedures.json). */
+  function procedureCard(tr, personalLaw) {
+    var P = state.lib.procedures; var p = P && P.topics[tr.issue_type];
+    if (!p) return '';
+    var steps = p.steps.filter(function (s) { return !s.personal_law || s.personal_law === personalLaw; });
+    var offices = p.offices.map(function (k) { return P.offices[k]; }).filter(Boolean);
+    var ref = function (e) { return '<a class="small" href="' + esc(safeUrl(e.source_url) || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(actName(e)) + ', ' + esc(e.year) + ' · ' + esc(sectionLabel(e)) + '</a>'; };
+    return '<section class="card no-print" id="next"><h2>' + esc(t('next_title')) + '</h2><ol class="steps">' + steps.map(function (s) {
+      return '<li><span>' + esc(state.lang === 'bn' ? s.bn : s.en) + '</span>' + (s.sections.length ? '<div class="small muted">' + esc(t('next_law')) + ': ' + s.sections.map(ref).join(' · ') + '</div>' : '') + '</li>';
+    }).join('') + '</ol><h3>' + esc(t('next_offices')) + '</h3><ul class="offices">' + offices.map(function (o) {
+      var web = safeUrl(o.web);
+      return '<li><strong>' + esc(state.lang === 'bn' ? o.name_bn : o.name_en) + '</strong>' + (o.phone ? ' · <a class="hl-num" href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a>' : '') + (web ? ' · <a href="' + esc(web) + '" target="_blank" rel="noopener noreferrer">' + esc(t('website')) + '</a>' : '') + '</li>';
+    }).join('') + '</ul><p class="small muted" style="margin:.6em 0 0">' + esc(t('next_checked')) + ' ' + esc(P.checked) + '. ' + esc(t('next_note')) + '</p></section>';
+  }
   function coverageNote(c) {
     if (!c.coverage || c.coverage.level !== 'weak') return '';
     return '<div class="banner info" role="note"><strong>' + esc(t('cov_weak_title')) + '</strong><br>' + esc(t('cov_weak_text')) + helplineList(['16430']) + '</div>';
@@ -558,7 +573,7 @@
     return '<h1 class="no-print">' + esc(t('result_title')) + '</h1>' + safetyFirst(c) + (it.draft_type === 'none' ? '<div class="banner err" role="alert"><strong>' + esc(t('accused_title')) + '</strong><br>' + esc(t('accused_text')) + helplineList(['16430']) + '</div>' : '') + personalLawNote(c) + coverageNote(c) + (c.live ? '' : '<div class="banner demo">' + esc(t(c.mixed ? 'how_mode_mixed' : (state.lib.live ? 'how_mode_fallback' : 'how_mode_demo'))) + '</div>') +
       '<section class="card no-print"><div class="row"><span class="chip">' + esc(t('issue')) + ': ' + esc(issueLabel(tr.issue_type)) + '</span><span class="chip ' + urgencyClass + '">' + esc(t('urgency')) + ': ' + esc(t('u_' + tr.urgency)) + '</span></div>' +
       '<p style="margin-top:.8em">' + esc(tr.urgency_reason) + '</p>' + (tr.unknowns.length ? '<h3>' + esc(t('unknowns')) + '</h3>' + list(tr.unknowns) : '') + '</section>' +
-      '<section class="card no-print"><h2>' + esc(t('deadline_title')) + '</h2>' + deadline + '</section>' + mediationCard(tr) +
+      '<section class="card no-print"><h2>' + esc(t('deadline_title')) + '</h2>' + deadline + '</section>' + procedureCard(tr, c.personal_law) + mediationCard(tr) +
       '<h2 class="no-print">' + esc(t('risks_title')) + '</h2><div class="no-print">' + risks + '</div>' + memo + saveCard(c) + how + fb +
       '<p class="no-print"><a class="btn" href="/help">' + esc(t('go_help')) + '</a></p>';
   }
@@ -607,10 +622,18 @@
           (state.openActs[l.id] ? actBody(l.id) : '') + '</div></details>';
       }).join('');
   }
+  function officeDirectory() {
+    var P = state.lib.procedures; if (!P) return '';
+    var withPhone = Object.keys(P.offices).map(function (k) { return P.offices[k]; }).filter(function (o) { return o.phone || o.web; });
+    return '<div class="card"><h2>' + esc(t('help_offices')) + '</h2><ul class="offices">' + withPhone.map(function (o) {
+      var web = safeUrl(o.web);
+      return '<li><strong>' + esc(state.lang === 'bn' ? o.name_bn : o.name_en) + '</strong>' + (o.phone ? ' · <a class="hl-num" href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a>' : '') + (web ? ' · <a href="' + esc(web) + '" target="_blank" rel="noopener noreferrer">' + esc(t('website')) + '</a>' : '') + '<div class="small muted">' + esc(o.source) + '</div></li>';
+    }).join('') + '</ul></div>';
+  }
   function pageHelp() {
     return '<h1>' + esc(t('help_title')) + '</h1><p>' + esc(t('help_intro')) + '</p>' + '<div class="card"><h2>' + esc(t('hl_title')) + '</h2>' + helplineList() + '<p class="small muted" style="margin:0">' + esc(t('hl_note')) + '</p></div>' + [1, 2, 3, 4].map(function (n) {
       return '<div class="card"><p><span class="chip amber">' + esc(t('help_verify')) + '</span></p><h2>' + esc(t('help_' + n)) + '</h2><p style="margin:0">' + esc(t('help_' + n + 'd')) + '</p></div>';
-    }).join('') + '<div class="card flat"><h2>' + esc(t('help_bring')) + '</h2><p style="margin:0">' + esc(t('help_bring_d')) + '</p></div>';
+    }).join('') + officeDirectory() + '<div class="card flat"><h2>' + esc(t('help_bring')) + '</h2><p style="margin:0">' + esc(t('help_bring_d')) + '</p></div>';
   }
   function pageStatic(key, titleKey) { return '<h1>' + esc(t(titleKey)) + '</h1><div class="card">' + fill(window.AB_PAGES[key][state.lang] || window.AB_PAGES[key].en) + '</div>'; }
   function pageImpact() {

@@ -1,0 +1,225 @@
+{
+  "about": "Where to go next, for each topic. Every step names the law section(s) it comes from; the test in test/procedures.test.js checks that each section exists in the statute library and that each office has a source. Phone numbers come only from official or official-portal pages, with the date they were checked. Steps say who to go to and how; they do not predict any result.",
+  "checked": "2026-12-25",
+  "offices": {
+    "legal_aid": {
+      "name_en": "District legal aid office (free government legal aid)", "name_bn": "জেলা লিগ্যাল এইড অফিস (সরকারি বিনামূল্যে আইনি সহায়তা)",
+      "phone": "16430", "sections": ["lapa-2000-s16"],
+      "source": "Legal Aid Services Act 2000, section 16; helpline 16430 checked 19 Nov 2026"
+    },
+    "dncrp": {
+      "name_en": "Directorate of National Consumer Rights Protection (DNCRP)", "name_bn": "জাতীয় ভোক্তা-অধিকার সংরক্ষণ অধিদপ্তর",
+      "phone": "16121", "web": "https://dncrp.portal.gov.bd", "sections": ["crpa-2009-s60", "crpa-2009-s76"],
+      "source": "Consumer Rights Protection Act 2009, sections 60 and 76; hotline 16121 (Bhokta Batayan) as announced by DNCRP, checked 25 Dec 2026"
+    },
+    "dife": {
+      "name_en": "Department of Inspection for Factories and Establishments (DIFE)", "name_bn": "কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তর",
+      "phone": "16357", "web": "https://dife.gov.bd",
+      "source": "Toll-free labour helpline 16357 for unpaid wages, accident compensation, maternity benefits and unlawful termination, from DIFE's official district portal, checked 25 Dec 2026"
+    },
+    "labour_court": { "name_en": "Labour Court", "name_bn": "শ্রম আদালত", "sections": ["bla-2006-s132", "bla-2006-s213"], "source": "Bangladesh Labour Act 2006, sections 132 and 213" },
+    "rent_controller": { "name_en": "House Rent Controller", "name_bn": "বাড়ী ভাড়া নিয়ন্ত্রক", "sections": ["prca-1991-s15", "prca-1991-s30"], "source": "Premises Rent Control Act 1991, sections 15 and 30" },
+    "family_court": { "name_en": "Family Court", "name_bn": "পারিবারিক আদালত", "sections": ["fca-2023-s5", "fca-2023-s6"], "source": "Family Courts Act 2023, sections 5 and 6" },
+    "up_chairman": { "name_en": "Union Parishad Chairman (or city corporation or pourashava)", "name_bn": "ইউনিয়ন পরিষদ চেয়ারম্যান (বা সিটি কর্পোরেশন/পৌরসভা)", "sections": ["mflo-1961-s7", "mflo-1961-s9", "vca-2006-s4"], "source": "Muslim Family Laws Ordinance 1961, sections 7 and 9; Village Courts Act 2006, section 4" },
+    "police": { "name_en": "Police station (thana)", "name_bn": "থানা", "phone": "999", "sections": ["crpc-1898-s154"], "source": "Code of Criminal Procedure 1898, section 154; 999 is the national emergency number" },
+    "magistrate": { "name_en": "Magistrate's court (written complaint)", "name_bn": "ম্যাজিস্ট্রেট আদালত (লিখিত নালিশ)", "sections": ["crpc-1898-s200"], "source": "Code of Criminal Procedure 1898, section 200" },
+    "judicial_magistrate_dva": { "name_en": "Judicial Magistrate (or Metropolitan Magistrate)", "name_bn": "জুডিসিয়াল ম্যাজিস্ট্রেট (বা মেট্রোপলিটন ম্যাজিস্ট্রেট)", "phone": "109", "sections": ["dva-2010-s11", "dva-2010-s12", "dva-2010-s21"], "source": "Domestic Violence (Prevention and Protection) Act 2010, sections 11, 12 and 21; 109 is the national helpline for violence against women and children" },
+    "uno": { "name_en": "Upazila Nirbahi Officer, police station or local government representative", "name_bn": "উপজেলা নির্বাহী কর্মকর্তা, থানা বা স্থানীয় সরকারের প্রতিনিধি", "phone": "1098", "sections": ["cmra-2017-s4"], "source": "Child Marriage Restraint Act 2017, section 4; 1098 is the child helpline" },
+    "executive_magistrate_land": { "name_en": "Executive Magistrate", "name_bn": "এক্সিকিউটিভ ম্যাজিস্ট্রেট", "sections": ["lcpra-2023-s8"], "source": "Land Crime Prevention and Remedy Act 2023, section 8" },
+    "revenue_officer": { "name_en": "Revenue officer for mutation (AC Land office)", "name_bn": "নামজারির জন্য রাজস্ব কর্মকর্তা (সহকারী কমিশনার (ভূমি) অফিস)", "sections": ["sata-1950-s143B", "sata-1950-s143C"], "source": "State Acquisition and Tenancy Act 1950, sections 143B and 143C" },
+    "sub_registrar": { "name_en": "Sub-Registrar's office", "name_bn": "সাব-রেজিস্ট্রি অফিস", "sections": ["tpa-1882-s54A"], "source": "Transfer of Property Act 1882, section 54A" },
+    "info_officer": { "name_en": "Designated information officer of the office, then its appeal authority, then the Information Commission", "name_bn": "সংশ্লিষ্ট অফিসের দায়িত্বপ্রাপ্ত তথ্য কর্মকর্তা, তারপর আপীল কর্তৃপক্ষ, তারপর তথ্য কমিশন", "sections": ["rti-2009-s8", "rti-2009-s24", "rti-2009-s25"], "source": "Right to Information Act 2009, sections 8, 24 and 25" },
+    "birth_registrar": { "name_en": "Birth and death registrar (Union Parishad, pourashava or city corporation)", "name_bn": "জন্ম ও মৃত্যু নিবন্ধক (ইউনিয়ন পরিষদ, পৌরসভা বা সিটি কর্পোরেশন)", "sections": ["bdra-2004-s4", "bdra-2004-s8"], "source": "Births and Deaths Registration Act 2004, sections 4 and 8" },
+    "disability_committee": { "name_en": "District committee for persons with disabilities", "name_bn": "প্রতিবন্ধী ব্যক্তি বিষয়ক জেলা কমিটি", "sections": ["rppd-2013-s36"], "source": "Rights and Protection of Persons with Disabilities Act 2013, section 36" },
+    "data_authority": { "name_en": "Personal data protection authority", "name_bn": "ব্যক্তিগত উপাত্ত সুরক্ষা কর্তৃপক্ষ", "sections": ["pdpa-2026-s31"], "source": "Personal Data Protection Act 2026, section 31" },
+    "road_trustee": { "name_en": "Chairman of the road accident financial assistance trustee board", "name_bn": "সড়ক দুর্ঘটনার আর্থিক সহায়তা ট্রাস্টি বোর্ডের চেয়ারম্যান", "sections": ["rta-2018-s59"], "source": "Road Transport Act 2018, section 59" },
+    "migration_govt": { "name_en": "Government complaint about a recruiting agent", "name_bn": "রিক্রুটিং এজেন্টের বিরুদ্ধে সরকারের কাছে অভিযোগ", "sections": ["oema-2013-s41"], "source": "Overseas Employment and Migrants Act 2013, section 41" }
+  },
+  "topics": {
+    "rent": {
+      "offices": ["rent_controller", "legal_aid"],
+      "steps": [
+        { "en": "Keep every rent receipt and the written agreement. The landlord must give a signed receipt for each payment.", "bn": "প্রতিটি ভাড়ার রসিদ ও লিখিত চুক্তি সংরক্ষণ করুন। প্রতিবার ভাড়া পরিশোধের জন্য বাড়ী-মালিককে স্বাক্ষরিত রসিদ দিতে হয়।", "sections": ["prca-1991-s13"] },
+        { "en": "If the rent is raised or disputed, apply to the House Rent Controller to fix the standard rent.", "bn": "ভাড়া বাড়ানো হলে বা ভাড়া নিয়ে বিরোধ হলে মানসম্মত ভাড়া নির্ধারণের জন্য বাড়ী ভাড়া নিয়ন্ত্রকের কাছে আবেদন করুন।", "sections": ["prca-1991-s15"] },
+        { "en": "If you disagree with the Controller's order, you can appeal to the District Judge within 30 days of the order.", "bn": "নিয়ন্ত্রকের আদেশে সংক্ষুব্ধ হলে আদেশের তারিখ থেকে ৩০ দিনের মধ্যে জেলা জজের কাছে আপীল করা যায়।", "sections": ["prca-1991-s30"] }
+      ]
+    },
+    "wages": {
+      "offices": ["dife", "labour_court", "legal_aid"],
+      "steps": [
+        { "en": "Write down the months not paid and keep your appointment letter, ID card and any pay slips.", "bn": "কোন কোন মাসের মজুরী পাননি তা লিখে রাখুন এবং নিয়োগপত্র, পরিচয়পত্র ও মজুরী স্লিপ সংরক্ষণ করুন।", "sections": [] },
+        { "en": "You can report unpaid wages to DIFE on its free helpline 16357.", "bn": "বকেয়া মজুরীর বিষয়ে কলকারখানা ও প্রতিষ্ঠান পরিদর্শন অধিদপ্তরের বিনামূল্যের হেল্পলাইন ১৬৩৫৭-এ জানাতে পারেন।", "sections": [] },
+        { "en": "To claim the money, apply to the Labour Court for the area where you worked or were paid, within 12 months of the date the wages were due.", "bn": "টাকা আদায়ের জন্য যে এলাকায় কাজ করতেন বা মজুরী পেতেন সেই এলাকার শ্রম আদালতে, মজুরী প্রদেয় হওয়ার তারিখ থেকে ১২ মাসের মধ্যে দরখাস্ত করুন।", "sections": ["bla-2006-s132"] }
+      ]
+    },
+    "job_loss": {
+      "offices": ["dife", "labour_court", "legal_aid"],
+      "steps": [
+        { "en": "Send a written complaint to the employer by registered post within 30 days of learning the reason for your complaint.", "bn": "অভিযোগের কারণ জানার ৩০ দিনের মধ্যে রেজিস্ট্রি ডাকযোগে মালিকের কাছে লিখিত অভিযোগ পাঠান।", "sections": ["bla-2006-s33"] },
+        { "en": "If the employer does not resolve it, you can go to the Labour Court. The steps and time limits are in the same section.", "bn": "মালিক নিষ্পত্তি না করলে শ্রম আদালতে যেতে পারেন। ধাপ ও সময়সীমা একই ধারায় আছে।", "sections": ["bla-2006-s33"] },
+        { "en": "DIFE's free helpline 16357 also takes complaints about unlawful termination.", "bn": "বেআইনি চাকুরীচ্যুতির অভিযোগও অধিদপ্তরের বিনামূল্যের হেল্পলাইন ১৬৩৫৭ গ্রহণ করে।", "sections": [] }
+      ]
+    },
+    "maternity": {
+      "offices": ["dife", "labour_court", "legal_aid"],
+      "steps": [
+        { "en": "Tell the employer, in writing or orally, that you expect to give birth within 60 days, and name who should receive the benefit if you die.", "bn": "লিখিত বা মৌখিকভাবে মালিককে জানান যে ৬০ দিনের মধ্যে সন্তান প্রসবের সম্ভাবনা আছে, এবং আপনার মৃত্যু হলে সুবিধা কে পাবেন তার নাম দিন।", "sections": ["bla-2006-s47"] },
+        { "en": "Maternity benefit is paid at your average wage, based on your last monthly wage divided by 26.", "bn": "প্রসূতি কল্যাণ সুবিধা গড় মজুরি হারে দেওয়া হয়; সর্বশেষ মাসিক মজুরিকে ২৬ দিয়ে ভাগ করে দৈনিক গড় মজুরি বের করা হয়।", "sections": ["bla-2006-s48"] },
+        { "en": "If benefit is refused or you are dismissed, report it to DIFE (16357) or apply to the Labour Court.", "bn": "সুবিধা না দিলে বা চাকুরীচ্যুত করলে অধিদপ্তরে (১৬৩৫৭) জানান বা শ্রম আদালতে দরখাস্ত করুন।", "sections": ["bla-2006-s213"] }
+      ]
+    },
+    "work_injury": {
+      "offices": ["dife", "labour_court", "legal_aid"],
+      "steps": [
+        { "en": "Give notice of the accident as soon as possible. A compensation claim must be made within two years of the accident or death.", "bn": "যত শীঘ্র সম্ভব দুর্ঘটনার নোটিশ দিন। দুর্ঘটনা বা মৃত্যুর দুই বছরের মধ্যে ক্ষতিপূরণের দাবী করতে হবে।", "sections": ["bla-2006-s157"] },
+        { "en": "If the employer disputes the compensation, the Labour Court decides.", "bn": "মালিক ক্ষতিপূরণ নিয়ে আপত্তি করলে শ্রম আদালত নিষ্পত্তি করে।", "sections": ["bla-2006-s166"] },
+        { "en": "DIFE's free helpline 16357 takes complaints about accident compensation.", "bn": "দুর্ঘটনার ক্ষতিপূরণের অভিযোগ অধিদপ্তরের বিনামূল্যের হেল্পলাইন ১৬৩৫৭ গ্রহণ করে।", "sections": [] }
+      ]
+    },
+    "consumer": {
+      "offices": ["dncrp", "legal_aid"],
+      "steps": [
+        { "en": "Keep the receipt, the product or packaging, and photos or screenshots.", "bn": "রসিদ, পণ্য বা মোড়ক এবং ছবি বা স্ক্রিনশট সংরক্ষণ করুন।", "sections": [] },
+        { "en": "Make a written complaint to DNCRP within 30 days. The complaint form is on its website, and the hotline 16121 gives first advice.", "bn": "৩০ দিনের মধ্যে ভোক্তা-অধিকার সংরক্ষণ অধিদপ্তরে লিখিত অভিযোগ করুন। অভিযোগ ফরম অধিদপ্তরের ওয়েবসাইটে আছে, আর হটলাইন ১৬১২১ প্রাথমিক পরামর্শ দেয়।", "sections": ["crpa-2009-s60", "crpa-2009-s76"] },
+        { "en": "If a fine is imposed after your complaint, the Act gives the complainant a share of it.", "bn": "অভিযোগের পর জরিমানা আরোপ হলে আইন অনুযায়ী অভিযোগকারী তার একটি অংশ পান।", "sections": ["crpa-2009-s76"] }
+      ]
+    },
+    "legal_aid": {
+      "offices": ["legal_aid"],
+      "steps": [
+        { "en": "Apply to the district or upazila legal aid office, in person or online. Call 16430 to find your office.", "bn": "জেলা বা উপজেলা লিগ্যাল এইড অফিসে সরাসরি বা অনলাইনে আবেদন করুন। আপনার অফিস খুঁজতে ১৬৪৩০-এ ফোন করুন।", "sections": ["lapa-2000-s16"] },
+        { "en": "If your application is refused, you can appeal to the Director General within 60 days.", "bn": "আবেদন অগ্রাহ্য হলে ৬০ দিনের মধ্যে মহাপরিচালকের কাছে আপীল করা যায়।", "sections": ["lapa-2000-s16"] }
+      ]
+    },
+    "family": {
+      "offices": ["family_court", "up_chairman", "legal_aid"],
+      "steps": [
+        { "en": "Divorce, dower, maintenance, restitution of conjugal rights and child custody cases go to the Family Court.", "bn": "বিবাহ বিচ্ছেদ, দেনমোহর, ভরণপোষণ, দাম্পত্য অধিকার পুনরুদ্ধার এবং সন্তানের অভিভাবকত্ব ও তত্ত্বাবধানের মামলা পারিবারিক আদালতে হয়।", "sections": ["fca-2023-s5"] },
+        { "en": "For divorce, dower or maintenance, a wife can file in the Family Court of the area where she usually lives.", "bn": "বিবাহ বিচ্ছেদ, দেনমোহর বা ভরণপোষণের মামলা স্ত্রী যে এলাকায় সাধারণত বসবাস করেন সেই এলাকার পারিবারিক আদালতেও করা যায়।", "sections": ["fca-2023-s6"] },
+        { "en": "Under Muslim family law, a wife who is not maintained can also apply to the Union Parishad Chairman, who forms an Arbitration Council.", "bn": "মুসলিম পারিবারিক আইনে ভরণপোষণ না পেলে স্ত্রী ইউনিয়ন পরিষদ চেয়ারম্যানের কাছেও আবেদন করতে পারেন; চেয়ারম্যান সালিসী পরিষদ গঠন করেন।", "sections": ["mflo-1961-s9"], "personal_law": "muslim" }
+      ]
+    },
+    "dowry": {
+      "offices": ["police", "legal_aid"],
+      "steps": [
+        { "en": "Dowry offences are cognizable, so the police must take the case. Give the information at the police station.", "bn": "যৌতুকের অপরাধ আমলযোগ্য, তাই পুলিশ মামলা নিতে বাধ্য। থানায় অভিযোগ দিন।", "sections": ["dpa-2018-s7", "crpc-1898-s154"] },
+        { "en": "If there is violence, call 999 or the 109 helpline.", "bn": "সহিংসতা হলে ৯৯৯ বা ১০৯ হেল্পলাইনে ফোন করুন।", "sections": [] }
+      ]
+    },
+    "child_marriage": {
+      "offices": ["uno", "police"],
+      "steps": [
+        { "en": "Tell the Upazila Nirbahi Officer, the police station or a local government representative, in writing or by phone. They have the power to stop the marriage.", "bn": "উপজেলা নির্বাহী কর্মকর্তা, থানা বা স্থানীয় সরকারের প্রতিনিধিকে লিখিতভাবে বা মৌখিকভাবে জানান। তাঁরা বিবাহ বন্ধ করার ক্ষমতা রাখেন।", "sections": ["cmra-2017-s4"] },
+        { "en": "You can also call the child helpline 1098.", "bn": "শিশু সহায়তা হেল্পলাইন ১০৯৮-এও ফোন করতে পারেন।", "sections": [] }
+      ]
+    },
+    "violence": {
+      "offices": ["judicial_magistrate_dva", "police", "legal_aid"],
+      "steps": [
+        { "en": "In danger now: call 999. The 109 helpline is free and open 24 hours.", "bn": "এখন বিপদে থাকলে ৯৯৯-এ ফোন করুন। ১০৯ হেল্পলাইন বিনামূল্যে ২৪ ঘণ্টা খোলা।", "sections": [] },
+        { "en": "For domestic violence, you (or an enforcement officer or service provider for you) can apply to the court for a protection order. The court sets a hearing date within 7 working days.", "bn": "পারিবারিক সহিংসতায় আপনি (বা আপনার পক্ষে প্রয়োগকারী কর্মকর্তা বা সেবা প্রদানকারী) সুরক্ষা আদেশের জন্য আদালতে আবেদন করতে পারেন। আদালত ৭ কার্যদিবসের মধ্যে শুনানীর তারিখ ঠিক করে।", "sections": ["dva-2010-s11"] },
+        { "en": "Apply where you live, where the other person lives, where the violence happened, or where you are staying for now.", "bn": "যেখানে আপনি থাকেন, প্রতিপক্ষ থাকে, সহিংসতা ঘটেছে বা আপনি সাময়িকভাবে আছেন, সেখানকার আদালতে আবেদন করা যায়।", "sections": ["dva-2010-s12"] }
+      ]
+    },
+    "land_dispute": {
+      "offices": ["executive_magistrate_land", "legal_aid"],
+      "steps": [
+        { "en": "If you were evicted from your land without a court or authority order, apply to the Executive Magistrate of the area to get possession back.", "bn": "আদালত বা কর্তৃপক্ষের আদেশ ছাড়া জমি থেকে উচ্ছেদ করা হলে দখল পুনরুদ্ধারের জন্য এলাকার এক্সিকিউটিভ ম্যাজিস্ট্রেটের কাছে আবেদন করুন।", "sections": ["lcpra-2023-s8"] },
+        { "en": "Bring your deed, khatian (record of rights) and recent land tax receipts.", "bn": "দলিল, খতিয়ান ও সাম্প্রতিক ভূমি উন্নয়ন কর (খাজনা) রসিদ সঙ্গে নিন।", "sections": [] }
+      ]
+    },
+    "land_deal": {
+      "offices": ["sub_registrar", "legal_aid"],
+      "steps": [
+        { "en": "An agreement to sell land must be in writing and registered, even if possession has already been given.", "bn": "জমি বিক্রির চুক্তি (বায়নানামা) লিখিত ও রেজিস্ট্রিকৃত হতে হবে, দখল দেওয়া হলেও।", "sections": ["tpa-1882-s54A"] },
+        { "en": "Before paying, check the seller's khatian and mutation record at the AC Land office.", "bn": "টাকা দেওয়ার আগে সহকারী কমিশনার (ভূমি) অফিসে বিক্রেতার খতিয়ান ও নামজারি যাচাই করুন।", "sections": [] }
+      ]
+    },
+    "inheritance": {
+      "offices": ["revenue_officer", "legal_aid"],
+      "steps": [
+        { "en": "Heirs first agree on the partition, sign a partition deed and register it.", "bn": "উত্তরাধিকারীরা প্রথমে আপসে বণ্টন করে বণ্টননামা দলিল স্বাক্ষর ও রেজিস্ট্রি করেন।", "sections": ["sata-1950-s143B"] },
+        { "en": "The revenue officer then opens a mutation file, gives notice to co-sharers and corrects the record of rights if no one objects.", "bn": "তারপর রাজস্ব কর্মকর্তা নামজারির নথি খোলেন, সহ-অংশীদারদের নোটিশ দেন এবং আপত্তি না থাকলে খতিয়ান সংশোধন করেন।", "sections": ["sata-1950-s143C"] }
+      ]
+    },
+    "arrest": {
+      "offices": ["legal_aid"],
+      "steps": [
+        { "en": "A person arrested must be told the grounds, may consult a lawyer of their choice, and must be taken to a magistrate within 24 hours.", "bn": "গ্রেপ্তারকৃত ব্যক্তিকে গ্রেপ্তারের কারণ জানাতে হবে, তিনি নিজের পছন্দের আইনজীবীর সঙ্গে পরামর্শ করতে পারেন এবং ২৪ ঘণ্টার মধ্যে ম্যাজিস্ট্রেটের সামনে হাজির করতে হবে।", "sections": ["const-bd-s33", "crpc-1898-s61"] },
+        { "en": "Ask a lawyer or the legal aid office (16430) about bail.", "bn": "জামিনের বিষয়ে আইনজীবী বা লিগ্যাল এইড অফিসে (১৬৪৩০) পরামর্শ নিন।", "sections": ["crpc-1898-s496", "crpc-1898-s497"] }
+      ]
+    },
+    "crime_report": {
+      "offices": ["police", "magistrate", "legal_aid"],
+      "steps": [
+        { "en": "Give the information at the police station. The officer must write it down, read it back to you and have you sign it.", "bn": "থানায় অভিযোগ দিন। ভারপ্রাপ্ত কর্মকর্তা তা লিখে আপনাকে পড়ে শোনাবেন এবং আপনার স্বাক্ষর নেবেন।", "sections": ["crpc-1898-s154"] },
+        { "en": "If the police will not take it, you can make a written complaint to a Magistrate.", "bn": "থানা মামলা না নিলে ম্যাজিস্ট্রেটের কাছে লিখিত নালিশ করা যায়।", "sections": ["crpc-1898-s200"] }
+      ]
+    },
+    "online_abuse": {
+      "offices": ["police", "legal_aid"],
+      "steps": [
+        { "en": "Take screenshots with the link, date and account name before anything is deleted.", "bn": "কিছু মুছে ফেলার আগে লিংক, তারিখ ও অ্যাকাউন্টের নামসহ স্ক্রিনশট নিন।", "sections": [] },
+        { "en": "File the complaint at the police station. If the police do not take it, you can make a written complaint with an affidavit to the tribunal under the Act.", "bn": "থানায় অভিযোগ করুন। থানা অভিযোগ না নিলে হলফনামাসহ আইনের অধীন ট্রাইব্যুনালে লিখিত নালিশ করা যায়।", "sections": ["csa-2026-s40"] }
+      ]
+    },
+    "data_privacy": {
+      "offices": ["data_authority", "legal_aid"],
+      "steps": [
+        { "en": "If your personal data rights were breached, you can complain to the data protection authority in the manner its regulations set.", "bn": "আপনার ব্যক্তিগত উপাত্তের অধিকার লঙ্ঘিত হলে প্রবিধানে নির্ধারিত পদ্ধতিতে কর্তৃপক্ষের কাছে অভিযোগ করতে পারেন।", "sections": ["pdpa-2026-s31"] }
+      ]
+    },
+    "money": {
+      "offices": ["magistrate", "legal_aid"],
+      "steps": [
+        { "en": "For a bounced cheque, send the written notice the law requires, then make a written complaint to the court within one month of the cause of action.", "bn": "চেক ডিজঅনার হলে আইনে বলা লিখিত নোটিশ পাঠান, তারপর মামলার কারণ উদ্ভবের এক মাসের মধ্যে আদালতে লিখিত নালিশ করুন।", "sections": ["nia-1881-s138", "nia-1881-s141"] }
+      ]
+    },
+    "migration": {
+      "offices": ["migration_govt", "legal_aid"],
+      "steps": [
+        { "en": "You can complain to the government against a recruiting agent for fraud, illegal money or breach of the job contract. The inquiry must finish within 30 working days.", "bn": "প্রতারণা, অবৈধভাবে অর্থ গ্রহণ বা কর্মসংস্থান চুক্তি লঙ্ঘনের জন্য রিক্রুটিং এজেন্টের বিরুদ্ধে সরকারের কাছে অভিযোগ করা যায়। অভিযোগ পাওয়ার ৩০ কার্যদিবসের মধ্যে তদন্ত শেষ করতে হয়।", "sections": ["oema-2013-s41"] }
+      ]
+    },
+    "trafficking": {
+      "offices": ["police", "legal_aid"],
+      "steps": [
+        { "en": "File the complaint at the police station or the tribunal. The police must protect the complainant and keep their identity confidential.", "bn": "থানায় বা ট্রাইব্যুনালে অভিযোগ দায়ের করুন। পুলিশ অভিযোগকারীর নিরাপত্তা দেবে এবং পরিচয় গোপন রাখবে।", "sections": ["htms-2026-s28"] },
+        { "en": "In danger now: call 999.", "bn": "এখন বিপদে থাকলে ৯৯৯-এ ফোন করুন।", "sections": [] }
+      ]
+    },
+    "road_accident": {
+      "offices": ["road_trustee", "legal_aid"],
+      "steps": [
+        { "en": "The injured person, or the heirs of a person who died, can apply to the chairman of the trustee board for financial help from the fund, in the set form and time.", "bn": "আহত ব্যক্তি বা নিহত ব্যক্তির উত্তরাধিকারী নির্ধারিত ফরমে ও সময়ের মধ্যে আর্থিক সহায়তার জন্য ট্রাস্টি বোর্ডের চেয়ারম্যানের কাছে আবেদন করতে পারেন।", "sections": ["rta-2018-s59"] }
+      ]
+    },
+    "village_court": {
+      "offices": ["up_chairman", "legal_aid"],
+      "steps": [
+        { "en": "Apply to the Union Parishad Chairman to form a village court for the dispute.", "bn": "বিরোধ নিষ্পত্তির জন্য গ্রাম আদালত গঠনের আবেদন ইউনিয়ন পরিষদ চেয়ারম্যানের কাছে করুন।", "sections": ["vca-2006-s4"] }
+      ]
+    },
+    "rti": {
+      "offices": ["info_officer"],
+      "steps": [
+        { "en": "Ask the office's designated information officer in writing or by email.", "bn": "অফিসের দায়িত্বপ্রাপ্ত কর্মকর্তার কাছে লিখিতভাবে বা ই-মেইলে তথ্য চান।", "sections": ["rti-2009-s8"] },
+        { "en": "If you get no information in time, appeal to the appeal authority within 30 days.", "bn": "সময়মতো তথ্য না পেলে ৩০ দিনের মধ্যে আপীল কর্তৃপক্ষের কাছে আপীল করুন।", "sections": ["rti-2009-s24"] },
+        { "en": "If the appeal fails, complain to the Information Commission.", "bn": "আপীলে প্রতিকার না পেলে তথ্য কমিশনে অভিযোগ করুন।", "sections": ["rti-2009-s25"] }
+      ]
+    },
+    "birth_registration": {
+      "offices": ["birth_registrar"],
+      "steps": [
+        { "en": "Register a birth or death with the registrar: the Union Parishad, pourashava or city corporation where it happened or where the person lives.", "bn": "জন্ম বা মৃত্যু নিবন্ধকের কাছে নিবন্ধন করুন: যেখানে ঘটেছে বা ব্যক্তি যেখানে থাকেন সেই ইউনিয়ন পরিষদ, পৌরসভা বা সিটি কর্পোরেশন।", "sections": ["bdra-2004-s4"] },
+        { "en": "Parents should give the birth information within 45 days of the birth.", "bn": "জন্মের ৪৫ দিনের মধ্যে পিতা-মাতাকে জন্মের তথ্য দিতে হয়।", "sections": ["bdra-2004-s8"] }
+      ]
+    },
+    "disability": {
+      "offices": ["disability_committee", "legal_aid"],
+      "steps": [
+        { "en": "If you faced discrimination or were denied a right under the Act, apply to the district committee for compensation and an order to fix it.", "bn": "আইনে দেওয়া অধিকার থেকে বঞ্চিত হলে বা বৈষম্যের শিকার হলে ক্ষতিপূরণ ও প্রতিকারের জন্য জেলা কমিটির কাছে আবেদন করুন।", "sections": ["rppd-2013-s36"] }
+      ]
+    }
+  }
+}

@@ -137,7 +137,7 @@ No code changes are needed.
 npm test
 ```
 
-227 tests cover the official statute library, the download tool (with a made-up website), retrieval in English, Bangla and Banglish, the verifier, false citations in every topic, the safety rules, all sample cases in both languages, the live-AI path with a simulated provider, and retrieval quality on held-out questions (`node scripts/eval-retrieval.js`, see [docs/evaluation.md](docs/evaluation.md)).
+232 tests cover the official statute library, the download tool (with a made-up website), retrieval in English, Bangla and Banglish, the verifier, false citations in every topic, the safety rules, all sample cases in both languages, the live-AI path with a simulated provider, retrieval quality on held-out questions, the where-to-go steps (every one tied to a real law section) (`node scripts/eval-retrieval.js`, see [docs/evaluation.md](docs/evaluation.md)).
 
 ## Tools used (for the Congress tooling disclosure)
 
