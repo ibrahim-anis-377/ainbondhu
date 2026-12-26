@@ -77,8 +77,15 @@
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
   function L(obj, base) { return obj[base + '_' + state.lang] || obj[base + '_en'] || ''; }
   function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : ''; }
-  function route() { var r = location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0]; if (r === 'home' || r === 'index.html') r = ''; return ROUTES.indexOf(r) === -1 ? '' : r; }
-  function go(r) { if (route() === r) render(); else { history.pushState(null, '', '/' + (r || '')); onNavigate(); } }
+  /* Clean addresses (/case) on the real site. The one-file preview (opened from disk or inside an artifact) has no
+     server to answer /case, so there the page is kept in the # part of the address instead. */
+  var HASH_ROUTES = !!window.AB_OFFLINE;
+  function route() {
+    var r = (HASH_ROUTES ? location.hash.replace(/^#\/?/, '') : location.pathname.replace(/^\/+|\/+$/g, '')).split(/[\/?]/)[0];
+    if (r === 'home' || r === 'index.html') r = ''; return ROUTES.indexOf(r) === -1 ? '' : r;
+  }
+  function setRoute(r) { if (HASH_ROUTES) history.pushState(null, '', '#' + (r || 'home')); else history.pushState(null, '', '/' + (r || '')); }
+  function go(r) { if (route() === r) render(); else { setRoute(r); onNavigate(); } }
   // A question outside the topics, answered from the whole library (lib/store.js forTopic('general')).
   var GENERAL = { id: 'general', draft_type: 'helper_note', safety: 'standard', helplines: ['legal_aid'], label_en: 'Other legal question', label_bn: 'অন্যান্য আইনি প্রশ্ন',
     evidence_en: ['Any papers, receipts or messages about the problem', 'Dates and places of what happened', 'Names of people involved and witnesses'],
@@ -104,7 +111,7 @@
   /* ---------- API layer (server, or bundled offline preview) ---------- */
   var OFF = window.AB_OFFLINE || null;
   function apiLibrary() {
-    if (OFF) return Promise.resolve({ live: false, model: null, laws: OFF.laws, issue_types: OFF.issue_types, samples: OFF.samples.map(function (s) { var c = Object.assign({}, s); delete c.outputs; return c; }) });
+    if (OFF) return Promise.resolve({ live: false, model: null, laws: OFF.laws, issue_types: OFF.issue_types, procedures: OFF.procedures || null, samples: OFF.samples.map(function (s) { var c = Object.assign({}, s); delete c.outputs; return c; }) });
     return fetch('api/library').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
   /* Fetches the sections of one law, once. */
@@ -799,7 +806,7 @@
     var path = a.getAttribute('href').replace(/^\/+|\/+$/g, '');
     if (ROUTES.indexOf(path) === -1) return;
     ev.preventDefault();
-    if (route() !== path) history.pushState(null, '', '/' + path);
+    if (route() !== path) setRoute(path);
     onNavigate();
   });
   window.addEventListener('popstate', onNavigate);
@@ -813,7 +820,7 @@
     var open = document.querySelector('.nav-top[aria-expanded="true"]'); if (open) { closeGroups(); open.focus(); }
   });
   // Old links such as /#case still work: move them to the clean address.
-  var oldHash = location.hash.replace(/^#\/?/, '').split('?')[0];
+  var oldHash = HASH_ROUTES ? '' : location.hash.replace(/^#\/?/, '').split('?')[0];
   if (oldHash && oldHash !== 'main') { if (oldHash === 'home') oldHash = ''; if (ROUTES.indexOf(oldHash) !== -1) history.replaceState(null, '', '/' + oldHash); }
   load();
 })();
