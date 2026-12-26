@@ -510,7 +510,7 @@
         : '<div class="row"><button class="btn ghost small" data-act="scan">' + esc(t('scan_open')) + '</button><input type="file" id="file" accept="image/jpeg,image/png,image/webp,application/pdf"></div><p class="small muted" style="margin:.5em 0 0">' + esc(t('upload_hint')) + '</p>';
       return head + modeBanner() + (sample ? '<div class="banner info">' + esc(L(sample, 'title')) + ' · ' + esc(t('made_up')) + '</div>' : '') + err +
         '<div class="card"><p class="muted">' + esc(t('case_intro')) + '</p>' +
-        '<label for="case-text">' + esc(t('cta_describe')) + '</label><textarea id="case-text" placeholder="' + esc(t('case_placeholder')) + '">' + esc(c.text) + '</textarea>' +
+        '<label for="case-text">' + esc(t('cta_describe')) + '</label><textarea id="case-text">' + esc(c.text) + '</textarea>' +
         '<div class="row" style="margin:10px 0 18px"><button class="btn ghost small" id="mic" data-act="mic" aria-pressed="false">' + esc(t('mic')) + '</button><span id="mic-status" class="small muted" role="status"></span></div>' +
         '<label for="file">' + esc(t('upload_label')) + '</label><div class="filebox">' + fileUi + '</div>' +
         '<div class="row" style="margin-top:18px"><button class="btn" data-act="start"' + (c.busy ? ' disabled' : '') + '>' + (c.busy ? '<span class="spinner"></span>' : '') + esc(t('continue')) + '</button></div></div>' +
