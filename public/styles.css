@@ -314,3 +314,17 @@ ol.steps li { margin: 0 0 .7em; }
 ol.steps li .small { margin-top: .15em; }
 ul.offices { margin: 0; padding-left: 1.1em; }
 ul.offices li { margin: 0 0 .5em; }
+
+/* ---------- Short answer at the top of a result ---------- */
+.glance { background: rgba(255,255,255,.8); border: 1.5px solid var(--primary); border-radius: var(--radius); padding: 18px 20px 8px; margin: 0 0 20px; }
+.glance h2 { margin: 0 0 6px; }
+.glance dl { margin: 0; }
+.glance dl > div { padding: 9px 0; border-top: 1px solid var(--line); }
+.glance dt { font-weight: 700; color: var(--primary-dark); }
+.glance dd { margin: 2px 0 0; } .glance dd p { margin: 0 0 .35em; } .glance ul { margin: 0 0 .35em; padding-left: 1.15em; } .glance li { margin: 0; }
+.glance-call { display: flex; align-items: baseline; gap: 10px; }
+@media (max-width: 699px) { .glance { padding: 14px 16px 4px; font-size: 1rem; line-height: 1.5; } }
+@media (min-width: 700px) { .glance dl > div { display: grid; grid-template-columns: 130px minmax(0,1fr); gap: 16px; } .glance dd { margin: 0; } }
+.linkbtn { background: none; border: 0; padding: 4px 0; font: inherit; font-size: .95rem; font-weight: 600; color: var(--primary); text-decoration: underline; cursor: pointer; }
+#deadline, #risks, #next, #memo { scroll-margin-top: 90px; }
+#deadline:focus, #risks:focus, #next:focus, #memo:focus { outline: none; }

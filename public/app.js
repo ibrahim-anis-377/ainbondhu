@@ -550,6 +550,28 @@
     return pageResult(c) + restart;
   }
 
+  /* The short answer at the top of a result: risks, time limit, next step and who to call. Everything here is repeated in full
+     further down, with its law. The AI does not rank the risks, so none is called the main one. */
+  function glanceCard(c, limits) {
+    var tr = c.triage, P = state.lib.procedures, p = P && P.topics[tr.issue_type];
+    var more = function (n, to) { return '<button type="button" class="linkbtn" data-act="jump" data-to="' + to + '">' + esc(t('glance_see')) + (n > 0 ? ' (+' + (state.lang === 'bn' ? n.toLocaleString('bn-BD') : n) + ')' : '') + '</button>'; };
+    var row = function (label, body) { return body ? '<div><dt>' + esc(label) + '</dt><dd>' + body + '</dd></div>' : ''; };
+    var steps = p ? p.steps.filter(function (s) { return !s.personal_law || s.personal_law === c.personal_law; }) : [];
+    var step = steps.length ? (state.lang === 'bn' ? steps[0].bn : steps[0].en) : (c.memo.next_steps || [])[0];
+    // The limit that belongs to the earliest next step comes first (for a lost job, 30 days to complain, not 12 months for wages). Equal ones are shown together.
+    var rank = function (e) { for (var i = 0; i < steps.length; i++) if (steps[i].sections.some(function (x) { return x.id === e.id; })) return i; return steps.length; };
+    var best = limits.length ? Math.min.apply(null, limits.map(rank)) : 0;
+    var shown = limits.filter(function (e) { return rank(e) === best; }).slice(0, 2);
+    var calls = (p ? p.offices : []).map(function (k) { return P.offices[k]; }).filter(function (o) { return o && o.phone; }).slice(0, 2)
+      .map(function (o) { var line = HELPLINES.filter(function (h) { return h.num === o.phone; })[0]; return { num: o.phone, name: line ? t(line.key) : state.lang === 'bn' ? o.name_bn : o.name_en }; }); // who answers the phone, not the office
+    if (!calls.length) calls = HELPLINES.filter(function (h) { return h.num === '16430'; }).map(function (h) { return { num: h.num, name: t(h.key) }; });
+    return '<section class="glance no-print" aria-labelledby="glance-title"><h2 id="glance-title">' + esc(t('glance_title')) + '</h2><dl>' +
+      row(t('glance_risks'), c.risks.length ? '<ul>' + c.risks.slice(0, 3).map(function (r) { return '<li>' + esc(r.title) + '</li>'; }).join('') + '</ul>' + more(c.risks.length - 3, 'risks') : '') +
+      row(t('deadline_title'), (limits.length ? shown.map(function (e) { return '<p>' + timeLimit(e) + '</p>'; }).join('') : '<p>' + esc(t('glance_no_limit')) + '</p>') + more(limits.length - shown.length, 'deadline')) +
+      row(t('glance_next'), step ? '<p>' + esc(step) + '</p>' + more(steps.length - 1, p ? 'next' : 'memo') : '') +
+      row(t('glance_call'), calls.map(function (x) { return '<p class="glance-call"><a class="hl-num" href="tel:' + esc(x.num) + '">' + esc(x.num) + '</a> <span>' + esc(x.name) + '</span></p>'; }).join('')) +
+      '</dl></section>';
+  }
   function pageResult(c) {
     var tr = c.triage; var urgencyClass = { low: 'green', medium: 'amber', high: 'red' }[tr.urgency];
     var limits = c.entries.filter(function (e) { return L(e, 'time_limit'); });
@@ -586,10 +608,10 @@
       ? '<div class="row" style="justify-content:center"><button class="btn ghost small" data-act="rate" data-v="1">' + esc(t('yes')) + '</button><button class="btn ghost small" data-act="rate" data-v="0">' + esc(t('no')) + '</button></div>'
       : '<p class="muted" style="margin:0">' + esc(t('feedback_thanks')) + '</p>') + '</section>';
     return '<h1 class="no-print">' + esc(t('result_title')) + '</h1>' + safetyFirst(c) + personalLawNote(c) + coverageNote(c) + (c.live ? '' : '<div class="banner demo">' + esc(t(c.mixed ? 'how_mode_mixed' : (state.lib.live ? 'how_mode_fallback' : 'how_mode_demo'))) + '</div>') +
-      '<section class="card no-print"><div class="row"><span class="chip">' + esc(t('issue')) + ': ' + esc(issueLabel(tr.issue_type)) + '</span><span class="chip ' + urgencyClass + '">' + esc(t('urgency')) + ': ' + esc(t('u_' + tr.urgency)) + '</span></div>' +
+      glanceCard(c, limits) + '<section class="card no-print"><div class="row"><span class="chip">' + esc(t('issue')) + ': ' + esc(issueLabel(tr.issue_type)) + '</span><span class="chip ' + urgencyClass + '">' + esc(t('urgency')) + ': ' + esc(t('u_' + tr.urgency)) + '</span></div>' +
       '<p style="margin-top:.8em">' + esc(tr.urgency_reason) + '</p>' + (tr.unknowns.length ? '<h3>' + esc(t('unknowns')) + '</h3>' + list(tr.unknowns) : '') + '</section>' +
-      '<section class="card no-print"><h2>' + esc(t('deadline_title')) + '</h2>' + deadline + '</section>' + procedureCard(tr, c.personal_law) + mediationCard(tr) +
-      '<h2 class="no-print">' + esc(t('risks_title')) + '</h2><div class="no-print">' + risks + '</div>' + memo + saveCard(c) + how + fb +
+      '<section class="card no-print" id="deadline"><h2>' + esc(t('deadline_title')) + '</h2>' + deadline + '</section>' + procedureCard(tr, c.personal_law) + mediationCard(tr) +
+      '<h2 class="no-print" id="risks">' + esc(t('risks_title')) + '</h2><div class="no-print">' + risks + '</div>' + memo + saveCard(c) + how + fb +
       '<p class="no-print"><a class="btn" href="/help">' + esc(t('go_help')) + '</a></p>';
   }
 
@@ -758,6 +780,7 @@
     else if (act === 'mic') toggleMic();
     else if (act === 'scan') scanDocument();
     else if (act === 'rmfile') { keepText(); state.c.file = null; state.c.document_text = ''; state.c.document_name = ''; state.c.sample_id = null; render(); }
+    else if (act === 'jump') { var target = document.getElementById(el.getAttribute('data-to')); if (target) { target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); target.scrollIntoView(); } }
     else if (act === 'print') window.print();
     else if (act === 'copy') { var text = document.getElementById('draft').innerText; var ok = function () { el.textContent = t('copied'); }; if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, function () {}); }
     else if (act === 'send-code') {
