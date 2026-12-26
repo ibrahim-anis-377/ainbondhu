@@ -37,7 +37,7 @@ What changed: about 130 everyday words were added in `data/search-words/` for re
 
 If no section matches the user's own words well (best score below 4, not counting the bonus that a topic's core sections always get), the app:
 
-1. shows "Your question may not be covered yet" with the free legal aid helpline 16430 on the result page,
+1. shows "Your question may not be covered yet" with the free legal aid helpline 16699 on the result page,
 2. tells the Risk agent not to stretch a section to fit, and to say plainly when a point is not covered,
 3. writes one line to the server log with only the topic and the score, never the user's words. These lines show which topics need more law.
 

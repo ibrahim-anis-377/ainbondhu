@@ -8,7 +8,7 @@ const procedures = require('../lib/procedures');
 const { data } = procedures;
 
 // Phone numbers checked against official or official-portal pages (see docs/data_source.md).
-const CHECKED_PHONES = ['999', '109', '1098', '16430', '16121', '16357'];
+const CHECKED_PHONES = ['999', '109', '1098', '16699', '16121', '16357'];
 
 test('every topic has where-to-go steps in English and Bangla', () => {
   for (const t of store.topics) {
@@ -73,7 +73,7 @@ test('the library sent to the browser carries the steps with section details, an
 
 test('internal section ids never reach the user in memo steps', () => {
   const { verifyMemo } = require('../lib/verifier');
-  const r = verifyMemo({ summary: 's', facts: [], next_steps: ['Go to the magistrate. [const-bd-s33, crpc-1898-s61]', 'Call 16430. [lapa-2000-s16]'], draft_complaint: '' }, [], []);
-  assert.deepStrictEqual(r.memo.next_steps, ['Go to the magistrate.', 'Call 16430.']);
+  const r = verifyMemo({ summary: 's', facts: [], next_steps: ['Go to the magistrate. [const-bd-s33, crpc-1898-s61]', 'Call 16699. [lapa-2000-s16]'], draft_complaint: '' }, [], []);
+  assert.deepStrictEqual(r.memo.next_steps, ['Go to the magistrate.', 'Call 16699.']);
   assert.ok(!/\[/.test(procedures.forPrompt('arrest', 'en', '')), 'prompt steps carry no ids');
 });

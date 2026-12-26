@@ -193,7 +193,7 @@ The Find help page and the answers for family, violence, land and police topics 
 | 999 | National emergency service: police, fire service and ambulance |
 | 109 | National helpline for violence against women and children (Ministry of Women and Children Affairs) |
 | 1098 | Child helpline |
-| 16430 | Government free legal aid helpline |
+| 16699 | Government free legal aid helpline (changed from 16430; checked 26 Dec 2026 on the official site, nlaso.gov.bd) |
 | 16121 | Consumer complaints hotline "Bhokta Batayan" of the Directorate of National Consumer Rights Protection (checked 25 Dec 2026: DNCRP launch reported by The Daily Star; Bangla Tribune guide to the DNCRP complaint portal) |
 | 16357 | Toll-free labour helpline of the Department of Inspection for Factories and Establishments (checked 25 Dec 2026 on DIFE's official district portal, dife.coxsbazar.gov.bd, which lists it for unpaid wages, accident compensation, maternity benefits and unlawful termination) |
 

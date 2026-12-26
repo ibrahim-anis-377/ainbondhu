@@ -447,10 +447,10 @@
 
   /* Official national helplines (checked 19 November 2026). */
   var HELPLINES = [
-    { num: '999', key: 'hl_999' }, { num: '109', key: 'hl_109' }, { num: '1098', key: 'hl_1098' }, { id: 'legal_aid', num: '16430', key: 'hl_16430' },
+    { num: '999', key: 'hl_999' }, { num: '109', key: 'hl_109' }, { num: '1098', key: 'hl_1098' }, { id: 'legal_aid', num: '16699', key: 'hl_16699' },
     { num: '16121', key: 'hl_16121' }, { num: '16357', key: 'hl_16357' }
   ];
-  var TOPIC_LINES = { violence: ['999', '109', '1098', '16430'], other: ['16430'] };
+  var TOPIC_LINES = { violence: ['999', '109', '1098', '16699'], other: ['16699'] };
   function helplineList(nums) {
     return '<ul class="helplines">' + HELPLINES.filter(function (h) { return !nums || nums.indexOf(h.num) !== -1; }).map(function (h) {
       return '<li><a class="hl-num" href="tel:' + h.num + '">' + h.num + '</a><span>' + esc(t(h.key)) + '</span></li>';
@@ -480,7 +480,7 @@
   }
   function coverageNote(c) {
     if (!c.coverage || c.coverage.level !== 'weak') return '';
-    return '<div class="banner info" role="note"><strong>' + esc(t('cov_weak_title')) + '</strong><br>' + esc(t('cov_weak_text')) + helplineList(['16430']) + '</div>';
+    return '<div class="banner info" role="note"><strong>' + esc(t('cov_weak_title')) + '</strong><br>' + esc(t('cov_weak_text')) + helplineList(['16699']) + '</div>';
   }
   function personalLawNote(c) {
     if (!topicById(c.triage.issue_type).personal_laws) return '';
@@ -564,7 +564,7 @@
     var shown = limits.filter(function (e) { return rank(e) === best; }).slice(0, 2);
     var calls = (p ? p.offices : []).map(function (k) { return P.offices[k]; }).filter(function (o) { return o && o.phone; }).slice(0, 2)
       .map(function (o) { var line = HELPLINES.filter(function (h) { return h.num === o.phone; })[0]; return { num: o.phone, name: line ? t(line.key) : state.lang === 'bn' ? o.name_bn : o.name_en }; }); // who answers the phone, not the office
-    if (!calls.length) calls = HELPLINES.filter(function (h) { return h.num === '16430'; }).map(function (h) { return { num: h.num, name: t(h.key) }; });
+    if (!calls.length) calls = HELPLINES.filter(function (h) { return h.num === '16699'; }).map(function (h) { return { num: h.num, name: t(h.key) }; });
     return '<section class="glance no-print" aria-labelledby="glance-title"><h2 id="glance-title">' + esc(t('glance_title')) + '</h2><dl>' +
       row(t('glance_risks'), c.risks.length ? '<ul>' + c.risks.slice(0, 3).map(function (r) { return '<li>' + esc(r.title) + '</li>'; }).join('') + '</ul>' + more(c.risks.length - 3, 'risks') : '') +
       row(t('deadline_title'), (limits.length ? shown.map(function (e) { return '<p>' + timeLimit(e) + '</p>'; }).join('') : '<p>' + esc(t('glance_no_limit')) + '</p>') + more(limits.length - shown.length, 'deadline')) +

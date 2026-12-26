@@ -4,8 +4,8 @@
   "offices": {
     "legal_aid": {
       "name_en": "District legal aid office (free government legal aid)", "name_bn": "জেলা লিগ্যাল এইড অফিস (সরকারি বিনামূল্যে আইনি সহায়তা)",
-      "phone": "16430", "sections": ["lapa-2000-s16"],
-      "source": "Legal Aid Services Act 2000, section 16; helpline 16430 checked 19 Nov 2026"
+      "phone": "16699", "sections": ["lapa-2000-s16"],
+      "source": "Legal Aid Services Act 2000, section 16; helpline 16699 checked on nlaso.gov.bd 26 Dec 2026 (it was 16430 before)"
     },
     "dncrp": {
       "name_en": "Directorate of National Consumer Rights Protection (DNCRP)", "name_bn": "জাতীয় ভোক্তা-অধিকার সংরক্ষণ অধিদপ্তর",
@@ -87,7 +87,7 @@
     "legal_aid": {
       "offices": ["legal_aid"],
       "steps": [
-        { "en": "Apply to the district or upazila legal aid office, in person or online. Call 16430 to find your office.", "bn": "জেলা বা উপজেলা লিগ্যাল এইড অফিসে সরাসরি বা অনলাইনে আবেদন করুন। আপনার অফিস খুঁজতে ১৬৪৩০-এ ফোন করুন।", "sections": ["lapa-2000-s16"] },
+        { "en": "Apply to the district or upazila legal aid office, in person or online. Call 16699 to find your office.", "bn": "জেলা বা উপজেলা লিগ্যাল এইড অফিসে সরাসরি বা অনলাইনে আবেদন করুন। আপনার অফিস খুঁজতে ১৬৬৯৯-এ ফোন করুন।", "sections": ["lapa-2000-s16"] },
         { "en": "If your application is refused, you can appeal to the Director General within 60 days.", "bn": "আবেদন অগ্রাহ্য হলে ৬০ দিনের মধ্যে মহাপরিচালকের কাছে আপীল করা যায়।", "sections": ["lapa-2000-s16"] }
       ]
     },
@@ -150,7 +150,7 @@
         { "en": "No one accused of an offence can be forced to give evidence against themselves, and no one may be tortured.", "bn": "কোনো অপরাধে অভিযুক্ত ব্যক্তিকে নিজের বিরুদ্ধে সাক্ষ্য দিতে বাধ্য করা যাবে না, এবং কাউকে যন্ত্রণা দেওয়া যাবে না।", "sections": ["const-bd-s35"] },
         { "en": "A confession can only be recorded by a magistrate, who must first explain that the person does not have to confess, and may record it only if it is given freely.", "bn": "স্বীকারোক্তি কেবল ম্যাজিস্ট্রেট লিপিবদ্ধ করতে পারেন; তার আগে তাঁকে বুঝিয়ে বলতে হবে যে স্বীকারোক্তি দিতে বাধ্য নন, এবং স্বেচ্ছায় দেওয়া হলেই কেবল লিপিবদ্ধ করা যায়।", "sections": ["crpc-1898-s164"] },
         { "en": "For a bailable offence, bail must be given if the person is ready to give it. For a non-bailable offence the court decides, and it may release a woman, a child under 16, or a sick or infirm person on bail.", "bn": "জামিনযোগ্য অপরাধে জামিন দিতে প্রস্তুত থাকলে জামিন দিতে হবে। জামিন-অযোগ্য অপরাধে আদালত সিদ্ধান্ত নেয়, এবং নারী, ১৬ বছরের কম বয়সী শিশু বা অসুস্থ ব্যক্তিকে জামিনে মুক্তি দিতে পারে।", "sections": ["crpc-1898-s496", "crpc-1898-s497"] },
-        { "en": "If the family cannot pay a lawyer for the bail hearing, the government's free legal aid can provide one: call 16430.", "bn": "জামিন শুনানির জন্য আইনজীবীর খরচ দিতে না পারলে সরকারি বিনামূল্যে আইনি সহায়তা আইনজীবী দিতে পারে: ১৬৪৩০-এ ফোন করুন।", "sections": ["lapa-2000-s16"] }
+        { "en": "If the family cannot pay a lawyer for the bail hearing, the government's free legal aid can provide one: call 16699.", "bn": "জামিন শুনানির জন্য আইনজীবীর খরচ দিতে না পারলে সরকারি বিনামূল্যে আইনি সহায়তা আইনজীবী দিতে পারে: ১৬৬৯৯-এ ফোন করুন।", "sections": ["lapa-2000-s16"] }
       ]
     },
     "crime_report": {
