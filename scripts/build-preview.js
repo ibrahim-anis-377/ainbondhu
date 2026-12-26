@@ -25,6 +25,7 @@ html = html.replace('<script src="/i18n.js"></script>', () =>
   '<script>window.AB_OFFLINE = ' + inline(JSON.stringify(offline)) + '; window.AB_WORDS = ' + inline(JSON.stringify(store.searchWords())) + ';</script>\n' +
   '<script>\n' + inline(read('lib/retrieval.js')) + '</script>\n<script>\n' + inline(read('lib/verifier.js')) + '</script>\n' +
   '<script>\n' + inline(read('public/i18n.js')) + '</script>');
+html = html.replace('<script src="/privacy.js"></script>', () => '<script>\n' + inline(read('public/privacy.js')) + '</script>');
 html = html.replace('<script src="/scanner.js"></script>', () => '<script>\n' + inline(read('public/scanner.js')) + '</script>');
 html = html.replace('<script src="/assistant.js"></script>', () => '<script>\n' + inline(read('public/assistant.js')) + '</script>');
 html = html.replace('<script src="/app.js"></script>',() => '<script>\n' + inline(read('public/app.js')) + '</script>');

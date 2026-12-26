@@ -12,7 +12,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ ok: true, agent: body.agent, live: result.live, fallback: result.fallback, model: result.model, output: result.output });
   } catch (err) {
     const status = err.status || 500;
-    if (status >= 500 && status !== 503) console.error('[agent ' + body.agent + ']', err.message);
+    if (status >= 500 && status !== 503) console.error('[agent ' + String(body.agent).slice(0, 20) + ']', err.logMessage || err.message);
     return res.status(status).json({ ok: false, error: status === 500 ? 'Something went wrong on the server.' : err.message });
   }
 };

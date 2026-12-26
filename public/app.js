@@ -36,7 +36,15 @@
   }
   function maskPhone(p) { return p ? p.slice(0, 3) + '*****' + p.slice(-3) : ''; }
   function casesKey() { return state.user ? 'ab_cases_' + state.user.phone : null; }
-  function savedCases() { return (casesKey() && store.get(casesKey())) || []; }
+  // Saved cases are deleted from this device after 30 days.
+  var KEEP_DAYS = 30;
+  function savedCases() {
+    var key = casesKey(); if (!key) return [];
+    var all = store.get(key) || [], cutoff = Date.now() - KEEP_DAYS * 864e5;
+    var kept = all.filter(function (x) { return !x.saved_at || Date.parse(x.saved_at) >= cutoff; });
+    if (kept.length !== all.length) store.set(key, kept);
+    return kept;
+  }
   function sendCode(phone) { state.login = { step: 'code', phone: phone, error: null }; return true; }
   function checkCode(code) { return String(code || '').replace(/\s/g, '') === DEMO_CODE; }
   function caseRecord(c) {
@@ -44,7 +52,7 @@
     if (d && c.memo) c.memo.draft_complaint = d.innerText;
     return {
       id: c.savedId || ('case-' + Date.now()), saved_at: new Date().toISOString(), lang: c.lang, sample_id: c.sample_id,
-      text: c.text, document: c.document, triage: c.triage, coverage: c.coverage || null, entryIds: (c.entries || []).map(function (e) { return { id: e.id, score: e.score, matched: e.matched }; }),
+      text: hideIds(c.text), document: null, triage: c.triage, coverage: c.coverage || null, entryIds: (c.entries || []).map(function (e) { return { id: e.id, score: e.score, matched: e.matched }; }),
       personal_law: c.personal_law, risks: c.risks, verification: c.verification, memo: c.memo, memoRemoved: c.memoRemoved, live: c.live, mixed: c.mixed, model: c.model, trail: c.trail, rated: c.rated
     };
   }
@@ -144,9 +152,12 @@
     }
     return out;
   }
+  /* ID, phone, bank and passport numbers are hidden before anything is sent (public/privacy.js). The file itself (a
+     photo or PDF) cannot be changed here; it is sent once, for reading, and then forgotten (see startCase). */
+  var hideIds = window.AB_privacy.hideIds, hideIdsDeep = window.AB_privacy.hideIdsDeep;
   function apiAgent(agent, input) {
     if (OFF) return new Promise(function (resolve, reject) { setTimeout(function () { try { resolve({ live: false, output: offlineAgent(agent, input) }); } catch (e) { reject(e); } }, 450); });
-    return fetch('api/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: agent, input: input }) })
+    return fetch('api/agent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ agent: agent, input: hideIdsDeep(input) }) })
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'HTTP ' + r.status }; }); })
       .then(function (data) { if (!data.ok) throw new Error(data.error || 'Request failed'); return data; });
   }
@@ -181,7 +192,12 @@
     if (!state.lib.live && !c.sample_id) { c.error = t('need_live'); return render(); }
     c.busy = true; c.lang = state.lang; render();
     var hasDoc = !!(c.file || c.document_text);
-    var step = hasDoc ? run('document', { file: c.file ? { mime: c.file.mime, data: c.file.data } : undefined, document_text: c.file ? '' : c.document_text }).then(function (d) { c.document = d; })
+    var readAlready = c.file && !c.file.data && c.document; // the file was read before and then forgotten
+    var step = hasDoc && !readAlready ? run('document', { file: c.file ? { mime: c.file.mime, data: c.file.data } : undefined, document_text: c.file ? '' : c.document_text }).then(function (d) {
+        c.document = d;
+        // The photo or PDF is no longer needed once its terms are read: drop it from memory so it is never sent again.
+        if (c.file) c.file = { name: c.file.name, mime: c.file.mime, data: null };
+      })
       : Promise.resolve(setTrail('document', 'skip'));
     step.then(function () { return run('intake', { text: c.text, document: c.document }); })
       .then(function (intake) {
@@ -511,6 +527,7 @@
     var restart = '<p class="no-print"><button class="btn ghost small" data-act="new">' + esc(t('start_over')) + '</button></p>';
     if (c.stage === 'input') {
       var sample = sampleById(c.sample_id);
+      var privacyNote = '<p class="small muted privacy-note">' + esc(t('upload_privacy')) + ' <a href="/about">' + esc(t('upload_privacy_more')) + '</a></p>';
       var fileUi = c.document_name
         ? '<div class="row"><span class="chip">' + esc(c.document_name) + '</span><button class="btn ghost small" data-act="rmfile">' + esc(t('remove')) + '</button></div>' +
           (c.document_text ? '<details style="margin-top:10px"><summary>' + esc(t('view_doc')) + '</summary><div class="inner"><pre class="doc">' + esc(c.document_text) + '</pre></div></details>' : '')
@@ -519,7 +536,7 @@
         '<div class="card"><p class="muted">' + esc(t('case_intro')) + '</p>' +
         '<label for="case-text">' + esc(t('cta_describe')) + '</label><textarea id="case-text">' + esc(c.text) + '</textarea>' +
         '<div class="row" style="margin:10px 0 18px"><button class="btn ghost small" id="mic" data-act="mic" aria-pressed="false">' + esc(t('mic')) + '</button><span id="mic-status" class="small muted" role="status"></span></div>' +
-        '<label for="file">' + esc(t('upload_label')) + '</label><div class="filebox">' + fileUi + '</div>' +
+        '<label for="file">' + esc(t('upload_label')) + '</label><div class="filebox">' + fileUi + '</div>' + privacyNote +
         '<div class="row" style="margin-top:18px"><button class="btn" data-act="start"' + (c.busy ? ' disabled' : '') + '>' + (c.busy ? '<span class="spinner"></span>' : '') + esc(t('continue')) + '</button></div></div>' +
         (c.busy ? trailCard() : '');
     }

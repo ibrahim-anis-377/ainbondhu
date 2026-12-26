@@ -21,7 +21,9 @@ function wrap(res) {
   return res;
 }
 
+const setSecurityHeaders = require('./lib/security-headers');
 const server = http.createServer((req, res) => {
+  setSecurityHeaders(res);
   const url = new URL(req.url, 'http://localhost');
   const route = routes[url.pathname];
   if (route) {
